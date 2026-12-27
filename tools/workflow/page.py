@@ -1,7 +1,9 @@
 """Tạo trang HTML cho người dùng đọc và theo dõi, từ đúng dữ liệu của quy trình.
 
-Trang nằm ở review/ (không đưa vào git). File .md chỉ dành cho AI; người dùng đọc trang này.
+Một trang duy nhất chứa toàn bộ series theo thứ tự học. Trang nằm ở review/ (không đưa vào git).
+Lệnh in các file đã đổi từ lần đăng trước; đăng xong chạy lại với --published để ghi nhớ.
 """
+import hashlib
 import json
 import re
 import shutil
@@ -15,6 +17,7 @@ from PIL import Image
 import flow
 
 OUT = flow.REPO / "review"
+PUBLISHED = flow.REPO / ".cache" / "page-published.json"
 PEOPLE = {"nguoi_moi": "Người mới học", "ky_su": "Kỹ sư Kafka", "nguoi_luot": "Người lướt Shorts", "bien_tap": "Biên tập lời đọc"}
 TYPES = {"flow": "Sơ đồ", "direct_error": "Sơ đồ", "log": "Log chạy thật", "code": "Mã nguồn", "recap": "Ghi nhớ", "question": "Câu hỏi"}
 STATES = {"next": "Chưa làm", "outline": "Mới duyệt khung", "ask": "Chờ bạn duyệt", "work": "Đang làm", "ready": "Chờ đăng", "done": "Đã đăng"}
@@ -41,6 +44,16 @@ def when(iso):
     return datetime.fromisoformat(iso).strftime("%d/%m/%Y lúc %H:%M")
 
 
+def rows(path):
+    """Các dòng bảng bắt đầu bằng số tập hoặc số chặng."""
+    found = {}
+    for line in path.read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if m := re.match(r"(\d+)\b", cells[0]):
+            found[cells[0] if len(cells[0]) == 2 else f"chặng {m[1]}"] = cells
+    return found
+
+
 def bullets(md, heading):
     part = re.search(rf"^## {heading}\n(.*?)(?=^## |\Z)", md, re.M | re.S)
     return [x.replace("**", "").replace("`", "") for x in re.findall(r"^- (.+)$", part[1], re.M)] if part else []
@@ -62,7 +75,7 @@ def scenes(n, story, folder):
             words = e(beat.get("subtitle", beat["text"]))
             lines.append(f'<li><button type="button" data-img="{name}" aria-pressed="{str(j == 1).lower()}">{words}</button></li>' if name else f"<li><p>{words}</p></li>")
         image = f'<img src="{first}" width="540" height="860" loading="lazy" alt="Khung hình cảnh {i}">' if first else ""
-        html.append(f'<article class="scene">{image}<div><h3>Cảnh {i}. {e(" ".join(scene["title"]))}</h3><p class="kind">{TYPES[scene["type"]]}</p><ol>{"".join(lines)}</ol></div></article>')
+        html.append(f'<article class="scene">{image}<div><h5>Cảnh {i}. {e(" ".join(scene["title"]))}</h5><p class="kind">{TYPES[scene["type"]]}</p><ol>{"".join(lines)}</ol></div></article>')
     return "".join(html)
 
 
@@ -70,7 +83,7 @@ def draft(text):
     out = []
     for line in text.splitlines():
         if m := re.match(r"\d+\. \[(.+?)\] Tiêu đề: (.+)", line):
-            out.append(f"<h4>{e(m[2].replace(' / ', ' '))}</h4>")
+            out.append(f"<h5>{e(m[2].replace(' / ', ' '))}</h5>")
         elif m := re.match(r"\s+- (.+)", line):
             out.append(f"<p>{e(m[1])}</p>")
     return "".join(out)
@@ -85,43 +98,47 @@ def review(n):
     first, last = rounds[0], rounds[-1]
     votes = list(first["votes"].values())
     win = max(sorted(set(votes)), key=votes.count)
-    bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%"></i><b>{num(last["scores"][k])}</b></td></tr>' for k, name in PEOPLE.items())
+    bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%">{num(last["scores"][k])}</i></td></tr>' for k, name in PEOPLE.items())
     fixed = "".join(f"<li>{e(x)}</li>" for r in rounds[:-1] for x in r["must_fix"])
     weak = "".join(f"<li>{e(x)}</li>" for x in last.get("open_suggestions", []))
     drafts = "".join(f'<details><summary>Bản {k}: {e(v)} <span>{votes.count(k)}/{len(votes)} phiếu</span></summary><div class="draft">{draft((path.with_suffix("") / f"{k}.md").read_text())}</div></details>' for k, v in first["candidates"].items() if (path.with_suffix("") / f"{k}.md").is_file())
-    return f'''<section class="band tint"><h2>Bản {win} được chọn với {votes.count(win)}/{len(votes)} phiếu</h2>
+    return f'''<section><h4>Chấm điểm: bản {win} được chọn với {votes.count(win)}/{len(votes)} phiếu</h4>
 <div class="cols"><div><table><thead><tr><th>Góc nhìn</th><th>Bản đầu</th><th>Bản gửi bạn</th></tr></thead><tbody>{bars}</tbody></table>
 <p class="note">Thang 10, sau {len(rounds)} vòng chấm. Người chấm là agent, không phải khán giả thật.</p></div>
-<div><h3>Đã sửa theo góp ý</h3><ul>{fixed}</ul>{f"<h3>Còn lưu ý</h3><ul>{weak}</ul>" if weak else ""}</div></div>
-<h3>Ba bản ban đầu</h3>{drafts}</section>'''
+<div><h5>Đã sửa sau khi chấm</h5><ul>{fixed}</ul>{f"<h5>Còn lưu ý</h5><ul>{weak}</ul>" if weak else ""}</div></div>
+<h5>Các bản ban đầu</h5>{drafts}</section>'''
 
 
-def episode_block(plan, ep, active):
-    n = ep["number"]
+def episode(plan, ep, need, poc, active):
+    n, s = ep["number"], state(plan, ep)
+    plan_facts = [("Cần biết trước", re.sub(r"^(\d)", r"Tập \1", need[3])), ("Kiểu thí nghiệm", f"{poc[2]}, bối cảnh {poc[3][0].lower() + poc[3][1:]}"), ("Thí nghiệm lên video", poc[4]), ("Người xem thử thêm", poc[5]), ("Hình ảnh", poc[6])]
+    facts = "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in plan_facts)
+    body = f'<section><h4>Kế hoạch</h4><dl class="plan">{facts}</dl></section>'
+    if list((flow.SERIES / "videos").glob(f"{n:02}-*/story.json")) and list((flow.SERIES / "content").glob(f"{n:02}-*.md")):
+        body = made(plan, ep, n, active) + body
+    after = f'<p><a href="#tap-{n+1:02}">Tiếp: tập {n+1:02}</a></p>' if n < len(plan["episodes"]) else ""
+    return f'''<details class="ep" id="tap-{n:02}"{" open" if active else ""}><summary><b>{n:02}</b><span>{e(ep["title"])}</span><i class="chip {s}">{STATES[s]}</i></summary><div class="body">{body}{after}</div></details>'''
+
+
+def made(plan, ep, n, active):
     folder = flow.video_dir(n)
     story = json.loads((folder / "story.json").read_text())
     md = flow.content_file(n).read_text()
-    s = state(plan, ep)
     video = ""
     if ep["video_status"] == "published":
         video = f'<p><a href="{e(ep["youtube"]["url"])}">Xem trên YouTube</a></p>'
     elif ep.get("video_sha") and flow.video_file(n).is_file():
         shutil.copy(flow.video_file(n), OUT / f"{n:02}.mp4")
-        video = f'<video controls playsinline preload="metadata" poster="{n:02}-01-01.jpg" src="{n:02}.mp4" width="1080" height="1920"></video>'
+        video = f'<video controls playsinline preload="none" poster="{n:02}-01-01.jpg" src="{n:02}.mp4" width="1080" height="1920"></video>'
     approval = ep.get("video_approval") or ep.get("content_approval")
     said = f'<p class="note">Bạn đã duyệt {"video" if ep.get("video_approval") else "nội dung"} ngày {when(approval["at"])}: “{e(approval["user_statement"])}”</p>' if approval else ""
     notes = [h for h in ep.get("history", []) if h.get("note")]
-    asked = "<h3>Góp ý của bạn</h3><ul>" + "".join(f"<li>{e(h['note'])} <small>{when(h['at'])}</small></li>" for h in notes) + "</ul>" if notes else ""
-    if active:
-        limits = "".join(f"<li>{e(x)}</li>" for x in bullets(md, "Giới hạn của kết luận"))
-        goals = "".join(f"<li>{e(x)}</li>" for x in bullets(md, "Mục tiêu"))
-        return f'''<section class="band" id="duyet"><h2>Tập {n:02}. {e(story["title"])}</h2>{said}{asked}{video}
-<p class="note">Chạm vào từng câu để xem khung hình của câu đó.{"" if video else " Đây là hình thử, chưa có giọng đọc."}</p>
-<div class="scenes">{scenes(n, story, folder)}</div></section>
-{review(n)}
-<section class="band"><div class="cols"><div><h2>Tập này dạy gì</h2><ul>{goals}</ul></div><div><h2>Giới hạn đã ghi rõ</h2><ul>{limits}</ul></div></div></section>'''
-    return f'''<article class="past"><div>{video}</div><div><h3>Tập {n:02}. {e(story["title"])}</h3><p><span class="chip {s}">{STATES[s]}</span></p>{said}{asked}
-<details><summary>Đọc kịch bản</summary><div class="scenes">{scenes(n, story, folder)}</div></details></div></article>'''
+    asked = "<h4>Góp ý của bạn</h4><ul>" + "".join(f"<li>{e(h['note'])} <small>{when(h['at'])}</small></li>" for h in notes) + "</ul>" if notes else ""
+    lists = "".join(f"<div><h4>{title}</h4><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul></div>" for title, items in (("Tập này dạy gì", bullets(md, "Mục tiêu")), ("Giới hạn đã ghi rõ", bullets(md, "Giới hạn của kết luận"))) if items)
+    video = f"<section><h4>Video</h4>{video}</section>" if video else ""
+    return f'''<h3>{e(story["title"])}</h3>{said}{asked}<div class="cols">{lists}</div>{video}
+<section><h4>Kịch bản từng cảnh</h4><p class="note">Chạm vào từng câu để xem khung hình của câu đó.{"" if video else " Đây là hình thử, chưa có giọng đọc."}</p>
+<div class="scenes">{scenes(n, story, folder)}</div></section>{review(n)}'''
 
 
 def headline(plan, ep):
@@ -135,24 +152,39 @@ def headline(plan, ep):
     return f"Đang làm tập {n:02}", "Chưa có gì cần bạn duyệt lúc này."
 
 
+def digests():
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir())}
+
+
 def main():
+    if "--published" in sys.argv:
+        PUBLISHED.parent.mkdir(exist_ok=True)
+        PUBLISHED.write_text(json.dumps(digests()))
+        return
     plan = flow.load()
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    eps = plan["episodes"]
-    made = [ep for ep in eps if list((flow.SERIES / "videos").glob(f"{ep['number']:02}-*/story.json")) and list((flow.SERIES / "content").glob(f"{ep['number']:02}-*.md"))]
-    active = next((ep for ep in made if state(plan, ep) in ("ask", "work")), None)
+    eps, need, poc = plan["episodes"], rows(flow.SERIES / "ROADMAP.md"), rows(flow.SERIES / "POC-CATALOG.md")
+    active = next((ep for ep in eps if state(plan, ep) in ("ask", "work")), None)
     title, sub = headline(plan, active)
     count = {k: sum(state(plan, ep) == k for ep in eps) for k in STATES}
     facts = [(count["done"], "đã đăng YouTube"), (count["ready"], "đã duyệt, chờ đăng"), (count["ask"], "chờ bạn duyệt"), (len(eps), "tập cả series")]
-    past = "".join(episode_block(plan, ep, False) for ep in reversed(made) if ep is not active)
-    road = "".join(f'<section><h3>Chặng {c["number"]}. {e(c["title"])}</h3><ol>' + "".join(f'<li><span>{ep["number"]:02}. {e(ep["title"])}</span> <span class="chip {state(plan, ep)}">{STATES[state(plan, ep)]}</span></li>' for ep in eps if ep["chapter"] == c["number"]) + "</ol></section>" for c in plan["chapters"])
+    road = ""
+    for c in plan["chapters"]:
+        k = c["number"]
+        inside = [ep for ep in eps if ep["chapter"] == k]
+        approved = "đã duyệt chi tiết" if not flow.outlined_only(plan, c["first_episode"]) else "mới duyệt khung"
+        road += f'''<section class="band{" tint" if k % 2 == 0 else ""}" id="chang-{k}"><h2>Chặng {k}. {e(c["title"])}</h2><p class="lead">{e(need[f"chặng {k}"][2])}.</p><p class="note">Tập {c["first_episode"]:02} đến {c["last_episode"]:02}, {approved}.</p>''' + "".join(episode(plan, ep, need[f"{ep['number']:02}"], poc[f"{ep['number']:02}"], ep is active) for ep in inside) + "</section>"
     page = Path(__file__).with_name("page.html").read_text()
+    links = "".join(f'<a href="#chang-{c["number"]}">Chặng {c["number"]}</a>' for c in plan["chapters"])
+    link = f'<a href="#tap-{active["number"]:02}">Tới tập {active["number"]:02}</a>' if active else ""
     for key, value in {"TITLE": e(title), "SUB": e(sub), "FACTS": "".join(f"<div><dd>{a}</dd><dt>{b}</dt></div>" for a, b in facts), "TIME": datetime.now().strftime("%H:%M ngày %d/%m/%Y"),
-                       "LINK": '<a href="#duyet">Xem bản chờ duyệt</a>' if active else "", "ACTIVE": episode_block(plan, active, True) if active else "", "PAST": past, "ROAD": road}.items():
+                       "LINK": link, "LINKS": links, "ROAD": road}.items():
         page = page.replace("{{" + key + "}}", value)
     (OUT / "index.html").write_text(page)
-    print(json.dumps([{"as": p.name, "path": str(p)} for p in sorted(OUT.iterdir())], ensure_ascii=False))
+    old = json.loads(PUBLISHED.read_text()) if PUBLISHED.is_file() else {}
+    new = digests()
+    print(json.dumps({"files": [{"as": k, "path": str(OUT / k)} for k, v in new.items() if old.get(k) != v], "remove": sorted(old.keys() - new.keys())}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

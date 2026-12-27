@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Kafka mỗi ngày</title>
-<meta name="claude:search" content="Trang duyệt và theo dõi series video ngắn dạy Kafka. Người xem đọc kịch bản từng cảnh cạnh khung hình, xem điểm chấm, phát video đã dựng và theo dõi lộ trình các tập. Giao diện nền kem, xanh lục đậm và cam. Còn gọi là bảng duyệt nội dung, storyboard, content review tracker.">
+<meta name="claude:search" content="Trang duyệt và theo dõi series video ngắn dạy Kafka. Một trang duy nhất xếp 45 tập theo thứ tự học; mở từng tập để đọc kế hoạch, kịch bản cạnh khung hình, điểm chấm và xem video. Giao diện nền kem, xanh lục đậm và cam. Còn gọi là bảng duyệt nội dung, storyboard, content review tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#10201f);--ink:light-dark(#17313b,#f1ece0);--soft:light-dark(#50636a,#a9b8b4);--teal:light-dark(#0f6b5c,#6fcab7);--head:light-dark(#0f6b5c,#0b4a41);--tint:light-dark(#e3eee6,#17302d);--hot:light-dark(#c2451b,#ff9468);--line:light-dark(#d5d2c4,#2f4744)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:68px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1160px)/2))}.tint{background:var(--tint)}
 header{background:var(--head);color:#fff}header p{max-width:62ch;margin:12px 0 0}header a{color:#fff}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px;font-weight:800;text-wrap:balance}
-h3{font-size:18px;line-height:1.35;margin:0 0 6px;font-weight:600}h4{font-size:16px;margin:16px 0 2px}
+h3{font-size:18px;line-height:1.35;margin:0 0 6px;font-weight:600}h3{font-size:clamp(20px,2.4vw,26px);font-weight:800;margin:8px 0}h4{font-size:19px;line-height:1.35;margin:0 0 8px}h5{font-size:16px;line-height:1.4;margin:0 0 4px}.lead{max-width:66ch;margin:0 0 16px;font-size:17px}
 dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:24px 0 0}dl div{display:flex;align-items:baseline;gap:8px}dd{margin:0;font-size:32px;font-weight:800;line-height:1}
 nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px}nav a{padding:10px 0;font-weight:600}
 a{color:var(--teal)}.note,.kind,small{color:var(--soft);font-size:14px}.kind{margin:0 0 8px}ul{padding-left:20px;margin:0 0 20px}li{margin:4px 0}
@@ -24,20 +24,27 @@ a{color:var(--teal)}.note,.kind,small{color:var(--soft);font-size:14px}.kind{mar
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 56px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{font-size:14px;color:var(--soft)}
-.bar{width:46%;position:relative}.bar i{display:block;height:24px;background:var(--teal);border-radius:4px}.bar b{position:absolute;left:8px;top:10px;line-height:24px;color:var(--bg)}
-details{border-top:1px solid var(--line)}summary{padding:12px 0;min-height:44px;cursor:pointer;font-weight:600}summary span{color:var(--soft);font-weight:400}.draft{columns:320px;column-gap:40px;padding-bottom:20px}.draft p{margin:0 0 4px}.draft h4{break-after:avoid}
+.bar{width:46%}.bar i{display:block;padding:0 8px;line-height:24px;background:var(--teal);border-radius:4px;color:var(--bg);font-style:normal;font-weight:800}
+details{border-top:1px solid var(--line)}summary{padding:12px 0;min-height:44px;cursor:pointer;font-weight:600}summary span{color:var(--soft);font-weight:400}.draft{columns:320px;column-gap:40px;padding-bottom:20px}.draft p{margin:0 0 4px}.draft h5{margin-top:14px;break-after:avoid}
 video{width:100%;max-width:300px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000;display:block}
-.past{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:20px}
-.road{columns:2 400px;column-gap:56px}.road section{break-inside:avoid;margin-bottom:28px}.road ol{padding:0;margin:0;list-style:none}.road li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.chip{flex:none;font-size:13px;line-height:1.5;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--soft)}
+.jump{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}.jump nav{flex-wrap:nowrap;margin:0;padding:0 max(16px,calc((100vw - 1160px)/2));gap:24px}.jump a{flex:none;padding:12px 0;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0;margin:0 0 12px;list-style:none;counter-reset:n}.steps li{counter-increment:n;margin:0;padding:12px 14px;border-radius:10px;background:var(--bg);line-height:1.4}.steps li::before{content:counter(n)". ";font-weight:800}.steps .you{background:var(--hot);color:var(--bg);font-weight:600}
+.ep>summary{display:flex;gap:14px;align-items:baseline;padding:14px 0;list-style:none}.ep>summary::-webkit-details-marker{display:none}.ep>summary>span{flex:1;color:inherit;font-weight:600}.ep>summary b{font-weight:800;color:var(--teal)}.ep>summary:hover>span{text-decoration:underline}.ep[open]>summary{font-size:18px}
+.body{padding:4px 0 32px}.body>section{margin-top:32px}.body>.cols{margin-top:16px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 40px;margin:0 0 16px}.plan div{display:block}.plan dt{font-size:14px;color:var(--soft)}.plan dd{font-size:16px;font-weight:400;line-height:1.5}
+.chip{flex:none;font-size:13px;line-height:1.5;padding:2px 10px;border-radius:20px;font-style:normal;border:1px solid var(--line);color:var(--soft)}
 .chip.ask{background:var(--hot);border-color:var(--hot);color:var(--bg);font-weight:600}.chip.ready,.chip.done{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:600}.chip.work{border-color:var(--teal);color:var(--teal)}
-@media(max-width:600px){.past{grid-template-columns:minmax(0,1fr)}.scene{gap:12px}.scene button{padding:8px}}
+@media(max-width:600px){.scene{gap:12px}.scene button{padding:8px}}
 </style></head><body>
 <header class="band"><h1>{{TITLE}}</h1><p>{{SUB}}</p><dl>{{FACTS}}</dl>
-<nav aria-label="Các phần">{{LINK}}<a href="#da-lam">Các tập đã làm</a><a href="#lo-trinh">Lộ trình 45 tập</a></nav></header>
-<main>{{ACTIVE}}
-<section class="band tint" id="da-lam"><h2>Các tập đã làm</h2>{{PAST}}</section>
-<section class="band" id="lo-trinh"><h2>Lộ trình 45 tập</h2><div class="road">{{ROAD}}</div><p class="note">Cập nhật lúc {{TIME}}.</p></section></main>
+<nav aria-label="Bắt đầu">{{LINK}}<a href="#tu-dau">Đi từ đầu</a></nav></header>
+<div class="jump scroll"><nav aria-label="Các chặng"><a href="#tu-dau">Mở đầu</a>{{LINKS}}</nav></div>
+<main><section class="band tint" id="tu-dau"><h2>Series này đi đâu</h2>
+<p class="lead">45 video ngắn, mỗi video trả lời một câu hỏi về Kafka và có một thí nghiệm chạy thật. Người xem đi từ chỗ chưa biết gì tới lúc vận hành được hệ thống có Kafka.</p>
+<h4>Mỗi tập đi qua sáu bước</h4><ol class="steps"><li>Chạy thí nghiệm thật</li><li>Viết ba bản, bốn góc nhìn chấm</li><li class="you">Bạn duyệt nội dung</li><li>Dựng video</li><li class="you">Bạn duyệt video</li><li>Đăng YouTube</li></ol>
+<p class="note">Chưa duyệt thì chưa sang bước sau; bạn góp ý bao nhiêu lần cũng được. Series không dạy Kafka Connect, Kafka Streams, CDC và nâng cấp cụm.</p>
+<p><a href="#tap-01">Bắt đầu từ tập 01</a></p></section>
+{{ROAD}}<p class="band note">Cập nhật lúc {{TIME}}.</p></main>
 <script>
 {
 document.addEventListener('click',ev=>{
@@ -45,5 +52,9 @@ document.addEventListener('click',ev=>{
   const s=b.closest('.scene');s.querySelector('img').src=b.dataset.img;
   for(const x of s.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
 });
+// Link tới một tập thì mở luôn tập đó.
+const go=()=>{const t=/^#tap-\d\d$/.test(location.hash)&&document.querySelector(location.hash);if(t){t.open=true;t.scrollIntoView()}};
+addEventListener('hashchange',go);go();
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#tap-"]');if(a&&a.hash===location.hash){ev.preventDefault();go()}});
 }
 </script></body></html>

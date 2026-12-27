@@ -20,13 +20,13 @@ Trạng thái nằm trong `series/kafka/MASTER-PLAN.json`. Chỉ đổi bằng `
 
 ## Trang cho người dùng
 
-File `.md` chỉ dành cho AI. Người dùng đọc và theo dõi ở một trang duy nhất: [Kafka mỗi ngày](https://claude.ai/artifact/5bRqph3RUf4p8zTvyaoM3m).
+File `.md` chỉ dành cho AI. Người dùng đọc và theo dõi ở **một trang duy nhất chứa toàn bộ series**, xếp theo thứ tự học: [Kafka mỗi ngày](https://claude.ai/artifact/5bRqph3RUf4p8zTvyaoM3m). Trang lớn dần theo từng tập; không tách trang riêng cho tập hay chặng.
 
 **Mỗi lần trạng thái, nội dung hoặc video thay đổi**, và trước mỗi lần xin duyệt:
 
 1. Có `story.json` mới thì chạy `make.py … --preview` (hoặc dựng video) để có khung hình.
-2. Chạy `.venv/bin/python -B tools/workflow/page.py`. Lệnh tạo `review/` từ dữ liệu thật và in danh sách file.
-3. Cập nhật đúng trang trên bằng `publish_files` của claude-artifacts: slug `253326f0-0b4c-4c9e-8caf-71a1fec643f0`, `base_version` lấy từ `get_artifact`, `mode: replace`, đủ các file trong danh sách. Không tạo trang mới, không đổi quyền xem.
+2. Chạy `.venv/bin/python -B tools/workflow/page.py`. Lệnh tạo `review/` từ `ROADMAP.md`, `POC-CATALOG.md`, `content/`, `story.json`, kết quả chấm và trạng thái, rồi in các file đã đổi (`files`) và file cần gỡ (`remove`).
+3. Cập nhật đúng trang trên bằng `publish_files` của claude-artifacts: slug `253326f0-0b4c-4c9e-8caf-71a1fec643f0`, `base_version` lấy từ `get_artifact`, `mode: patch`, đúng `files` và `remove` vừa in. Không tạo trang mới, không đổi quyền xem. Đăng xong chạy `page.py --published` để lần sau chỉ gửi phần đổi.
 4. Không có công cụ đó thì mở `review/index.html` cho người dùng.
 
 Khi xin duyệt, đưa link trang này và tóm tắt vài dòng trong chat; không gửi file `.md` hay bắt người dùng đọc bảng dài. Người dùng góp ý trong chat theo số cảnh. Sửa giao diện ở `tools/workflow/page.html`, không sửa trong `review/`.
