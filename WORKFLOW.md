@@ -18,6 +18,19 @@ Xem việc tiếp theo bất cứ lúc nào:
 
 Trạng thái nằm trong `series/kafka/MASTER-PLAN.json`. Chỉ đổi bằng `flow.py`, không sửa tay.
 
+## Trang cho người dùng
+
+File `.md` chỉ dành cho AI. Người dùng đọc và theo dõi ở một trang duy nhất: [Kafka mỗi ngày](https://claude.ai/artifact/5bRqph3RUf4p8zTvyaoM3m).
+
+**Mỗi lần trạng thái, nội dung hoặc video thay đổi**, và trước mỗi lần xin duyệt:
+
+1. Có `story.json` mới thì chạy `make.py … --preview` (hoặc dựng video) để có khung hình.
+2. Chạy `.venv/bin/python -B tools/workflow/page.py`. Lệnh tạo `review/` từ dữ liệu thật và in danh sách file.
+3. Cập nhật đúng trang trên bằng `publish_files` của claude-artifacts: slug `253326f0-0b4c-4c9e-8caf-71a1fec643f0`, `base_version` lấy từ `get_artifact`, `mode: replace`, đủ các file trong danh sách. Không tạo trang mới, không đổi quyền xem.
+4. Không có công cụ đó thì mở `review/index.html` cho người dùng.
+
+Khi xin duyệt, đưa link trang này và tóm tắt vài dòng trong chat; không gửi file `.md` hay bắt người dùng đọc bảng dài. Người dùng góp ý trong chat theo số cảnh. Sửa giao diện ở `tools/workflow/page.html`, không sửa trong `review/`.
+
 ## 1. Soạn nội dung
 
 1. Tạo nhánh `episode/kafka-NN` từ `develop`.
@@ -35,7 +48,7 @@ Trạng thái nằm trong `series/kafka/MASTER-PLAN.json`. Chỉ đổi bằng `
 5. Bản nhiều phiếu nhất thắng; hòa thì `ky_su` quyết định. Sửa theo góp ý, mượn ý hay của bản thua. Lỗi `ky_su` nêu về độ đúng luôn phải sửa.
 6. Viết `videos/NN-…/story.json`, xem `make.py … --preview`. **Vòng 2:** bốn góc nhìn chấm lại bản đã sửa. Còn lỗi phải sửa thì sửa rồi chấm tiếp.
 7. Ghi `content/NN-….md` và `content/reviews/NN.json` (mẫu: `reviews/02.json`), rồi chạy `flow.py content-ready N`. Lệnh từ chối nếu thiếu bản, thiếu góc nhìn, còn lỗi phải sửa, hoặc kịch bản đã đổi sau lần chấm cuối.
-8. Gửi người dùng bản thắng kèm kết quả chấm ngắn gọn, rồi **dừng**.
+8. Cập nhật trang cho người dùng, gửi link kèm tóm tắt ngắn, rồi **dừng**.
 
 Người chấm là agent, không phải khán giả thật. Phiếu của họ giúp lọc lỗi, không thay lời duyệt của người dùng.
 
@@ -44,7 +57,7 @@ Người chấm là agent, không phải khán giả thật. Phiếu của họ 
 | Người dùng nói | Lệnh |
 | --- | --- |
 | Góp ý nội dung | `flow.py content-changes N "nguyên văn"` → sửa → chấm lại → `content-ready N` |
-| Duyệt nội dung | `flow.py content-approve N "nguyên văn"` → `flow.py video-build N` → gửi video, dừng |
+| Duyệt nội dung | `flow.py content-approve N "nguyên văn"` → `flow.py video-build N` → cập nhật trang, gửi link và file video, dừng |
 | Góp ý video | `flow.py video-changes N "nguyên văn"` → sửa → `video-build N` |
 | Duyệt video | `flow.py video-approve N "nguyên văn"` → phát hành (mục 3) |
 
