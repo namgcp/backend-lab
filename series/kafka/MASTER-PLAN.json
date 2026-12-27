@@ -109,9 +109,19 @@
       "number": 2,
       "title": "Tự chạy Kafka local và đọc cấu hình tối thiểu",
       "chapter": 1,
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
-      "video_status": "awaiting_content_approval"
+      "video_status": "awaiting_content_approval",
+      "video_approval": null,
+      "content_version": 1,
+      "content_sha": "3cbfdb64e4700b1956e1995e6074dfd5ce9c85b04c874395c5895118cebdd608",
+      "history": [
+        {
+          "at": "2026-12-27T18:49:23+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ]
     },
     {
       "number": 3,
