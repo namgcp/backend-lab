@@ -126,6 +126,10 @@ def made(plan, ep, n, active):
     md = flow.content_file(n).read_text()
     video = ""
     link = f'<p><a href="{e(ep["youtube"]["url"])}">Xem trên YouTube</a>{"" if ep["video_status"] == "published" else " (riêng tư, chỉ bạn xem được)"}</p>' if ep.get("youtube", {}).get("url") else ""
+    source = json.loads((flow.REPO / "tools" / "youtube" / "channel.json").read_text())["source_url"]
+    if link and source:
+        lab = json.loads((folder / "youtube.json").read_text())["lab"]
+        link += f'<p><a href="{e(source)}/tree/kafka-{n:02}/series/kafka/{e(lab)}">Code của tập trên GitHub</a></p>'
     if ep["video_status"] == "published":
         video = link
     elif ep.get("video_sha") and flow.video_file(n).is_file():

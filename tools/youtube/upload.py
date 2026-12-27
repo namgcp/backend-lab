@@ -26,7 +26,8 @@ def metadata(n, config):
     data = json.loads((folder / "youtube.json").read_text())
     text = data["description"]
     if config["source_url"]:
-        text += f"\n\nSource của tập này: {config['source_url']}/tree/kafka-{n:02}/series/kafka/{data['lab']}"
+        first, _, rest = text.partition("\n\n")
+        text = f"{first}\n\nCode chạy thật trong video: {config['source_url']}/tree/kafka-{n:02}/series/kafka/{data['lab']}\n\n{rest}"
     flow.need(0 < len(data["title"]) <= 100, "Tiêu đề YouTube phải từ 1 đến 100 ký tự")
     flow.need(len(text.encode()) <= 5000 and not set("<>") & set(data["title"] + text), "Mô tả quá dài hoặc có ký tự < >")
     return {"snippet": {"title": data["title"], "description": text, "tags": data["tags"], "categoryId": config["category_id"], "defaultLanguage": "vi", "defaultAudioLanguage": "vi"},

@@ -45,3 +45,7 @@ Cài thư viện trên máy khác: `uv pip install --python .venv/bin/python -r 
 ## Chưa kiểm chứng
 
 Tập 01 đã đưa lên thật qua Studio (27/12/2026). Đường API mới kiểm thử bằng API giả, nên hãy xem kỹ video đầu tiên đăng bằng API.
+
+## Link GitHub trên Shorts
+
+Mô tả của mọi tập có link tới đúng tag source. YouTube [không cho bấm link trong mô tả và bình luận của Shorts](https://support.google.com/youtube/answer/13748639), nên địa chỉ repo cần hiện cả trong hình video.
