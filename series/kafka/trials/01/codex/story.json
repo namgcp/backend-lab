@@ -1,0 +1,17 @@
+{
+  "title": "Kafka là gì? Một đơn phở đi tới bếp",
+  "episode": 1,
+  "concept": "Đồ họa biên tập: giấy màu kem, mực xanh đen, đơn hàng màu cam và Kafka màu xanh ngọc. Chuyển động của tờ đơn nối ba động tác gửi, lưu, lấy.",
+  "voice": {"preset": "Hải Đăng", "engine": "vieneu", "version": "3.9.2", "backend": "onnx", "precision": "fp32"},
+  "evidence": "../evidence.json",
+  "scenes": [
+    {"id": "hook", "label": "MỘT ĐƠN PHỞ ĐI ĐÂU?", "title": ["Bấm đặt món.", "Bếp nhận bằng cách nào?"], "beats": ["Bạn bấm đặt phở.", "Đơn đi đường nào để tới bếp?", "Với Kafka, hai chương trình không gọi thẳng cho nhau."]},
+    {"id": "cast", "label": "HAI CHƯƠNG TRÌNH RIÊNG", "title": ["Một bên đặt món.", "Một bên là bếp."], "beats": ["Một bên là chương trình đặt món.", "Một bên là chương trình của bếp."]},
+    {"id": "send", "label": "01 / GỬI", "title": ["Đưa đơn", "cho Kafka."], "beats": ["Ở giữa là Kafka: hệ thống nhận và lưu dữ liệu.", "Bên đặt món gửi thông tin đơn cho Kafka.", "Ở đây, dữ liệu là một đơn phở bò."]},
+    {"id": "store", "label": "02 / LƯU", "title": ["Đơn được", "lưu lại."], "beats": ["Kafka lưu đơn lại.", "Hãy hình dung một cuốn sổ chung cho các chương trình."]},
+    {"id": "take", "label": "03 / LẤY", "title": ["Bếp đọc đơn", "từ Kafka."], "beats": ["Khi bếp đọc từ Kafka, nó nhận được thông tin đơn.", "Bếp không cần chờ một cuộc gọi từ bên đặt món."]},
+    {"id": "proof", "label": "ĐỐI CHIẾU BẰNG CHỨNG", "title": ["Cùng một mã đơn.", "Ở cả hai phía."], "beats": ["Đây là hai dòng log từ lần chạy thật được cung cấp.", "Bên gửi và bên bếp cùng có mã đơn này.", "Dữ liệu đã đi từ bên đặt món tới bếp, qua Kafka."], "evidence_log_indices": [1, 2]},
+    {"id": "recap", "label": "CHỈ CẦN NHỚ", "title": ["Gửi. Lưu. Lấy."], "beats": ["Nhớ ba việc: bên gửi đưa vào, Kafka lưu lại,", "bên nhận lấy ra.", "Hai bên không gọi trực tiếp nhau."]},
+    {"id": "question", "label": "TẬP 02 / TỰ CHẠY VÀ THỬ", "title": ["Tắt bếp trước.", "Đặt món sau."], "beats": ["Vậy nếu tắt chương trình bếp, rồi mới đặt món...", "Đơn có mất không?", "Tập hai, bạn sẽ tự chạy và thử."]}
+  ]
+}

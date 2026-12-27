@@ -1,0 +1,333 @@
+{
+  "title": "Kafka là gì? Một đơn phở đi tới bếp — bản 2",
+  "brand": "KAFKA",
+  "strapline": "/ HỌC TỪ MỘT ĐƠN ĐỒ ĂN",
+  "episode": "01",
+  "evidence": "../../evidence.json",
+  "voice": {
+    "preset": "Hải Đăng",
+    "engine": "vieneu",
+    "version": "3.9.2",
+    "backend": "onnx",
+    "precision": "fp32",
+    "speed": 1.0,
+    "pause": 0.12,
+    "scene_pause": 0.22,
+    "trim_start": 0.035,
+    "trim_end": 0.055,
+    "seed": 17
+  },
+  "checks": {
+    "duration": [
+      45,
+      90
+    ],
+    "terms": [
+      "Kafka"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "two-programs",
+      "type": "flow",
+      "label": "MỘT ĐƠN PHỞ ĐI ĐÂU?",
+      "title": [
+        "Bấm đặt món.",
+        "Bếp nhận bằng cách nào?"
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Bạn bấm đặt phở trên chương trình đặt món."
+        },
+        {
+          "text": "Một chương trình khác ở bếp cần đọc được đơn này."
+        },
+        {
+          "text": "Làm sao để hai chương trình trao đổi dữ liệu?"
+        }
+      ],
+      "visual": {
+        "mode": "pair",
+        "actors": [
+          {
+            "icon": "phone",
+            "label": "CHƯƠNG TRÌNH ĐẶT MÓN",
+            "screen": "Phở bò",
+            "button": "ĐẶT MÓN"
+          },
+          {
+            "icon": "shop",
+            "label": "CHƯƠNG TRÌNH BẾP",
+            "off": "ĐÃ TẮT"
+          }
+        ],
+        "note": "Hai chương trình riêng"
+      }
+    },
+    {
+      "id": "direct-call",
+      "type": "direct_error",
+      "label": "THỬ GỌI TRỰC TIẾP",
+      "title": [
+        "Gọi thẳng cho bếp.",
+        "Nhưng bếp đang tắt."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Giả sử bên đặt món gọi thẳng cho chương trình bếp."
+        },
+        {
+          "text": "Bếp đang tắt, nên cuộc gọi này thất bại."
+        }
+      ],
+      "visual": {
+        "actors": [
+          {
+            "icon": "phone",
+            "label": "CHƯƠNG TRÌNH ĐẶT MÓN",
+            "screen": "Phở bò",
+            "button": "ĐẶT MÓN"
+          },
+          {
+            "icon": "shop",
+            "label": "CHƯƠNG TRÌNH BẾP",
+            "off": "ĐÃ TẮT"
+          }
+        ],
+        "error": "Cuộc gọi thất bại",
+        "note": "Tình huống minh họa; không phải log chạy thật"
+      }
+    },
+    {
+      "id": "send",
+      "type": "flow",
+      "label": "01 / GỬI",
+      "title": [
+        "Đưa đơn",
+        "cho Kafka."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Với Kafka, hai chương trình không gọi thẳng cho nhau."
+        },
+        {
+          "text": "Bên đặt món gửi thông tin đơn cho Kafka."
+        },
+        {
+          "text": "Kafka là hệ thống nhận và lưu dữ liệu."
+        }
+      ],
+      "visual": {
+        "mode": "send",
+        "nodes": [
+          {
+            "label": "ĐẶT MÓN",
+            "sub": "Chương trình gửi"
+          },
+          {
+            "label": "KAFKA",
+            "sub": "Nhận và lưu dữ liệu"
+          },
+          {
+            "label": "BẾP",
+            "sub": "Chương trình đọc"
+          }
+        ],
+        "steps": [
+          "GỬI",
+          "LƯU",
+          "ĐỌC"
+        ],
+        "focus": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "store",
+      "type": "flow",
+      "label": "02 / LƯU",
+      "title": [
+        "Đơn được",
+        "lưu lại."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Ở đây, dữ liệu là một đơn phở bò."
+        },
+        {
+          "text": "Hãy hình dung Kafka như cuốn sổ chung cho các chương trình."
+        }
+      ],
+      "visual": {
+        "mode": "store",
+        "label": "KAFKA",
+        "sub": "NHẬN & LƯU DỮ LIỆU",
+        "payload": "ĐƠN PHỞ BÒ",
+        "note": "Ví như một cuốn sổ chung"
+      }
+    },
+    {
+      "id": "read",
+      "type": "flow",
+      "label": "03 / ĐỌC",
+      "title": [
+        "Bếp đọc đơn.",
+        "Đơn vẫn còn."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Chương trình bếp đọc thông tin đơn từ Kafka."
+        },
+        {
+          "text": "Bếp đọc xong, đơn vẫn còn trong Kafka."
+        },
+        {
+          "text": "Đọc không có nghĩa là xóa đơn."
+        }
+      ],
+      "visual": {
+        "mode": "read",
+        "nodes": [
+          {
+            "label": "KAFKA",
+            "sub": "Đơn được lưu lại"
+          },
+          {
+            "label": "BẾP",
+            "sub": "Chương trình đọc"
+          }
+        ],
+        "payload": "ĐƠN PHỞ BÒ",
+        "request": "Bếp đọc",
+        "retained": "VẪN CÒN"
+      }
+    },
+    {
+      "id": "proof",
+      "type": "log",
+      "label": "ĐỐI CHIẾU BẰNG CHỨNG",
+      "title": [
+        "Cùng một mã đơn.",
+        "Ở cả hai phía."
+      ],
+      "tag": "TRÍCH LOG CHẠY THẬT",
+      "beats": [
+        {
+          "text": "Đây là log chạy thật: bên đặt món đã gửi đơn."
+        },
+        {
+          "text": "Bên bếp nhận được đúng mã đơn đó."
+        },
+        {
+          "text": "Thông tin đã đi từ bên đặt món tới bếp, qua Kafka."
+        }
+      ],
+      "visual": {
+        "indices": [
+          1,
+          2
+        ],
+        "labels": [
+          "BÊN ĐẶT MÓN",
+          "BÊN BẾP"
+        ],
+        "highlight_word": 2,
+        "source_label": "Nguồn: evidence.json",
+        "run_label": "Lần chạy"
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "label": "CHỈ CẦN NHỚ",
+      "title": [
+        "Gửi. Lưu. Đọc."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Bên gửi đưa dữ liệu vào."
+        },
+        {
+          "text": "Kafka lưu lại để bên nhận đọc."
+        },
+        {
+          "text": "Hai bên không gọi trực tiếp nhau."
+        }
+      ],
+      "visual": {
+        "mode": "send",
+        "nodes": [
+          {
+            "label": "ĐẶT MÓN",
+            "sub": "Chương trình gửi"
+          },
+          {
+            "label": "KAFKA",
+            "sub": "Nhận và lưu dữ liệu"
+          },
+          {
+            "label": "BẾP",
+            "sub": "Chương trình đọc"
+          }
+        ],
+        "steps": [
+          "GỬI",
+          "LƯU",
+          "ĐỌC"
+        ],
+        "focus": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "type": "question",
+      "label": "TẬP 02 / TỰ CHẠY VÀ THỬ",
+      "title": [
+        "Tắt bếp trước.",
+        "Đặt món sau."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Vậy nếu tắt chương trình bếp, rồi mới đặt món,"
+        },
+        {
+          "text": "đơn có mất không?"
+        },
+        {
+          "text": "Tập hai, bạn sẽ tự chạy và thử."
+        }
+      ],
+      "visual": {
+        "actors": [
+          {
+            "icon": "shop",
+            "label": "TẮT TRƯỚC",
+            "off": "ĐÃ TẮT"
+          },
+          {
+            "icon": "phone",
+            "label": "ĐẶT SAU",
+            "screen": "Phở bò",
+            "button": "ĐẶT MÓN"
+          }
+        ],
+        "question": "Đơn có mất không?",
+        "next": "Tập 02 · Bạn tự kiểm chứng"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Kafka là gì? Dữ liệu đi từ nơi gửi đến nơi nhận như thế nào? | Kafka 01",
+  "description": "Bạn bấm đặt phở, bếp nhận được đơn. Kafka đứng ở đâu trong quãng đường đó?\n\nTập này giải thích: bên gửi đưa dữ liệu cho Kafka, Kafka lưu lại, bên nhận đọc từ Kafka. Đọc xong, dữ liệu vẫn còn.\n\nThực nghiệm: hai chương trình Python riêng, Kafka 4.4.0 chạy trên máy. Log trong video là log chạy thật.\nCần biết trước: không cần kiến thức Kafka.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #LapTrinh",
+  "tags": ["kafka", "apache kafka", "kafka là gì", "học kafka", "backend", "lập trình"],
+  "lab": "labs/01-intro"
+}

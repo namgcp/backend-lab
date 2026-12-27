@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "label": "",
+  "caption": "Bạn đặt một tô phở trên điện thoại. Vài giây sau, bếp đã thấy đơn. Ở giữa có gì?",
+  "speech": "Bạn đặt một tô phở trên điện thoại. Vài giây sau, bếp đã thấy đơn. Ở giữa có gì?"
+ },
+ {
+  "id": "direct",
+  "label": "SƠ ĐỒ MINH HỌA",
+  "caption": "Cách dễ nghĩ nhất: ứng dụng gọi thẳng cho bếp. Nhưng nếu đúng lúc đó bếp tắt máy, cuộc gọi sẽ thất bại.",
+  "speech": "Cách dễ nghĩ nhất: ứng dụng gọi thẳng cho bếp. Nhưng nếu đúng lúc đó bếp tắt máy, cuộc gọi sẽ thất bại."
+ },
+ {
+  "id": "kafka",
+  "label": "SƠ ĐỒ MINH HỌA",
+  "caption": "Giờ đặt Kafka vào giữa. Ứng dụng đưa đơn cho Kafka. Kafka lưu đơn lại. Rồi bếp tự đến lấy đơn từ Kafka.",
+  "speech": "Giờ đặt Kafka vào giữa. Ứng dụng đưa đơn cho Kafka. Kafka lưu đơn lại. Rồi bếp tự đến lấy đơn từ Kafka."
+ },
+ {
+  "id": "shelf",
+  "label": "SƠ ĐỒ MINH HỌA",
+  "caption": "Giống giá kẹp đơn trong quán. Người phục vụ kẹp đơn lên rồi đi làm việc khác. Đầu bếp rảnh tay thì đến xem. Điểm khác là: bếp đọc xong, đơn vẫn còn trong Kafka.",
+  "speech": "Giống giá kẹp đơn trong quán. Người phục vụ kẹp đơn lên rồi đi làm việc khác. Đầu bếp rảnh tay thì đến xem. Điểm khác là: bếp đọc xong, đơn vẫn còn trong Kafka."
+ },
+ {
+  "id": "run",
+  "label": "LOG CHẠY THẬT",
+  "caption": "Mình chạy thử với Kafka thật, bằng hai chương trình riêng. Đặt một tô phở, mã đơn 001. Bếp nhận được đúng mã đó.",
+  "speech": "Mình chạy thử với Kafka thật, bằng hai chương trình riêng. Đặt một tô phở, mã đơn không không một. Bếp nhận được đúng mã đó."
+ },
+ {
+  "id": "code",
+  "label": "CODE THẬT",
+  "caption": "Nhìn vào code. Bên đặt món chỉ có địa chỉ của Kafka. Bên bếp cũng vậy. Không bên nào biết địa chỉ của bên kia.",
+  "speech": "Nhìn vào code. Bên đặt món chỉ có địa chỉ của Kafka. Bên bếp cũng vậy. Không bên nào biết địa chỉ của bên kia."
+ },
+ {
+  "id": "recap",
+  "label": "GHI NHỚ",
+  "caption": "Vậy Kafka là hệ thống nhận dữ liệu, lưu lại, và cho nơi khác đến đọc.",
+  "speech": "Vậy Kafka là hệ thống nhận dữ liệu, lưu lại, và cho nơi khác đến đọc."
+ },
+ {
+  "id": "next",
+  "label": "TẬP SAU",
+  "caption": "Thử đoán nhé: tắt bếp rồi mới đặt món, đơn có mất không? Tập sau, bạn tự chạy Kafka trên máy và tìm câu trả lời.",
+  "speech": "Thử đoán nhé: tắt bếp rồi mới đặt món, đơn có mất không? Tập sau, bạn tự chạy Kafka trên máy và tìm câu trả lời."
+ }
+]

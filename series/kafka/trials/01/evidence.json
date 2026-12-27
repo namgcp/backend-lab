@@ -1,0 +1,92 @@
+{
+  "run": "e7d642e5",
+  "thoi_diem_utc": "2026-12-27T10:15:02+00:00",
+  "moi_truong": {
+    "kafka_image": "apache/kafka:4.4.0",
+    "confluent_kafka": "2.16.2",
+    "librdkafka": "2.16.0",
+    "python": "3.13.18",
+    "topology": "1 broker, 1 partition, 1 bản sao"
+  },
+  "checks": [
+    "cùng mã đơn hiện ở bên gửi và bên nhận",
+    "bên gửi và bên nhận là hai tiến trình riêng",
+    "bếp đã tắt, ba đơn vẫn gửi thành công",
+    "mở lại bếp, nhận đủ ba đơn đã chờ",
+    "không có đơn nào khác được nhận trong 3 giây tiếp theo"
+  ],
+  "log": [
+    {
+      "giay": 0.181,
+      "ben": "bếp",
+      "pid": 84912,
+      "dong": "BẾP MỞ CỬA"
+    },
+    {
+      "giay": 0.249,
+      "ben": "đặt",
+      "pid": 84913,
+      "dong": "ĐÃ GỬI   DH-001  Phở bò"
+    },
+    {
+      "giay": 0.297,
+      "ben": "bếp",
+      "pid": 84912,
+      "dong": "BẾP NHẬN DH-001  Phở bò"
+    },
+    {
+      "giay": 0.502,
+      "ben": "bếp",
+      "pid": 84912,
+      "dong": "BẾP ĐÓNG CỬA"
+    },
+    {
+      "giay": 0.646,
+      "ben": "đặt",
+      "pid": 84914,
+      "dong": "ĐÃ GỬI   DH-002  Bún chả"
+    },
+    {
+      "giay": 0.7,
+      "ben": "đặt",
+      "pid": 84915,
+      "dong": "ĐÃ GỬI   DH-003  Cơm tấm"
+    },
+    {
+      "giay": 0.758,
+      "ben": "đặt",
+      "pid": 84916,
+      "dong": "ĐÃ GỬI   DH-004  Bánh mì"
+    },
+    {
+      "giay": 0.864,
+      "ben": "bếp",
+      "pid": 84917,
+      "dong": "BẾP MỞ CỬA"
+    },
+    {
+      "giay": 0.867,
+      "ben": "bếp",
+      "pid": 84917,
+      "dong": "BẾP NHẬN DH-002  Bún chả"
+    },
+    {
+      "giay": 0.867,
+      "ben": "bếp",
+      "pid": 84917,
+      "dong": "BẾP NHẬN DH-003  Cơm tấm"
+    },
+    {
+      "giay": 0.867,
+      "ben": "bếp",
+      "pid": 84917,
+      "dong": "BẾP NHẬN DH-004  Bánh mì"
+    },
+    {
+      "giay": 3.899,
+      "ben": "bếp",
+      "pid": 84917,
+      "dong": "BẾP ĐÓNG CỬA"
+    }
+  ]
+}

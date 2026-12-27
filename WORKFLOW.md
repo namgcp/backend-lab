@@ -1,0 +1,80 @@
+# Quy trình mỗi ngày một video
+
+Mỗi ngày làm tiếp một tập. Có hai chỗ dừng chờ người dùng; hai chỗ này lặp lại không giới hạn số lần cho tới khi người dùng nói duyệt.
+
+```text
+POC chạy thật → ba bản kịch bản → bốn góc nhìn chấm, bỏ phiếu → sửa bản thắng, chấm lại
+      → [CỬA 1: người dùng duyệt nội dung] ⟲ góp ý thì sửa, chấm lại, gửi lại
+      → dựng video
+      → [CỬA 2: người dùng duyệt video] ⟲ góp ý thì sửa, dựng lại, gửi lại
+      → gộp vào main, gắn tag → tự đăng YouTube
+```
+
+Xem việc tiếp theo bất cứ lúc nào:
+
+```sh
+.venv/bin/python tools/workflow/flow.py status
+```
+
+Trạng thái nằm trong `series/kafka/MASTER-PLAN.json`. Chỉ đổi bằng `flow.py`, không sửa tay.
+
+## 1. Soạn nội dung
+
+1. Tạo nhánh `episode/kafka-NN` từ `develop`.
+2. Làm POC trong `series/kafka/labs/NN-…/` theo [POC-CATALOG](series/kafka/POC-CATALOG.md), chạy thật, lưu `artifacts/evidence.json`.
+3. Viết **ít nhất ba bản kịch bản có góc mở khác hẳn nhau**, không phải ba cách diễn đạt của một bản.
+4. **Vòng 1.** Bốn người chấm độc lập (bốn agent riêng, không thấy ý kiến của nhau) chấm cả ba bản, bầu một bản và nêu câu cần sửa:
+
+| Mã | Góc nhìn | Chấm gì |
+| --- | --- | --- |
+| `nguoi_moi` | Lập trình viên chưa dùng Kafka | Hiểu và nhớ được gì, câu nào rối |
+| `ky_su` | Kỹ sư vận hành Kafka, đọc cả source | Câu sai hoặc nói quá bằng chứng |
+| `nguoi_luot` | Người lướt Shorts | Vuốt đi ở giây nào, 3 giây đầu |
+| `bien_tap` | Biên tập lời đọc | Lời tự nhiên, mạch nối, lời khớp hình |
+
+5. Bản nhiều phiếu nhất thắng; hòa thì `ky_su` quyết định. Sửa theo góp ý, mượn ý hay của bản thua. Lỗi `ky_su` nêu về độ đúng luôn phải sửa.
+6. Viết `videos/NN-…/story.json`, xem `make.py … --preview`. **Vòng 2:** bốn góc nhìn chấm lại bản đã sửa. Còn lỗi phải sửa thì sửa rồi chấm tiếp.
+7. Ghi `content/NN-….md` và `content/reviews/NN.json` (mẫu: `reviews/02.json`), rồi chạy `flow.py content-ready N`. Lệnh từ chối nếu thiếu bản, thiếu góc nhìn, còn lỗi phải sửa, hoặc kịch bản đã đổi sau lần chấm cuối.
+8. Gửi người dùng bản thắng kèm kết quả chấm ngắn gọn, rồi **dừng**.
+
+Người chấm là agent, không phải khán giả thật. Phiếu của họ giúp lọc lỗi, không thay lời duyệt của người dùng.
+
+## 2. Hai cửa duyệt
+
+| Người dùng nói | Lệnh |
+| --- | --- |
+| Góp ý nội dung | `flow.py content-changes N "nguyên văn"` → sửa → chấm lại → `content-ready N` |
+| Duyệt nội dung | `flow.py content-approve N "nguyên văn"` → `flow.py video-build N` → gửi video, dừng |
+| Góp ý video | `flow.py video-changes N "nguyên văn"` → sửa → `video-build N` |
+| Duyệt video | `flow.py video-approve N "nguyên văn"` → phát hành (mục 3) |
+
+- Duyệt phải là lời thật của người dùng về đúng bản đó. Im lặng, đã xem, hay ý kiến của agent không phải là duyệt.
+- Sửa lời đọc, tiêu đề hoặc phụ đề sau khi duyệt nội dung thì phải quay lại cửa 1. Sửa hình, nhãn, tốc độ giọng thì chỉ cần cửa 2.
+- Sau `video-build`, nếu có dòng `CẦN NGHE KỸ` thì báo người dùng đúng các giây đó.
+
+## 3. Phát hành và git flow
+
+| Nhánh | Chứa gì |
+| --- | --- |
+| `main` | Chỉ các tập đã duyệt video. Mỗi tập có tag `kafka-NN`. |
+| `develop` | Công cụ, kế hoạch và các tập đã duyệt. |
+| `episode/kafka-NN` | Tập đang làm. Mỗi lần gửi duyệt là một commit. |
+
+Công cụ dùng chung sửa trên `feature/<tên>`, gộp vào `develop`. Lỗi của tập đã phát hành sửa trên `hotfix/kafka-NN`, tag mới `kafka-NN.1`; giữ nguyên tag cũ.
+
+Khi video được duyệt, commit trạng thái trên nhánh tập rồi:
+
+```sh
+git switch develop && git merge --no-ff episode/kafka-NN
+git switch main && git merge --no-ff develop && git tag -a kafka-NN -m "Kafka NN"
+git switch develop
+.venv/bin/python tools/youtube/upload.py publish NN
+```
+
+Sau khi đăng, commit trạng thái mới trên `develop`. Video, giọng đọc và log chạy nằm trong `artifacts/`, không đưa vào git.
+
+**Chưa có remote.** Khi người dùng gắn remote và cho phép push, đẩy `main`, `develop` và tag, rồi điền `source_url` trong `tools/youtube/channel.json`. Trước đó không push.
+
+## 4. YouTube
+
+Cần kết nối kênh một lần: [hướng dẫn](tools/youtube/README.md). Khi chưa kết nối, tập đã duyệt nằm trong hàng chờ và được đăng khi kết nối xong. Đăng sai kênh, sai file hoặc file chưa duyệt đều bị chặn.

@@ -1,0 +1,18 @@
+[2026-12-27 17:24:04.576] [ctranslate2] [thread 15257615] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+0.00–2.76:  Bạn bấm đặt phở. Đơn đi đường nào để tới bếp?
+3.24–5.72:  Với Kafka, hai chương trình không gọi thảm cho nhau.
+6.56–10.26:  Một bên là chương trình đặt món. Một bên là chương trình của bếp.
+10.92–13.84:  Ở giữa là Kafka, hệ thống nhận và lưu dữ liệu.
+14.32–16.28:  Bên đặt món gửi thông tin đơn cho Kafka.
+17.18–19.02:  Ở đây, dữ liệu là một đơn phở bò.
+19.76–23.60:  Kafka lưu đơn lại. Hay hình dung một cuốn sổ chung cho các chương trình.
+24.46–27.02:  Khi bếp đọc từ Kafka, nó nhận được thông tin đơn.
+27.02–29.70:  Bếp không cần chờ một cuộc gọi từ bên đặt món.
+30.54–32.82:  Đây là hai dòng lock từ lần chạy thật được cung cấp.
+33.28–35.22:  Bên gửi và bên bếp cũng có mã đơn này.
+35.84–38.68:  Dữ liệu đã đi từ bên đặt món tới bếp qua Kafka.
+39.70–42.20:  Nhớ ba việc, bên gửi đưa vào Kafka lưu lại.
+42.60–45.70:  Bên nhận lấy ra. Hai bên không gọi trực tiếp nhau.
+46.44–48.80:  Vậy nêu tất chương trình bếp rồi mới đặt món.
+49.50–50.26:  Đơn có mất không.
+51.18–53.32:  Thập 2, bạn sẽ tự chạy và thử.

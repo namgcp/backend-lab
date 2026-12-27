@@ -1,0 +1,27 @@
+{
+  "full_mp4_decode": "passed",
+  "decoded_video_frames": 1624,
+  "duration_seconds": 54.13333333333333,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "video_codec": "H.264 / yuv420p",
+  "audio_codec": "AAC / 48000 Hz / mono",
+  "subtitle_cues": 21,
+  "caption_timing": "measured per utterance",
+  "all_frame_text_bounds": "asserted during rendering",
+  "audio_loudness_lufs": -16.73,
+  "audio_true_peak_dbtp": -1.36,
+  "aac_samples_peak": 0.8537961840629578,
+  "evidence_run": "e7d642e5",
+  "visual_review": "See REVIEW.md; extracted MP4 frames included",
+  "human_listening_review": false,
+  "sha256": {
+    "video.mp4": "fa0c3a44e4796e4168cecc5f2c2ad76d8f347b4843ea68f4720700ad0122bceb",
+    "subtitles.vi.srt": "89136768e371cff12f0b08c5d5178415db4217adbcb79845a793044969764b75",
+    "story.json": "ddbdf6aadaca6c7d3ef44746e6947a681cd50ccb5abf0a2bbee22946de8a0430",
+    "evidence.json": "7f479e4f6cd60b86fd663e446db5d4c846e249be9e49c31d96df585c6274a341"
+  }
+}
