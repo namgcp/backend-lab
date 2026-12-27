@@ -125,11 +125,12 @@ def made(plan, ep, n, active):
     story = json.loads((folder / "story.json").read_text())
     md = flow.content_file(n).read_text()
     video = ""
+    link = f'<p><a href="{e(ep["youtube"]["url"])}">Xem trên YouTube</a>{"" if ep["video_status"] == "published" else " (riêng tư, chỉ bạn xem được)"}</p>' if ep.get("youtube", {}).get("url") else ""
     if ep["video_status"] == "published":
-        video = f'<p><a href="{e(ep["youtube"]["url"])}">Xem trên YouTube</a></p>'
+        video = link
     elif ep.get("video_sha") and flow.video_file(n).is_file():
         shutil.copy(flow.video_file(n), OUT / f"{n:02}.mp4")
-        video = f'<video controls playsinline preload="none" poster="{n:02}-01-01.jpg" src="{n:02}.mp4" width="1080" height="1920"></video>'
+        video = f'<video controls playsinline preload="none" poster="{n:02}-01-01.jpg" src="{n:02}.mp4" width="1080" height="1920"></video>' + link
     approval = ep.get("video_approval") or ep.get("content_approval")
     said = f'<p class="note">Bạn đã duyệt {"video" if ep.get("video_approval") else "nội dung"} ngày {when(approval["at"])}: “{e(approval["user_statement"])}”</p>' if approval else ""
     notes = [h for h in ep.get("history", []) if h.get("note")]

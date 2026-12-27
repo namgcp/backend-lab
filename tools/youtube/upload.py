@@ -3,6 +3,7 @@
   login            Người dùng tự đăng nhập Google một lần, rồi ghi nhận kênh sẽ đăng.
   publish N        Đăng tập N, chỉ khi video đã được duyệt và file không đổi. Chạy lại an toàn.
   publish N --dry-run   Chỉ in thông tin sẽ đăng.
+  record N ID CHẾ_ĐỘ   Ghi lại video đã đưa lên hoặc đổi chế độ bằng YouTube Studio.
 """
 import argparse
 import json
@@ -69,7 +70,9 @@ def login():
     creds = InstalledAppFlow.from_client_secrets_file(secret, SCOPES).run_local_server(port=0)
     write_private(SECRETS / "token.json", creds.to_json())
     config = json.loads(CONFIG.read_text())
-    config["channel_id"], config["channel_title"] = my_channel(client())
+    channel, title = my_channel(client())
+    flow.need(config["channel_id"] in (None, channel), f"CHẶN: vừa đăng nhập kênh {title}, khác kênh đã ghi nhận {config['channel_title']}")
+    config["channel_id"], config["channel_title"] = channel, title
     save_config(config)
     print(f"Đã kết nối kênh: {config['channel_title']} ({config['channel_id']})")
 
@@ -94,6 +97,23 @@ def send(request):
     return response["id"]
 
 
+def record(n, video_id, privacy):
+    plan, config = flow.load(), json.loads(CONFIG.read_text())
+    ep = flow.episode(plan, n)
+    done = ep.setdefault("youtube", {})
+    same = done.get("video_id") == video_id
+    if not (same and ep["video_status"] == "published"):
+        flow.check_publishable(ep, n)
+    if not same:
+        done.clear()
+    done.pop("uploading", None)
+    done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=privacy, playlist=bool(config["playlist_id"]), video_sha=ep["video_approval"]["video_sha"])
+    ep["video_status"] = "published" if privacy == "public" else "approved"
+    flow.record(ep, "youtube_" + privacy, url=done["url"])
+    flow.save(plan)
+    print(f"Đã ghi tập {n:02}: {done['url']} ({privacy})")
+
+
 def publish(n, dry_run):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -110,8 +130,10 @@ def publish(n, dry_run):
     api = client()
     flow.need(my_channel(api)[0] == config["channel_id"], "CHẶN: tài khoản đang kết nối không phải kênh đã ghi nhận")
     if ep["video_status"] != "published":
+        flow.need(done.get("video_sha") != ep["video_approval"]["video_sha"], f"CHẶN: đúng file này đã ở trên YouTube ({done.get('url')}, {done.get('privacy')}). Đổi chế độ trong YouTube Studio rồi chạy record")
         # Đánh dấu trước khi gửi: nếu chết giữa chừng thì không tự đăng lần hai.
         flow.need(not done.get("uploading"), "CHẶN: lần đăng trước dừng giữa chừng. Kiểm tra kênh xem video đã có chưa rồi mới sửa trạng thái")
+        done.clear()
         done["uploading"] = flow.now()
         flow.save(plan)
         media = MediaFileUpload(str(flow.video_file(n)), mimetype="video/mp4", chunksize=1024 * 1024, resumable=True)
@@ -123,7 +145,7 @@ def publish(n, dry_run):
                 flow.save(plan)
             raise
         done.pop("uploading")
-        done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=config["privacy"])
+        done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=config["privacy"], video_sha=ep["video_approval"]["video_sha"])
         ep["video_status"] = "published"
         flow.record(ep, "published", url=done["url"])
         flow.save(plan)
@@ -150,9 +172,18 @@ def main():
     p = sub.add_parser("publish")
     p.add_argument("episode", type=int)
     p.add_argument("--dry-run", action="store_true")
+    r = sub.add_parser("record")
+    r.add_argument("episode", type=int)
+    r.add_argument("video_id")
+    r.add_argument("privacy", choices=["private", "unlisted", "public"])
     args = parser.parse_args()
     try:
-        login() if args.command == "login" else publish(args.episode, args.dry_run)
+        if args.command == "login":
+            login()
+        elif args.command == "record":
+            record(args.episode, args.video_id, args.privacy)
+        else:
+            publish(args.episode, args.dry_run)
     except flow.Refuse as e:
         print(e, file=sys.stderr)
         return 1

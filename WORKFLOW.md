@@ -90,4 +90,4 @@ Sau khi đăng, commit trạng thái mới trên `develop`. Video, giọng đọ
 
 ## 4. YouTube
 
-Cần kết nối kênh một lần: [hướng dẫn](tools/youtube/README.md). Khi chưa kết nối, tập đã duyệt nằm trong hàng chờ và được đăng khi kết nối xong. Đăng sai kênh, sai file hoặc file chưa duyệt đều bị chặn.
+Kênh và danh sách phát đã ghi trong `tools/youtube/channel.json`. Khi chưa kết nối API, tải lên bằng YouTube Studio trong Chrome của người dùng rồi chạy `upload.py record`; xem [hướng dẫn](tools/youtube/README.md). Tập đang riêng tư chỉ chuyển công khai khi người dùng nói rõ. Đăng sai kênh, sai file hoặc file chưa duyệt đều bị chặn.

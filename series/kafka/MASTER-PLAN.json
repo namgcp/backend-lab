@@ -100,10 +100,23 @@
           "at": "2026-12-27T18:40:06+07:00",
           "step": "video_approve",
           "version": 2
+        },
+        {
+          "at": "2026-12-27T23:13:58+07:00",
+          "step": "youtube_private",
+          "url": "https://www.youtube.com/watch?v=r-x0IqhA-AM"
         }
       ],
       "video_version": 2,
-      "video_sha": "b8b4f575e4794b788475d7b94fce881075169a37dc744642c8aeef7b0ed71513"
+      "video_sha": "b8b4f575e4794b788475d7b94fce881075169a37dc744642c8aeef7b0ed71513",
+      "youtube": {
+        "video_id": "r-x0IqhA-AM",
+        "url": "https://www.youtube.com/watch?v=r-x0IqhA-AM",
+        "at": "2026-12-27T23:13:58+07:00",
+        "privacy": "private",
+        "playlist": true,
+        "video_sha": "b8b4f575e4794b788475d7b94fce881075169a37dc744642c8aeef7b0ed71513"
+      }
     },
     {
       "number": 2,

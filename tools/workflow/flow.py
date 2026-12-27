@@ -157,7 +157,7 @@ def check_publishable(ep, n):
 
 def next_step(plan):
     """Việc cần làm: đăng hết bản đã duyệt, rồi tới tập đầu tiên chưa duyệt video."""
-    todo = [f"Tập {e['number']:02}: video đã duyệt, chờ đăng YouTube" for e in plan["episodes"] if e["video_status"] == "approved"]
+    todo = [f"Tập {e['number']:02}: " + ("đã ở trên YouTube, chưa công khai, CHỜ NGƯỜI DÙNG CHO CÔNG KHAI" if e.get("youtube", {}).get("video_sha") == e["video_approval"]["video_sha"] else "video đã duyệt, chờ đăng YouTube") for e in plan["episodes"] if e["video_status"] == "approved"]
     for ep in plan["episodes"]:
         n = ep["number"]
         if ep["video_status"] in ("approved", "published"):
