@@ -86,7 +86,7 @@ git switch develop
 
 Sau khi đăng, commit trạng thái mới trên `develop`. Video, giọng đọc và log chạy nằm trong `artifacts/`, không đưa vào git.
 
-**Remote công khai:** [namphamhaotrinity/backend-lab](https://github.com/namphamhaotrinity/backend-lab). Trước khi đăng YouTube, đẩy `main`, `develop` và tag của tập (`git push origin main develop kafka-NN`), rồi mở thử link source không đăng nhập. Không đẩy nhánh `episode/…` đang chờ duyệt. Mọi thứ đẩy lên đều công khai: không có bí mật, email riêng hay đường dẫn máy cá nhân.
+**Remote công khai:** [namgcp/backend-lab](https://github.com/namgcp/backend-lab). Trước khi đăng YouTube, đẩy `main`, `develop` và tag của tập (`git push origin main develop kafka-NN`), rồi mở thử link source không đăng nhập. Không đẩy nhánh `episode/…` đang chờ duyệt. Mọi thứ đẩy lên đều công khai: không có bí mật, email riêng hay đường dẫn máy cá nhân.
 
 ## 4. YouTube
 

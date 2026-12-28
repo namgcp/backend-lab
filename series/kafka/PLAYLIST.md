@@ -12,7 +12,7 @@ Mỗi tập giải thích một ý chính và có source code thực nghiệm đ
 
 Hãy bắt đầu từ tập 01 và xem theo thứ tự. Nếu đã biết một phần, xem yêu cầu kiến thức của tập muốn học trong mục lục source.
 
-Source và mục lục: https://github.com/namphamhaotrinity/backend-lab
+Source và mục lục: https://github.com/namgcp/backend-lab
 
 Source cập nhật theo tiến độ từng tập. Mỗi tập giữ mốc commit/tag riêng để chạy lại đúng phiên bản trong video. Quy trình chi tiết: [SOURCE-WORKFLOW.md](SOURCE-WORKFLOW.md).
 
