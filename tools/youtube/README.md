@@ -1,6 +1,6 @@
 # Đăng YouTube
 
-Có hai đường. **Qua YouTube Studio** dùng được ngay: Claude tải lên bằng Chrome đang đăng nhập của bạn, cần Chrome mở. **Tự động bằng API** chạy không cần Chrome, sau khi bạn làm một lần các bước ở dưới.
+Có hai đường. **Qua YouTube Studio** dùng được ngay: AI có quyền điều khiển Chrome tải lên bằng tài khoản đang đăng nhập của bạn; không có quyền đó thì bạn tự tải lên. **Tự động bằng API** chạy không cần Chrome, sau khi bạn làm một lần các bước ở dưới.
 
 Đưa lên bằng Studio, hoặc đổi chế độ hiển thị trong Studio, thì ghi lại ngay để không bị tải lên lần hai:
 

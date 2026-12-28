@@ -151,9 +151,9 @@ def headline(plan, ep):
         return "Chưa có việc nào chờ bạn", ""
     n, s = ep["number"], state(plan, ep)
     if ep["video_status"] == "awaiting_approval":
-        return f"Video tập {n:02} chờ bạn duyệt", f"Bản {ep['video_version']}. Nghe hết một lượt, rồi nhắn “duyệt video” hoặc góp ý trong chat với Claude."
+        return f"Video tập {n:02} chờ bạn duyệt", f"Bản {ep['video_version']}. Nghe hết một lượt, rồi nhắn “duyệt video” hoặc góp ý trong chat."
     if s == "ask":
-        return f"Nội dung tập {n:02} chờ bạn duyệt", f"Bản {ep['content_version']}. Đọc các cảnh bên dưới, rồi nhắn “duyệt nội dung” hoặc góp ý theo số cảnh trong chat với Claude."
+        return f"Nội dung tập {n:02} chờ bạn duyệt", f"Bản {ep['content_version']}. Đọc các cảnh bên dưới, rồi nhắn “duyệt nội dung” hoặc góp ý theo số cảnh trong chat."
     return f"Đang làm tập {n:02}", "Chưa có gì cần bạn duyệt lúc này."
 
 
