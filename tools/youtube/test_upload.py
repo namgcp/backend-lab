@@ -49,8 +49,7 @@ class Publish(unittest.TestCase):
         with patch("builtins.print"):
             upload.record(1, "VID", "private")
         self.assertEqual(flow.load()["episodes"][0]["video_status"], "approved")
-        with self.assertRaises(flow.Refuse):
-            self.run_publish(send)
+        self.run_publish(send)
         send.assert_not_called()
         with patch("builtins.print"):
             upload.record(1, "VID", "public")

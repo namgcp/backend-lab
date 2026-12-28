@@ -7,7 +7,7 @@ POC chạy thật → ba bản kịch bản → bốn góc nhìn chấm, bỏ ph
       → [CỬA 1: người dùng duyệt nội dung] ⟲ góp ý thì sửa, chấm lại, gửi lại
       → dựng video
       → [CỬA 2: người dùng duyệt video] ⟲ góp ý thì sửa, dựng lại, gửi lại
-      → gộp vào main, gắn tag → tự đăng YouTube
+      → gộp vào main, gắn tag → tự tải lên YouTube (riêng tư) → người dùng cho phép thì công khai
 ```
 
 Xem việc tiếp theo bất cứ lúc nào:

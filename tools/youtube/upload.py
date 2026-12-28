@@ -130,8 +130,8 @@ def publish(n, dry_run):
     flow.need(config["channel_id"], "Chưa kết nối kênh YouTube. Người dùng cần làm theo tools/youtube/README.md")
     api = client()
     flow.need(my_channel(api)[0] == config["channel_id"], "CHẶN: tài khoản đang kết nối không phải kênh đã ghi nhận")
-    if ep["video_status"] != "published":
-        flow.need(done.get("video_sha") != ep["video_approval"]["video_sha"], f"CHẶN: đúng file này đã ở trên YouTube ({done.get('url')}, {done.get('privacy')}). Đổi chế độ trong YouTube Studio rồi chạy record")
+    # Đúng file này đã ở trên YouTube thì chỉ làm nốt danh sách phát và phụ đề.
+    if not (done.get("video_id") and done.get("video_sha") == ep["video_approval"]["video_sha"]):
         # Đánh dấu trước khi gửi: nếu chết giữa chừng thì không tự đăng lần hai.
         flow.need(not done.get("uploading"), "CHẶN: lần đăng trước dừng giữa chừng. Kiểm tra kênh xem video đã có chưa rồi mới sửa trạng thái")
         done.clear()
@@ -147,8 +147,8 @@ def publish(n, dry_run):
             raise
         done.pop("uploading")
         done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=config["privacy"], video_sha=ep["video_approval"]["video_sha"])
-        ep["video_status"] = "published"
-        flow.record(ep, "published", url=done["url"])
+        ep["video_status"] = "published" if config["privacy"] == "public" else "approved"
+        flow.record(ep, "youtube_" + config["privacy"], url=done["url"])
         flow.save(plan)
     if not done.get("playlist"):
         if not config["playlist_id"]:
@@ -163,7 +163,7 @@ def publish(n, dry_run):
         api.captions().insert(part="snippet", body={"snippet": {"videoId": done["video_id"], "language": "vi", "name": "Tiếng Việt"}}, media_body=srt).execute()
         done["captions"] = True
         flow.save(plan)
-    print(f"Đã đăng tập {n:02}: {done['url']}")
+    print(f"Tập {n:02} đã ở trên YouTube ({done['privacy']}): {done['url']}")
 
 
 def main():

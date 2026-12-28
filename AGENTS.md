@@ -39,7 +39,7 @@ for d in shorts workflow youtube; do .venv/bin/python -B -m unittest discover -s
 
 ## Bàn giao ngày 28/12/2026 (xóa từng dòng khi xong)
 
-- Đang ở nhánh `episode/kafka-02`. Nhánh này còn chứa các sửa đổi công cụ chưa có trên `develop`; chúng vào `develop` khi tập 02 được duyệt và gộp.
+- Đang ở nhánh `episode/kafka-02`. Nhánh này còn chứa các sửa đổi công cụ chưa có trên `develop`; chúng vào `develop` khi tập 02 được duyệt và gộp. Đây là ngoại lệ một lần; từ tập 03 sửa công cụ trên `feature/…`.
 - **Tập 01**: đã duyệt, đã lên YouTube ở chế độ riêng tư. Người dùng chưa chọn công khai luôn hay sửa trước. Đề xuất sửa đã nêu với người dùng, **chưa được đồng ý**: cảnh 3 giải thích "Kafka là hệ thống nhận và lưu dữ liệu" ngay đầu cảnh; cảnh 5 bỏ câu "Đọc không có nghĩa là xóa đơn" vì trùng ý; cảnh 7 đổi câu cuối thành "Đọc xong, dữ liệu vẫn còn đó"; hiện địa chỉ `github.com/namgcp/backend-lab` trong hình. Nếu họ đồng ý, sao lưu `artifacts/video.mp4` trước khi dựng bản mới; video mới phải tải lên thành video khác.
-- **Tập 02**: nội dung v1 chờ người dùng duyệt. Cảnh 4 chưa có địa chỉ repo trong hình; người dùng muốn người xem biết thí nghiệm chạy thật.
+- **Tập 02**: nội dung v1 chờ người dùng duyệt. Khi dựng, thêm địa chỉ `github.com/namgcp/backend-lab` vào nhãn hình cảnh 4, vì người dùng muốn người xem biết thí nghiệm chạy thật. Chỉ là nhãn nên không phải duyệt lại nội dung; nếu đổi lời đọc hoặc phụ đề thì phải duyệt lại.
 - Kênh YouTube chưa xác minh và chưa kết nối API.
