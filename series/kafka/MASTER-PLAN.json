@@ -122,9 +122,14 @@
       "number": 2,
       "title": "Tự chạy Kafka local và đọc cấu hình tối thiểu",
       "chapter": 1,
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "3cbfdb64e4700b1956e1995e6074dfd5ce9c85b04c874395c5895118cebdd608",
+        "at": "2026-12-28T11:42:10+07:00",
+        "user_statement": "Duyệt nội dung v1 tập 02, tiếp tục tạo giọng và dựng video."
+      },
+      "video_status": "awaiting_approval",
       "video_approval": null,
       "content_version": 1,
       "content_sha": "3cbfdb64e4700b1956e1995e6074dfd5ce9c85b04c874395c5895118cebdd608",
@@ -133,8 +138,20 @@
           "at": "2026-12-27T18:49:23+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-28T11:42:10+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-28T11:43:50+07:00",
+          "step": "video_build",
+          "version": 1
         }
-      ]
+      ],
+      "video_version": 1,
+      "video_sha": "72c3dbf3cb72719838c9d842c426c06b0e44d8d71442751864ac194067f675b2"
     },
     {
       "number": 3,
