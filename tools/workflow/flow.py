@@ -70,6 +70,7 @@ def script_sha(n):
     s = json.loads((video_dir(n) / "story.json").read_text())
     script = [s["title"]] + [[c["type"], c["title"], [[b["text"], b.get("subtitle", b["text"])] for b in c["beats"]]] for c in s["scenes"]]
     if s.get("format") == "longform-16:9":
+        script.append([s.get("visual_style"), s.get("presentation")])
         script.append([[c.get("commands", []), c["visual"], c.get("diagnostic_indices", [])] for c in s["scenes"]])
         evidence_path = video_dir(n) / "evidence.json"
         inputs = {"evidence.json": file_sha(evidence_path)}

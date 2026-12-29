@@ -176,16 +176,24 @@ def longform_content(n):
             name = f"long-{n:02}-{i:02}.jpg"
             Image.open(source).convert("RGB").resize((960, 540)).save(OUT / name, quality=85)
             picture = f'<img src="{name}" width="960" height="540" loading="lazy" alt="Khung hình thử cảnh {i}" style="width:100%;height:auto;border-radius:10px">'
+        phases = []
+        for phase in range(1,4):
+            phase_source = source.with_name(f"{i:02}-{scene['id']}-phase-{phase}.png")
+            if phase_source.is_file():
+                phase_name = f"long-{n:02}-{i:02}-phase-{phase}.jpg"
+                Image.open(phase_source).convert("RGB").resize((640,360)).save(OUT/phase_name,quality=85)
+                phases.append(f'<figure style="margin:0"><img src="{phase_name}" width="640" height="360" loading="lazy" alt="Nhịp hình {phase} của cảnh {i}" style="width:100%;height:auto;border-radius:8px"><figcaption>Nhịp {phase}</figcaption></figure>')
+        phase_html = f'<details><summary>Xem diễn biến hình</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">{"".join(phases)}</div></details>' if phases else ""
         beats = "".join(f'<p>{e(b["text"])}</p>' for b in scene["beats"])
         commands = "\n".join(scene.get("commands", []))
         command_html = f'<p><strong>Lệnh thực hiện:</strong></p><pre style="white-space:pre-wrap">{e(commands)}</pre>' if commands else ""
-        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
+        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{phase_html}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
     evidence = story_path.parent / "evidence.json"
     proof = ""
     if evidence.is_file():
         data = json.loads(evidence.read_text())
         rows_ = "".join(f'<tr><td>{e(x["event"])}</td><td>{e(x["orderId"])}</td><td>{e(str(x.get("value", "")))}</td></tr>' for x in data["observations"])
-        proof = f'<section><h4>Bằng chứng của lab Spring</h4><p>Mã lần chạy: {e(data["run"])}. Các dòng dưới trích từ lần chạy thật; chỉ mang giá trị trong điều kiện lab.</p><table><thead><tr><th>Sự kiện</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>{rows_}</tbody></table></section>'
+        proof = f'<section><details><summary>Bằng chứng đi kèm — không phải toàn bộ nội dung hiện trong video</summary><p>Mã lần chạy: {e(data["run"])}. Các dòng dưới trích từ lần chạy thật; chỉ mang giá trị trong điều kiện lab.</p><table><thead><tr><th>Sự kiện</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>{rows_}</tbody></table></details></section>'
     chapters = []
     cursor = 0
     for i, scene in enumerate(story["scenes"], 1):
@@ -203,6 +211,10 @@ def longform_values(plan, proposal):
     clock = lambda seconds: f"{seconds // 60:02}:{seconds % 60:02}"
     timeline = "".join(f'<tr><th scope="row">{clock(s["start"])}–{clock(s["end"])}</th><td><strong>{e(s["title"])}</strong><p>{e(s["content"])}</p><p class="note">Hình: {e(s["visual"])}</p></td></tr>' for s in one["sections"])
     principles = "".join(f"<li>{e(x)}</li>" for x in proposal["principles"] if not (approved and ("đang chờ bạn duyệt" in x or "Đây là lộ trình và đề cương mới" in x)))
+    policy_path = flow.SERIES / "PRESENTATION-POLICY.json"
+    if policy_path.is_file():
+        policy = json.loads(policy_path.read_text())
+        principles = "".join(f"<li>{e(x)}</li>" for x in policy["principles"])
     stack = proposal.get("stack", {})
     stack_fields = [("Ngôn ngữ", "language"), ("Framework", "framework"), ("Kafka", "kafka_library"), ("Build và test", "build"), ("Gửi dữ liệu", "producer"), ("Nhận dữ liệu", "consumer"), ("Cấu hình", "configuration"), ("Database", "database")]
     stack_facts = "".join(f'<div><dt>{label}</dt><dd>{e(stack[key])}</dd></div>' for label, key in stack_fields if key in stack)
