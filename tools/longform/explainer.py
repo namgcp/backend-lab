@@ -139,7 +139,8 @@ def evidence(c, v, data, phase):
     refs = v["refs"]
     selected = [data["observations"][i] for i in refs]
     c.text((110,265),"ĐỐI CHIẾU CÙNG MỘT MÃ ĐƠN",24,TEAL,True)
-    visible = selected[:1] if phase == 0 else selected[:2]
+    show_first_only = phase == 0 or (v.get("defer_results") and phase == 1)
+    visible = selected[:1] if show_first_only else selected[:2]
     for n, event in enumerate(visible):
         x = 170+n*860
         c.d.rounded_rectangle((x,335,x+720,760),radius=28,fill=WHITE,outline=LINE,width=3)
@@ -172,7 +173,7 @@ def timeline(c, v, data, phase):
     c.text((960,325),"Giữ cùng một Kafka và dữ liệu của lượt thử",33,TEAL,True,"mm")
 
 
-def comparison(c, v, data):
+def comparison(c, v, data, phase):
     headers = ["ĐIỀU KIỆN", "BÊN GỬI", "BÊN NHẬN"]
     for x,h in zip([135,820,1370],headers): c.text((x,280),h,27,TEAL,True)
     rows = [("Cả ba bên đang chạy","Gửi được","Đọc được"),("Bếp tạm dừng","Gửi được","Đọc sau khi mở lại"),("Kafka dừng","Báo lỗi","Không kết luận xử lý")]
@@ -181,6 +182,8 @@ def comparison(c, v, data):
     if not required.issubset({data["observations"][i]["event"] for i in v["refs"]}):
         raise ValueError("Bảng đối chiếu thiếu bằng chứng")
     for i,row in enumerate(rows):
+        if i > phase:
+            continue
         y=360+i*142
         c.d.rounded_rectangle((95,y,1825,y+115),radius=20,fill=WHITE if i%2==0 else PALE)
         c.text((135,y+34),row[0],35,INK,True)
@@ -210,13 +213,21 @@ def receipt(c, v, phase):
     c.arrow(550,505,760,505)
     c.text((1320,380),"Dữ liệu còn được giữ",37,INK,True)
     c.wrap((1320,454),"Consumer quay lại có thể đọc theo cấu hình phù hợp.",450,32,MUTED)
-    c.pill((1270,650,1770,715),"KHÔNG GIỮ MÃI MÃI","#F7DFD5",RED,26)
+    if phase >= 2:
+        c.pill((1270,650,1770,715),"KHÔNG GIỮ MÃI MÃI","#F7DFD5",RED,26)
 
 
 def outcome(c, v, phase):
     c.ticket(175,345,v.get("order","MỘT ĐƠN HÀNG"),fill="#FFF2D9")
+    if phase == 0:
+        c.arrow(555,450,1000,450)
+        c.broker(1060,345,True)
+        c.text((1200,680),"Nơi nhận và lưu dữ liệu",31,TEAL,True,"mm")
+        return
     c.arrow(555,450,760,450)
     for x,title,body,ok in [(800,"ĐÃ GỬI VÀO KAFKA","Kết quả của thao tác gửi",True),(800,"NGHIỆP VỤ ĐÃ XONG?","Cần bằng chứng xử lý riêng",False)]:
+        if not ok and phase < 2:
+            continue
         y=330 if ok else 590
         c.d.rounded_rectangle((x,y,1775,y+180),radius=26,fill=WHITE,outline=LINE,width=3)
         if ok:
@@ -236,12 +247,25 @@ def render(story, scene, number, data, phase=1):
     c.wrap((86,112)," ".join(scene["title"]),1745,60,INK,True,limit=2)
     kind=v["layout"]
     if kind=="journey": journey(c,v,phase)
-    elif kind=="evidence": evidence(c,v,data,phase)
+    elif kind=="evidence":
+        if v.get("defer_results") and phase == 0:
+            journey(c,{"broker_on":v.get("starting_state")!="broker_off","consumer_on":True},0)
+        else:
+            evidence(c,v,data,phase)
     elif kind=="timeline": timeline(c,v,data,phase)
-    elif kind=="comparison": comparison(c,v,data)
+    elif kind=="comparison": comparison(c,v,data,phase)
     elif kind=="receipt": receipt(c,v,phase)
     elif kind=="outcome": outcome(c,v,phase)
-    elif kind in ("guide","decision","exercise","steps"): cards(c,v,phase)
+    elif scene["id"]=="first-guide":
+        journey(c,{"broker_on":True,"consumer_on":phase>=1,"order":"DH-001" if phase==2 else None},phase)
+    elif kind=="exercise":
+        journey(c,{"broker_on":True,"consumer_on":phase==2,"order":"DH-TU-LAM" if phase>=1 else None},phase)
+    elif scene["id"]=="investigate":
+        journey(c,{"broker_on":True,"consumer_on":True},phase)
+        x=[955,325,1560][phase]
+        c.d.ellipse((x-182,300,x+182,674),outline=ORANGE,width=8)
+        c.pill((x-115,265,x+115,313),"KIỂM TRA",ORANGE,INK,23)
+    elif kind in ("guide","decision","steps"): cards(c,v,phase)
     else: raise ValueError(f"Bố cục không hỗ trợ: {kind}")
     command=v.get("command")
     if v.get("phase_commands"):
