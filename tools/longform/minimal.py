@@ -220,8 +220,8 @@ def actions(c,scene,v,phase,data):
     else: raise ValueError(f'Cảnh chưa có hành động: {id}')
 
 
-def render(story,scene,number,data,phase=1):
-    c=Canvas(); v=scene['visual']
+def render(story,scene,number,data,phase=1,canvas=None):
+    c=canvas if canvas is not None else Canvas(); v=scene['visual']
     title=v.get('short_title','')
     if title: c.text((960,105),title,69,INK,True)
     actions(c,scene,v,phase,data)
