@@ -1,0 +1,2 @@
+# Máy chủ còn một biến môi trường chép từ bếp: SPRING_KAFKA_CONSUMER_GROUPID=bep
+spring.kafka.consumer.group-id: tich-diem

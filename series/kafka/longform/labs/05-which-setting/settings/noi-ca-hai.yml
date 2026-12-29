@@ -1,0 +1,2 @@
+spring.kafka.producer.properties:
+  max.request.size: 3145728

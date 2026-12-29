@@ -1,0 +1,3 @@
+# Tệp ghi 500, biến môi trường cũng 500; @KafkaListener(properties = "max.poll.records=10").
+spring.kafka.consumer.max-poll-records: 500
+lab.number-in-code: true

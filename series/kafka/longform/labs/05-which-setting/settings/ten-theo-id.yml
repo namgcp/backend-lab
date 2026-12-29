@@ -1,0 +1,2 @@
+spring.kafka.consumer.group-id: tich-diem
+lab.listener: id-bep

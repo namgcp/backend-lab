@@ -312,11 +312,19 @@
       "objective": "Tách cấu hình broker, topic, producer, consumer; tìm đúng nguồn giá trị và kiểm tra giá trị có hiệu lực.",
       "experiment": "Theo dấu cấu hình application.yml qua Spring Boot tới Kafka client hoặc listener container; sửa một giá trị tại đúng và sai nơi, đối chiếu giá trị có hiệu lực. Tách cấu hình broker/topic và địa chỉ host/container.",
       "limit": "Dùng đúng phiên bản Spring Boot, Spring Kafka và Kafka Java client đã ghim; tách mặc định client với giá trị Spring thiết lập, kiểm tra trên lab trước khi kết luận.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T03:27:09+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "5f37b589cee922ac2f8405b265b41cbbcb1d32584d97b7d7608367ed0cb4ceb6"
     },
     {
       "number": 6,
