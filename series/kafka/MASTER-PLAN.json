@@ -99,11 +99,19 @@
       "objective": "Tự bật Kafka local, gửi và nhận một đơn; gọi đúng tên producer, broker, consumer và giải thích điều quan sát được khi consumer tắt.",
       "experiment": "Dựng môi trường và hai ứng dụng Spring Boot: bên gửi dùng KafkaTemplate, bên nhận dùng @KafkaListener. Đối chiếu mã đơn; tắt bên nhận trước khi gửi thêm đơn rồi mở lại. Có một lượt gửi khi broker dừng để phân biệt hai loại lỗi.",
       "limit": "Một broker local; thí nghiệm consumer tắt không chứng minh chịu lỗi broker hoặc bảo đảm không mất dữ liệu trong mọi tình huống.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-29T10:04:22+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "9171c53a88bfdd5a14217f5251f6b2a7f902170aeba65320226107c5903a19b1"
     },
     {
       "number": 2,

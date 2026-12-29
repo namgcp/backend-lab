@@ -1,0 +1,58 @@
+name: kafka-series-long01
+services:
+  kafka-data-init:
+    image: apache/kafka:4.4.0
+    user: "0:0"
+    entrypoint: [sh, -c, "chown 1000:1000 /data"]
+    volumes: ["kafka-data:/data"]
+  kafka:
+    image: apache/kafka:4.4.0
+    ports: ["127.0.0.1:39092:39092"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INSIDE://:9092,HOST://:39092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INSIDE://kafka:9092,HOST://127.0.0.1:39092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INSIDE:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INSIDE
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+    volumes: ["kafka-data:/tmp/kraft-combined-logs"]
+    depends_on:
+      kafka-data-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD-SHELL, "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null 2>&1"]
+      interval: 2s
+      timeout: 10s
+      retries: 40
+  build:
+    image: maven:3.9.12-eclipse-temurin-21
+    profiles: [tools]
+    working_dir: /workspace
+    volumes: [".:/workspace", "./artifacts/m2:/root/.m2"]
+  consumer:
+    image: maven:3.9.12-eclipse-temurin-21
+    working_dir: /workspace
+    volumes: ["./target:/workspace/target:ro"]
+    entrypoint: [java, -jar, target/spring-orders-1.0.0.jar]
+    environment:
+      LAB_ROLE: consumer
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      kafka: {condition: service_healthy}
+  producer:
+    image: maven:3.9.12-eclipse-temurin-21
+    profiles: [tools]
+    working_dir: /workspace
+    volumes: ["./target:/workspace/target:ro"]
+    entrypoint: [java, -jar, target/spring-orders-1.0.0.jar]
+    environment:
+      LAB_ROLE: producer
+      LAB_ORDER_ID: ${ORDER_ID:-DH-001}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+volumes:
+  kafka-data:

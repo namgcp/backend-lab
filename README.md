@@ -2,7 +2,7 @@
 
 Các video nối tiếp thành một chuỗi học công nghệ từ cơ bản tới nâng cao, từ lý thuyết tới thực hành, ứng dụng, kiến trúc và vận hành. Mỗi chuỗi được tổ chức thành một playlist YouTube có thứ tự học rõ ràng.
 
-Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Đang chuyển sang video khoảng 15 phút và làm lại từ tập 01. Đề xuất v4 gộp 45 chủ đề thành 24 bài; đang chờ người dùng duyệt trên trang HTML tạo bằng `tools/workflow/page.py`. [Lộ trình v3](series/kafka/ROADMAP.md) được giữ làm tư liệu.
+Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Lộ trình v4 đã duyệt, gộp 45 chủ đề thành 24 bài Java/Spring khoảng 15 phút và làm lại từ bài 01. Theo dõi và duyệt từng bài trên trang HTML tạo bằng `tools/workflow/page.py`. [Lộ trình v3](series/kafka/ROADMAP.md) được giữ làm tư liệu.
 
 **Master plan v4 đã được duyệt**, 24 bài Java/Spring, khoảng 15 phút, khung ngang 16:9, bắt đầu lại từ bài 01. [Quy trình sản xuất](WORKFLOW.md): soạn và chấm nhiều bản → người dùng duyệt nội dung chi tiết → dựng → người dùng duyệt video → đăng YouTube riêng tư. Các lời duyệt v3 chỉ thuộc định dạng ngắn cũ. Source bài dài ở `series/kafka/longform/`.
 

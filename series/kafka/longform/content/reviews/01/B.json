@@ -1,0 +1,1000 @@
+{
+  "format": "longform-16:9",
+  "episode": "01",
+  "title": "Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối",
+  "candidate": "B",
+  "angle": "Thực hành trước: dựng ứng dụng rồi khám phá vai trò",
+  "scenes": [
+    {
+      "id": "buildfirst",
+      "type": "diagram",
+      "duration": 35,
+      "title": [
+        "Từ project Spring tới đơn đầu tiên"
+      ],
+      "beats": [
+        {
+          "text": "Nếu muốn tự hiểu Kafka bằng cách chạy được một ứng dụng, bài này bắt đầu từ ba việc cụ thể: build project Spring, bật Kafka và gửi một đơn hàng sang chương trình bếp."
+        },
+        {
+          "text": "Sau lượt chạy đầu, mình sẽ tắt từng bên để xem kết quả thay đổi thế nào."
+        },
+        {
+          "text": "Bạn cần Java cơ bản, Docker và source của bài."
+        },
+        {
+          "text": "Mình dùng hai ứng dụng Spring Boot với KafkaTemplate và KafkaListener; không cần viết thêm API hay một ngôn ngữ khác."
+        },
+        {
+          "text": "Đến cuối bài bạn phải làm lại được, chứ không chỉ nhớ tên ba thành phần trên sơ đồ."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "LỘ TRÌNH THỰC HÀNH",
+        "lines": [
+          "Build project Spring → bật Kafka → bật consumer",
+          "Gửi đơn → đối chiếu log → tắt từng bên",
+          "Mục tiêu: tự làm lại và giải thích đúng kết quả"
+        ]
+      },
+      "direction": "Mở bằng đúng góc nhìn của bản này; phân biệt minh họa với log thật."
+    },
+    {
+      "id": "environment",
+      "type": "diagram",
+      "duration": 45,
+      "title": [
+        "Chuẩn bị để làm theo"
+      ],
+      "beats": [
+        {
+          "text": "Bạn cần Docker đang hoạt động, Git và Make."
+        },
+        {
+          "text": "Code là Java 21, Spring Boot bốn chấm hai chấm một."
+        },
+        {
+          "text": "Maven chạy trong container đã ghim phiên bản, nên phần build của các lệnh bên dưới không cần Maven trên máy."
+        },
+        {
+          "text": "Bộ chạy thí nghiệm tự động cần JDK 21 trên máy; còn các bước thủ công của bài đều có thể chạy bằng Docker."
+        },
+        {
+          "text": "Mình giả định bạn đã biết Java cơ bản và biết cách một ứng dụng Spring Boot khởi động."
+        },
+        {
+          "text": "Nếu chưa cài Docker hoặc chưa clone repo, hãy dừng video để làm phần chuẩn bị trong README trước."
+        },
+        {
+          "text": "Bài không tính thời gian tải toàn bộ image và dependency vào một đoạn thao tác ngắn."
+        },
+        {
+          "text": "Mở repo ở thư mục lab của bài một trong nhánh source đi kèm."
+        },
+        {
+          "text": "Kiểm tra bạn đang đứng cạnh file compose và pom."
+        },
+        {
+          "text": "Các lệnh make sau đây phải chạy tại thư mục này."
+        },
+        {
+          "text": "Nếu lần tải đầu mất vài phút, phần chờ trên video sẽ được rút gọn và có nhãn, còn lệnh và kết quả cuối vẫn hiện đủ."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "CHUẨN BỊ",
+        "lines": [
+          "series/kafka/longform/labs/01-spring-orders",
+          "Java 21 · Spring Boot 4.2.1 · Spring Kafka 4.2.1",
+          "Kafka broker/client 4.4.0 · Docker Compose · Make",
+          "Build: Maven 3.9.12 trong container",
+          "Lần đầu cần mạng để tải image và dependency"
+        ]
+      },
+      "direction": "Mở README thật; kiểm tra thư mục và trạng thái Docker. Các khoảng tải được gắn nhãn rút gọn."
+    },
+    {
+      "id": "project",
+      "type": "code",
+      "duration": 50,
+      "title": [
+        "Một project, hai ứng dụng Spring Boot"
+      ],
+      "beats": [
+        {
+          "text": "Project nhỏ này có một file pom, một file cấu hình và ba phần code cần chú ý: điểm khởi động, bên gửi và bên nhận."
+        },
+        {
+          "text": "Cùng một file jar được chạy thành hai tiến trình, mỗi tiến trình chọn vai trò qua biến môi trường."
+        },
+        {
+          "text": "Việc dùng chung jar chỉ để giữ bài gọn; producer và consumer vẫn là hai chương trình đang chạy độc lập."
+        },
+        {
+          "text": "Trong pom, parent Spring Boot quản lý bộ phiên bản tương thích."
+        },
+        {
+          "text": "Dependency starter Kafka kéo theo phần thư viện và tự cấu hình cần thiết."
+        },
+        {
+          "text": "Mình không tự ghim một Kafka client khác với bộ đã xác minh chỉ vì thấy số phiên bản của broker."
+        },
+        {
+          "text": "Phiên bản thực tế sẽ được chương trình in ra khi chạy."
+        },
+        {
+          "text": "Chạy make build."
+        },
+        {
+          "text": "Lệnh dùng Maven trong Docker để biên dịch Java, chạy test và đóng gói jar."
+        },
+        {
+          "text": "Một test kiểm tra ứng dụng tạo được KafkaTemplate; test kia bảo đảm future gửi bị lỗi không bị báo là gửi thành công."
+        },
+        {
+          "text": "Hai test này hỗ trợ kiểm tra code, còn việc gửi và nhận thật vẫn cần Kafka ở bước tiếp theo."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "pom.xml",
+        "source": "../../labs/01-spring-orders/pom.xml",
+        "start_line": 3,
+        "end_line": 16
+      },
+      "direction": "Mở cây project, rồi hiện đúng đoạn pom. Chạy make build; rút gọn phần tải nhưng giữ kết quả test và BUILD SUCCESS."
+    },
+    {
+      "id": "compose",
+      "type": "code",
+      "duration": 50,
+      "title": [
+        "Kafka ở đâu trong môi trường này?"
+      ],
+      "beats": [
+        {
+          "text": "Trong compose, service Kafka là broker của lab."
+        },
+        {
+          "text": "Hai service ứng dụng là bên gửi và bên nhận."
+        },
+        {
+          "text": "Container đặt dữ liệu Kafka trong volume của riêng project, để việc dừng rồi bật lại cùng môi trường không đồng nghĩa xóa dữ liệu."
+        },
+        {
+          "text": "Một bước khởi tạo cấp quyền ghi cho volume trước khi broker chạy."
+        },
+        {
+          "text": "Hai ứng dụng chạy trong mạng Docker nên dùng địa chỉ kafka, cổng chín không chín hai."
+        },
+        {
+          "text": "Tên kafka ở đây là tên service trong compose."
+        },
+        {
+          "text": "Nếu bạn chạy Java trực tiếp trên máy, địa chỉ của lab là localhost, cổng ba chín không chín hai."
+        },
+        {
+          "text": "Localhost bên trong container không trỏ sang container Kafka."
+        },
+        {
+          "text": "Kafka còn trả địa chỉ kết nối lại cho client qua cấu hình advertised listeners."
+        },
+        {
+          "text": "Vì thế, chỉ mở đúng một cổng chưa đủ nếu địa chỉ Kafka trả lại không dùng được từ nơi client chạy."
+        },
+        {
+          "text": "Bài này đã cấu hình riêng hai đường trong Docker và từ máy bạn."
+        },
+        {
+          "text": "Chưa cần thuộc toàn bộ cấu hình; hãy nhớ mình đang đứng ở phía nào."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "compose.yaml",
+        "source": "../../labs/01-spring-orders/compose.yaml",
+        "start_line": 13,
+        "end_line": 27
+      },
+      "direction": "Chỉ lần lượt nhấn tên service, hai địa chỉ và volume; không đọc hết mọi biến môi trường."
+    },
+    {
+      "id": "up",
+      "type": "code",
+      "duration": 45,
+      "title": [
+        "Bật Kafka và tạo nơi nhận đơn"
+      ],
+      "beats": [
+        {
+          "text": "Chạy make up."
+        },
+        {
+          "text": "Lệnh đợi Kafka vượt qua healthcheck, rồi tạo topic tên don-hang nếu chưa có."
+        },
+        {
+          "text": "Topic có thể hình dung là tên của luồng dữ liệu mình gửi vào và đọc ra."
+        },
+        {
+          "text": "Chi tiết record nằm ở partition nào, offset là gì sẽ được học trong bài hai."
+        },
+        {
+          "text": "Trong lab này topic có một partition và một replica."
+        },
+        {
+          "text": "Đừng lấy lựa chọn tối giản để học local này làm cấu hình triển khai thật."
+        },
+        {
+          "text": "Broker không tự tạo mọi topic khi có tên bị gõ sai; mình tạo topic rõ ràng ở bước chuẩn bị để dễ phân biệt lỗi cấu hình với việc chưa có nơi gửi."
+        },
+        {
+          "text": "Sau khi lệnh xong, kiểm tra service Kafka đang chạy."
+        },
+        {
+          "text": "Nếu healthcheck chưa đạt thì chưa chuyển sang gửi đơn và coi mọi thông báo tiếp theo là lỗi của producer."
+        },
+        {
+          "text": "Hãy nhìn log broker trước."
+        },
+        {
+          "text": "Mục tiêu ở bước này chỉ là có một Kafka sẵn sàng và đúng topic, chưa có đơn nào được gửi."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "Makefile",
+        "source": "../../labs/01-spring-orders/Makefile",
+        "start_line": 6,
+        "end_line": 10
+      },
+      "direction": "Chạy make up trên terminal thật; hiển thị healthcheck đạt và thông báo tạo topic. Có nhãn rút gọn thời gian chờ."
+    },
+    {
+      "id": "model",
+      "type": "diagram",
+      "duration": 50,
+      "title": [
+        "Ba vai trò trong một luồng đơn hàng"
+      ],
+      "beats": [
+        {
+          "text": "Hãy đi theo một đơn phở."
+        },
+        {
+          "text": "Chương trình đặt món tạo ra thông tin đơn và gửi đi."
+        },
+        {
+          "text": "Trong luồng này nó đóng vai producer, nghĩa là bên tạo và gửi dữ liệu vào Kafka."
+        },
+        {
+          "text": "Tên producer là một vai trò, không phải tên một loại máy riêng."
+        },
+        {
+          "text": "Ở giữa là một tiến trình Kafka, gọi là broker."
+        },
+        {
+          "text": "Nó nhận và lưu record vào nơi chứa dữ liệu mà ta đã chọn."
+        },
+        {
+          "text": "Bên bếp là chương trình consumer: nó kết nối tới Kafka để đọc."
+        },
+        {
+          "text": "Bếp trong thí nghiệm không phải một quán ăn thật; đó là một ứng dụng Spring Boot đang chạy trên máy."
+        },
+        {
+          "text": "Hai ứng dụng không gọi trực tiếp vào nhau trong luồng này."
+        },
+        {
+          "text": "Producer biết địa chỉ Kafka và tên topic cần gửi; consumer cũng biết Kafka và topic cần đọc."
+        },
+        {
+          "text": "Ta sẽ lần lượt nhìn từng bên trên terminal, thay vì chỉ tin vào mũi tên trên sơ đồ."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "SƠ ĐỒ MINH HỌA",
+        "lines": [
+          "Ứng dụng đặt món → Kafka broker → Ứng dụng bếp",
+          "Producer: tạo và gửi record",
+          "Broker: nhận và lưu record",
+          "Consumer: kết nối để đọc record"
+        ]
+      },
+      "direction": "Nhấn sáng từng vai trò theo lời; mũi tên là sơ đồ, chưa phải bằng chứng."
+    },
+    {
+      "id": "config",
+      "type": "code",
+      "duration": 45,
+      "title": [
+        "Cấu hình nào thuộc Spring, cấu hình nào thuộc Kafka?"
+      ],
+      "beats": [
+        {
+          "text": "Trong application.yml, bootstrap servers là điểm client bắt đầu kết nối tới Kafka."
+        },
+        {
+          "text": "Biến môi trường của compose đặt nó thành địa chỉ bên trong mạng Docker."
+        },
+        {
+          "text": "Bên gửi và bên nhận cùng trỏ tới broker, nhưng có phần cấu hình riêng cho từng vai trò."
+        },
+        {
+          "text": "Key và value trong ví dụ đều là chuỗi."
+        },
+        {
+          "text": "Vì vậy hai phía dùng serializer và deserializer tương ứng để đổi chuỗi thành byte rồi đọc lại."
+        },
+        {
+          "text": "Key là mã đơn; value là tên món."
+        },
+        {
+          "text": "Mình chưa đưa JSON hay một DTO phức tạp vào bài đầu để phần chuyển đổi dữ liệu không che mất luồng gửi, lưu và đọc."
+        },
+        {
+          "text": "Consumer có tên nhóm và chế độ lưu offset do Spring container quản lý."
+        },
+        {
+          "text": "Bài này đặt rõ auto commit tắt và AckMode là record; không dựa vào một giá trị mặc định mình đoán."
+        },
+        {
+          "text": "Bạn chỉ cần biết lần khởi động lại được thiết kế có kiểm soát."
+        },
+        {
+          "text": "Bài về offset sau sẽ giải thích vì sao lưu vị trí đọc khác với hoàn thành nghiệp vụ."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "src/main/resources/application.yml",
+        "source": "../../labs/01-spring-orders/src/main/resources/application.yml",
+        "start_line": 20,
+        "end_line": 34
+      },
+      "direction": "Phóng các dòng group-id, serializer và AckMode; hiện chú thích phân biệt Kafka client và Spring container."
+    },
+    {
+      "id": "producer",
+      "type": "code",
+      "duration": 60,
+      "title": [
+        "Đọc code gửi: gọi send chưa phải đã thành công"
+      ],
+      "beats": [
+        {
+          "text": "Trong OrderProducer, KafkaTemplate được Spring đưa vào qua constructor."
+        },
+        {
+          "text": "Lệnh send nhận tên topic, mã đơn làm key và tên món làm value."
+        },
+        {
+          "text": "Nó trả về một future, tức kết quả của thao tác có thể hoàn tất sau lời gọi ban đầu."
+        },
+        {
+          "text": "Ở lab đầu, mình chờ future tối đa mười hai giây để nhìn rõ một kết quả cuối trong terminal."
+        },
+        {
+          "text": "Đây là lựa chọn giúp quan sát, không phải lời khuyên bắt mọi hệ thống chờ đồng bộ như vậy."
+        },
+        {
+          "text": "Với ứng dụng thật, bạn có thể xử lý kết quả bất đồng bộ theo yêu cầu riêng."
+        },
+        {
+          "text": "Dòng SENT chỉ được in sau khi future hoàn tất thành công."
+        },
+        {
+          "text": "Khi đó mình lấy metadata để ghi topic, partition và offset."
+        },
+        {
+          "text": "Nó cho biết kết quả gửi theo điều kiện xác nhận đã cấu hình; nó không chứng minh chương trình bếp đã đọc hoặc đã nấu xong món."
+        },
+        {
+          "text": "Nếu thao tác ném lỗi hoặc future hoàn tất lỗi, nhánh catch in SEND_FAILED và trả mã thoát khác không."
+        },
+        {
+          "text": "Bộ thí nghiệm sẽ kiểm tra cả mã thoát lẫn log."
+        },
+        {
+          "text": "Chỉ nhìn thấy chương trình bắt đầu gọi send, hoặc in một câu trước lời gọi, sẽ không đủ để nói đơn đã gửi thành công."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "src/main/java/vn/backendlab/kafka/OrderProducer.java",
+        "source": "../../labs/01-spring-orders/src/main/java/vn/backendlab/kafka/OrderProducer.java",
+        "start_line": 23,
+        "end_line": 35
+      },
+      "direction": "Nhấn send, chờ future, nhánh thành công và nhánh lỗi riêng theo lời; hiện code gốc, không nhập lại bằng tay."
+    },
+    {
+      "id": "consumer",
+      "type": "code",
+      "duration": 50,
+      "title": [
+        "Đọc code nhận: Spring gọi listener khi có record"
+      ],
+      "beats": [
+        {
+          "text": "Ở phía nhận, annotation KafkaListener chỉ ra topic cần đọc."
+        },
+        {
+          "text": "Spring tạo listener container để kết nối, poll dữ liệu và gọi phương thức nhận của mình."
+        },
+        {
+          "text": "Vì vậy trong phương thức ngắn này bạn không thấy một vòng lặp tự viết, nhưng việc đọc từ Kafka vẫn do client thực hiện bên dưới."
+        },
+        {
+          "text": "ConsumerRecord mang key, value và thông tin vị trí."
+        },
+        {
+          "text": "Phương thức của lab in một dòng RECEIVED có mã đơn, tên món, topic, partition và offset."
+        },
+        {
+          "text": "Đó là cách mình đối chiếu với bên gửi."
+        },
+        {
+          "text": "Không có API hay một thao tác nấu món thật nào ẩn sau dòng log này."
+        },
+        {
+          "text": "Khi chọn vai trò consumer, ứng dụng sẽ tiếp tục chạy để đợi dữ liệu."
+        },
+        {
+          "text": "Khi chọn vai trò producer, ứng dụng gửi một đơn rồi đóng lại với mã thoát của lần gửi."
+        },
+        {
+          "text": "Hai vòng đời khác nhau này giúp ta tắt bên nhận độc lập và vẫn khởi chạy một bên gửi mới để thử."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "src/main/java/vn/backendlab/kafka/OrderConsumer.java",
+        "source": "../../labs/01-spring-orders/src/main/java/vn/backendlab/kafka/OrderConsumer.java",
+        "start_line": 9,
+        "end_line": 17
+      },
+      "direction": "Hiện annotation và từng trường của record được in; nối icon ứng dụng với terminal consumer."
+    },
+    {
+      "id": "baseline",
+      "type": "evidence",
+      "duration": 40,
+      "title": [
+        "Lần một: cả Kafka và consumer cùng chạy"
+      ],
+      "beats": [
+        {
+          "text": "Chạy make consumer để bật chương trình bếp."
+        },
+        {
+          "text": "Sau đó gửi mã DH-001 bằng make order."
+        },
+        {
+          "text": "Bên gửi chạy thành một tiến trình mới; mình đợi nó kết thúc rồi tìm dòng SENT."
+        },
+        {
+          "text": "Ở bên nhận, mở log consumer và tìm đúng mã đó, thay vì chỉ tìm chữ nhận được nói chung."
+        },
+        {
+          "text": "Lần chạy của bài có cả SENT và RECEIVED cho DH-001."
+        },
+        {
+          "text": "So thêm topic, partition và offset trên hai dòng: đó là cùng một record trong topic của lab."
+        },
+        {
+          "text": "Mã đơn giúp nhìn theo nghiệp vụ; các tọa độ giúp đối chiếu nơi record đã được ghi và đọc."
+        },
+        {
+          "text": "Đây là lượt chuẩn để biết môi trường đã nối được từ đầu tới cuối."
+        },
+        {
+          "text": "Trước khi gây lỗi, bộ chạy còn kiểm tra vị trí đã commit của nhóm cho đơn đầu."
+        },
+        {
+          "text": "Nhờ vậy lần dừng sau có điều kiện rõ ràng, thay vì trộn lỗi chưa khởi động được với kết quả consumer tắt."
+        }
+      ],
+      "visual": {
+        "kind": "evidence",
+        "label": "TRÍCH LẦN CHẠY THẬT · JAVA / SPRING",
+        "indices": [
+          0,
+          1
+        ]
+      },
+      "direction": "Phát thao tác gửi/nhận thật, đồng bộ hai dòng log cùng mã và tọa độ; không dựng log giả."
+    },
+    {
+      "id": "stop",
+      "type": "evidence",
+      "duration": 50,
+      "title": [
+        "Lần hai: tắt consumer trước, gửi đơn sau"
+      ],
+      "beats": [
+        {
+          "text": "Bây giờ thử dự đoán trước khi chạy: nếu bên bếp dừng, nhưng Kafka vẫn chạy, phía gửi có cần chờ bếp không?"
+        },
+        {
+          "text": "Mình dừng service consumer và kiểm tra nó không còn nằm trong danh sách service đang chạy."
+        },
+        {
+          "text": "Đây là dừng chương trình, không phải tạm ẩn cửa sổ log."
+        },
+        {
+          "text": "Sau khi xác nhận consumer đã dừng, gửi mã mới DH-002."
+        },
+        {
+          "text": "Lần chạy này phía gửi vẫn báo SENT thành công."
+        },
+        {
+          "text": "Ở thời điểm đó bên nhận đang tắt, nên dòng gửi không thể được hiểu là bếp đã nhận hoặc xử lý xong đơn."
+        },
+        {
+          "text": "Nó là kết quả làm việc giữa producer và Kafka theo cấu hình của lab."
+        },
+        {
+          "text": "Giữ nguyên Kafka và volume dữ liệu giữa hai bước."
+        },
+        {
+          "text": "Đừng dùng make down lúc này, vì lệnh dọn môi trường sẽ xóa dữ liệu của lab và làm thành một thí nghiệm khác."
+        },
+        {
+          "text": "Mình cũng không dùng lại mã DH-001, để lát nữa không nhầm một dòng nhận cũ với đơn vừa gửi khi consumer tắt."
+        }
+      ],
+      "visual": {
+        "kind": "evidence",
+        "label": "TRÍCH LẦN CHẠY THẬT · JAVA / SPRING",
+        "indices": [
+          2,
+          3
+        ]
+      },
+      "direction": "Hiện lệnh dừng, danh sách service và kết quả gửi trong đúng thứ tự; dừng ngắn cho người xem dự đoán."
+    },
+    {
+      "id": "resume",
+      "type": "evidence",
+      "duration": 50,
+      "title": [
+        "Mở lại consumer và đối chiếu đúng đơn"
+      ],
+      "beats": [
+        {
+          "text": "Bật lại consumer trong cùng môi trường."
+        },
+        {
+          "text": "Mở log của nó và tìm DH-002."
+        },
+        {
+          "text": "Lần chạy thực tế ghi nhận consumer đọc đúng mã đơn đã gửi lúc nó tắt."
+        },
+        {
+          "text": "So key, tên món và tọa độ trong log để tránh nhầm với một đơn khác."
+        },
+        {
+          "text": "Trật tự quan sát ở đây rất quan trọng: consumer đã dừng, producer gửi thành công, rồi consumer được mở lại và có dòng nhận."
+        },
+        {
+          "text": "Thí nghiệm không cần chúng chạy đồng thời tại đúng thời điểm gửi."
+        },
+        {
+          "text": "Điều kiện còn lại là Kafka đã nhận và dữ liệu vẫn còn khi consumer quay lại đọc."
+        },
+        {
+          "text": "Nếu bạn làm theo mà chưa thấy đơn ngay khi vừa bật, đợi quá trình kết nối và phân công đọc hoàn tất, rồi kiểm tra đúng group, đúng topic và log hiện tại."
+        },
+        {
+          "text": "Chưa thấy ngay ở giây đầu không tự động có nghĩa dữ liệu đã mất."
+        },
+        {
+          "text": "Hãy kiểm tra lần lượt những điều kiện đó thay vì gửi lặp nhiều lần mà không đổi mã."
+        }
+      ],
+      "visual": {
+        "kind": "evidence",
+        "label": "TRÍCH LẦN CHẠY THẬT · JAVA / SPRING",
+        "indices": [
+          3,
+          4,
+          5
+        ]
+      },
+      "direction": "Dùng timeline từ timestamp của evidence; hiển thị lại mã đơn, không thêm thời gian chờ ước đoán thành số đo."
+    },
+    {
+      "id": "explain",
+      "type": "diagram",
+      "duration": 45,
+      "title": [
+        "Vì sao vẫn đọc được khi mở lại?"
+      ],
+      "beats": [
+        {
+          "text": "Trong luồng này, nơi giữ dữ liệu ở giữa là Kafka, không phải tiến trình producer đứng chờ bếp."
+        },
+        {
+          "text": "Khi consumer tắt, broker vẫn nhận yêu cầu gửi và lưu record."
+        },
+        {
+          "text": "Khi consumer quay lại, nó kết nối để đọc dữ liệu theo vị trí của nhóm và cấu hình đã đặt."
+        },
+        {
+          "text": "Bạn có thể hình dung một cuốn sổ để phân biệt lưu thông tin với người đang đọc sổ."
+        },
+        {
+          "text": "Đây là hình dung về vai trò, không phải mô tả cách Kafka tổ chức file bên trong."
+        },
+        {
+          "text": "Dữ liệu được giữ theo chính sách lưu trữ; Kafka không hứa giữ mọi record mãi mãi chỉ vì consumer chưa đọc."
+        },
+        {
+          "text": "Ta vừa quan sát được việc gửi và nhận tách nhau về thời điểm trong một điều kiện cụ thể."
+        },
+        {
+          "text": "Đổi lại, ứng dụng phải quan tâm vị trí đọc, lỗi xử lý, khả năng đọc lặp và vận hành Kafka."
+        },
+        {
+          "text": "Việc có một tầng lưu dữ liệu không làm mọi vấn đề của hệ thống tự biến mất."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "SƠ ĐỒ GIẢI THÍCH KẾT QUẢ",
+        "lines": [
+          "Consumer tắt → Kafka vẫn nhận và lưu DH-002",
+          "Consumer mở lại → kết nối và đọc record còn được giữ",
+          "Kết luận có điều kiện: dữ liệu còn, cấu hình đọc phù hợp",
+          "Lưu dữ liệu khác với hoàn thành nghiệp vụ"
+        ]
+      },
+      "direction": "Sơ đồ chạy theo thứ tự của log vừa xem; gắn nhãn phần giải thích và điều kiện áp dụng."
+    },
+    {
+      "id": "brokerfail",
+      "type": "evidence",
+      "duration": 50,
+      "title": [
+        "Lần ba: tắt chính Kafka"
+      ],
+      "beats": [
+        {
+          "text": "Giờ thay đổi đúng một phía: dừng service Kafka."
+        },
+        {
+          "text": "Consumer có thể vẫn là một tiến trình đang chạy, nhưng nó không tạo ra một broker thay thế."
+        },
+        {
+          "text": "Mình khởi chạy producer mới để gửi DH-003, với các timeout đã đặt trong cấu hình."
+        },
+        {
+          "text": "Lần này ứng dụng báo SEND_FAILED với ConfigException và lệnh trả mã lỗi."
+        },
+        {
+          "text": "Log của lần chạy cho biết tên kafka không phân giải được sau khi container dừng."
+        },
+        {
+          "text": "Producer mới lỗi ngay lúc chuẩn bị kết nối, chưa đi tới chờ future."
+        },
+        {
+          "text": "Đây là kết quả cụ thể của môi trường Docker này, không phải phép đo retry hay timeout."
+        },
+        {
+          "text": "Ở những lỗi gửi khác, chẳng hạn mất phản hồi sau lúc broker đã ghi, ứng dụng có thể không biết chắc dữ liệu đã được ghi hay chưa."
+        },
+        {
+          "text": "Vì thế mình không dùng một chữ timeout để kết luận mọi lần lỗi đều chưa hề có dữ liệu."
+        },
+        {
+          "text": "Ở đây ta chỉ khẳng định kết quả và điều kiện của lần thử."
+        },
+        {
+          "text": "Bật lại Kafka, đợi healthcheck đạt rồi gửi mã mới DH-004."
+        },
+        {
+          "text": "Lượt phục hồi có cả dòng gửi và dòng nhận."
+        },
+        {
+          "text": "Mình giữ volume giữa lúc dừng và bật lại; đây chưa phải thử mất toàn bộ dữ liệu của broker."
+        }
+      ],
+      "visual": {
+        "kind": "evidence",
+        "label": "TRÍCH LẦN CHẠY THẬT · JAVA / SPRING",
+        "indices": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "direction": "Hiện lỗi ConfigException thật, dòng cảnh báo DNS và mã thoát. Sau đó hiện lượt phục hồi riêng với mã DH-004; không dựng thành một lần chờ timeout."
+    },
+    {
+      "id": "compare",
+      "type": "diagram",
+      "duration": 30,
+      "title": [
+        "Đọc ba kết quả cạnh nhau"
+      ],
+      "beats": [
+        {
+          "text": "Khi cả ba bên chạy, đơn đầu có kết quả gửi và nhận."
+        },
+        {
+          "text": "Khi chỉ consumer tắt, producer vẫn gửi được và consumer nhận đơn sau lúc mở lại."
+        },
+        {
+          "text": "Khi Kafka tắt, producer mới không báo thành công trong thời gian chờ của lab."
+        },
+        {
+          "text": "Bảng này không nói Kafka bất tử hay đơn không bao giờ mất."
+        },
+        {
+          "text": "Nó cho thấy mỗi bên có một vai trò, và việc tắt bên đọc khác với tắt nơi nhận, lưu dữ liệu."
+        },
+        {
+          "text": "Hãy luôn nói kèm bên nào còn chạy, dữ liệu còn ở đâu và ứng dụng đã thực sự xác nhận điều gì."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "TỔNG HỢP TỪ LẦN CHẠY",
+        "lines": [
+          "Cả ba bên chạy: DH-001 gửi và nhận được",
+          "Consumer tắt: DH-002 gửi được, mở lại mới nhận",
+          "Kafka tắt: DH-003 báo SEND_FAILED",
+          "Kafka phục hồi: DH-004 gửi và nhận được"
+        ]
+      },
+      "direction": "Bảng điều kiện và quan sát; nhãn kết quả gắn mã đơn để tra lại evidence."
+    },
+    {
+      "id": "scope",
+      "type": "diagram",
+      "duration": 35,
+      "title": [
+        "Bài này làm được gì — và thử trong điều kiện nào?"
+      ],
+      "beats": [
+        {
+          "text": "Cuối bài, bạn cần tự làm được ba việc: bật môi trường local, gửi một mã đơn để bên nhận đọc được, rồi lặp lại khi bên nhận đang tắt."
+        },
+        {
+          "text": "Mình cũng sẽ tắt chính Kafka để bạn thấy đó là một tình huống khác."
+        },
+        {
+          "text": "Môi trường chỉ có một broker và một bản sao dữ liệu."
+        },
+        {
+          "text": "Khi tắt consumer, broker vẫn phải chạy."
+        },
+        {
+          "text": "Khoảng dừng ngắn trong lần thử không chứng minh dữ liệu được giữ mãi, cũng không chứng minh hệ thống chịu được mất ổ đĩa hoặc mất điện."
+        },
+        {
+          "text": "Những giới hạn đó sẽ theo suốt cách mình đọc kết quả."
+        },
+        {
+          "text": "Ta dùng Java với Spring Boot và Spring Kafka cho toàn bộ ứng dụng."
+        },
+        {
+          "text": "Bài này chưa có database, thanh toán hay HTTP API."
+        },
+        {
+          "text": "Consumer chỉ in đơn ra log; đọc được một dòng chưa có nghĩa nghiệp vụ ngoài đời đã hoàn thành."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "PHẠM VI THÍ NGHIỆM",
+        "lines": [
+          "Một broker local · một partition · một replica",
+          "Consumer tắt: Kafka vẫn hoạt động",
+          "Consumer chỉ ghi log, chưa thực hiện nghiệp vụ",
+          "Chưa thử: mất ổ đĩa, mất điện, giữ dữ liệu vô hạn"
+        ]
+      },
+      "direction": "Hiện điều kiện cạnh sơ đồ, không dùng khẩu hiệu bảo đảm không mất dữ liệu."
+    },
+    {
+      "id": "troubleshoot",
+      "type": "diagram",
+      "duration": 50,
+      "title": [
+        "Nếu làm theo mà chưa nhận được đơn"
+      ],
+      "beats": [
+        {
+          "text": "Đi từ bằng chứng gần nhất."
+        },
+        {
+          "text": "Nếu build lỗi, ứng dụng còn chưa chạy; xem kết quả Maven trước khi sửa config Kafka."
+        },
+        {
+          "text": "Nếu make up chưa đạt healthcheck, xem log broker."
+        },
+        {
+          "text": "Chỉ khi Kafka đã sẵn sàng mới kiểm tra client trỏ tới địa chỉ nào."
+        },
+        {
+          "text": "Nếu producer báo SENT mà chưa có RECEIVED, kiểm tra consumer thực sự đang chạy hay chỉ còn log cũ."
+        },
+        {
+          "text": "Sau đó đối chiếu topic, group và mã đơn."
+        },
+        {
+          "text": "Trong Docker, dùng tên service kafka; khi chạy trực tiếp trên host, dùng địa chỉ host đã mở trong compose."
+        },
+        {
+          "text": "Không copy một địa chỉ localhost giữa hai môi trường rồi nghĩ nó vẫn chỉ cùng một nơi."
+        },
+        {
+          "text": "Một vấn đề mình đã gặp khi dựng lab là volume mới chưa cho user Kafka ghi dữ liệu; compose hiện có bước khởi tạo quyền cho riêng volume của project."
+        },
+        {
+          "text": "Với Spring Boot bản đang dùng, starter Kafka cung cấp cả phần tự cấu hình cần để có KafkaTemplate."
+        },
+        {
+          "text": "Hướng dẫn đã sửa và chạy lại; bạn nên dùng đúng snapshot của bài, thay vì ghép dependency từ một ví dụ khác phiên bản."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "CHUỖI KIỂM TRA",
+        "lines": [
+          "1. Build và test đã đạt chưa?",
+          "2. Broker đã qua healthcheck chưa?",
+          "3. Địa chỉ phù hợp host hay Docker?",
+          "4. Consumer đang chạy, đúng topic/group/mã đơn?",
+          "5. Đối chiếu log hiện tại, không suy từ log cũ"
+        ]
+      },
+      "direction": "Mở lỗi đã tái hiện trong quá trình làm lab nếu cần; không diễn thành kết quả của lượt evidence chính."
+    },
+    {
+      "id": "exercise",
+      "type": "exercise",
+      "duration": 60,
+      "title": [
+        "Bài tự làm: một mã đơn mới, đủ thứ tự thao tác"
+      ],
+      "beats": [
+        {
+          "text": "Hãy dừng video ở đây và làm lại lượt consumer tắt bằng mã DH-TU-LAM."
+        },
+        {
+          "text": "Bắt đầu từ môi trường đã bật Kafka, dừng consumer và kiểm tra trạng thái."
+        },
+        {
+          "text": "Gửi đúng một lần với mã mới, lưu kết quả gửi, rồi bật lại consumer để tìm dòng nhận."
+        },
+        {
+          "text": "Tiêu chí hoàn thành không phải chỉ có một câu in ra màn hình."
+        },
+        {
+          "text": "Bạn cần chỉ được consumer đã dừng trước lúc gửi, Kafka vẫn hoạt động, bên gửi có kết quả thành công và consumer đọc đúng mã sau khi mở lại."
+        },
+        {
+          "text": "So thêm topic, partition, offset nếu có nhiều log dễ nhầm."
+        },
+        {
+          "text": "Sau đó tự giải thích bằng ba câu: producer làm gì, broker còn làm gì khi consumer dừng, và consumer làm gì khi quay lại."
+        },
+        {
+          "text": "Thử đổi câu kết từ đơn không bao giờ mất thành một kết luận có điều kiện đúng với lần chạy của bạn."
+        },
+        {
+          "text": "Nếu muốn tự động kiểm tra toàn bộ, chạy make demo với JDK 21 trên máy."
+        },
+        {
+          "text": "Bộ điều phối cũng là Java; nó bắt đầu lại dữ liệu sạch của riêng lab, chạy ba tình huống và chỉ tạo evidence khi mọi kiểm tra đạt."
+        },
+        {
+          "text": "Vì nó dọn dữ liệu, đừng chạy giữa bài tự làm nếu bạn còn muốn giữ log để đối chiếu."
+        }
+      ],
+      "visual": {
+        "kind": "exercise",
+        "label": "DỪNG VIDEO ĐỂ TỰ LÀM",
+        "lines": [
+          "Mã đơn mới: DH-TU-LAM",
+          "Consumer đã dừng → gửi đúng một lần → mở lại → đối chiếu",
+          "Giữ Kafka và dữ liệu trong cả lượt thử",
+          "Đạt khi đủ trạng thái, mã đơn và thứ tự thao tác",
+          "make demo bắt đầu lại dữ liệu sạch của riêng lab"
+        ]
+      },
+      "direction": "Cho người học đủ thời gian đọc đề; khuyến khích dừng video, không lấp thời lượng bằng một phút màn hình đứng."
+    },
+    {
+      "id": "cleanup",
+      "type": "code",
+      "duration": 30,
+      "title": [
+        "Dọn đúng môi trường của bài"
+      ],
+      "beats": [
+        {
+          "text": "Chỉ khi đã xong toàn bộ lượt thử, chạy make down."
+        },
+        {
+          "text": "Lệnh dừng và gỡ các container, mạng và volume thuộc project Kafka của bài này."
+        },
+        {
+          "text": "Volume bị xóa đồng nghĩa dữ liệu lab được xóa; lần make up sau là một lượt bắt đầu mới."
+        },
+        {
+          "text": "Không dùng lệnh dọn toàn bộ Docker trên máy."
+        },
+        {
+          "text": "Máy có thể còn container của dự án khác."
+        },
+        {
+          "text": "Bộ chạy tự động của bài cũng dọn riêng project trong phần kết thúc, kể cả khi một kiểm tra bị lỗi."
+        },
+        {
+          "text": "Trước khi đóng bài, nhìn lại danh sách để chắc các container của lab đã được gỡ."
+        }
+      ],
+      "visual": {
+        "kind": "code",
+        "label": "Makefile",
+        "source": "../../labs/01-spring-orders/Makefile",
+        "start_line": 23,
+        "end_line": 24
+      },
+      "direction": "Thực hiện make down và kiểm tra chỉ project kafka-series-long01 đã được dọn; không quay dữ liệu riêng của dự án khác."
+    },
+    {
+      "id": "recap",
+      "type": "diagram",
+      "duration": 30,
+      "title": [
+        "Nhớ đường đi — rồi nhìn vào bên trong record"
+      ],
+      "beats": [
+        {
+          "text": "Producer tạo và gửi record."
+        },
+        {
+          "text": "Kafka broker nhận và lưu."
+        },
+        {
+          "text": "Consumer kết nối để đọc."
+        },
+        {
+          "text": "Trong lần chạy này, tắt consumer không ngăn producer gửi vào Kafka đang hoạt động; khi mở lại, consumer đọc được đơn còn lưu."
+        },
+        {
+          "text": "Tắt Kafka cho kết quả khác ở phía gửi."
+        },
+        {
+          "text": "Bạn đã có source Java với Spring, lệnh chạy và một cách đối chiếu log."
+        },
+        {
+          "text": "Bài hai sẽ mở record ra để xem key, value, topic, partition và offset — những thông tin vừa hiện trong kết quả gửi và nhận."
+        },
+        {
+          "text": "Source đúng phiên bản và lệnh tái hiện nằm ở repo hiển thị trên màn hình, kèm phần đầu mô tả của video khi phát hành."
+        }
+      ],
+      "visual": {
+        "kind": "diagram",
+        "label": "BA VAI TRÒ, MỘT ĐƯỜNG ĐI",
+        "lines": [
+          "Producer → Kafka broker → Consumer",
+          "Đã tự chạy: gửi, nhận, dừng và khởi động lại",
+          "Bài 02: record · topic · partition · offset",
+          "github.com/namgcp/backend-lab"
+        ]
+      },
+      "direction": "Kết bằng sơ đồ và đường dẫn repo, không thêm lời hứa bảo đảm ngoài thí nghiệm."
+    }
+  ]
+}
