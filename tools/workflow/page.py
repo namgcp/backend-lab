@@ -169,6 +169,7 @@ def longform_content(n):
         return ""
     story_path = found[0]
     story = json.loads(story_path.read_text())
+    minimal_view = story.get("visual_style") == "motion-v3"
     sections = []
     for i, scene in enumerate(story["scenes"], 1):
         source = story_path.parent / "artifacts" / "preview" / f"{i:02}-{scene['id']}.png"
@@ -188,7 +189,10 @@ def longform_content(n):
         beats = "".join(f'<p>{e(b["text"])}</p>' for b in scene["beats"])
         commands = "\n".join(scene.get("commands", []))
         command_html = f'<p><strong>Lệnh thực hiện:</strong></p><pre style="white-space:pre-wrap">{e(commands)}</pre>' if commands else ""
-        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{phase_html}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
+        if minimal_view:
+            sections.append(f'<article><h4>{i:02} · {e(scene["visual"]["short_title"])}</h4>{picture}{phase_html}<details><summary>Lời đọc</summary>{beats}</details><details><summary>Ghi chú hình</summary><p>{e(scene.get("direction", ""))}</p></details></article>')
+        else:
+            sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{phase_html}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
     evidence = story_path.parent / "evidence.json"
     proof = ""
     if evidence.is_file():
@@ -201,6 +205,8 @@ def longform_content(n):
         end = cursor + scene["duration"]
         chapters.append(f'<li>{cursor//60:02}:{cursor%60:02}–{end//60:02}:{end%60:02} · Cảnh {i}: {e(" ".join(scene["title"]))}</li>')
         cursor = end
+    if minimal_view:
+        return f'<section><div class="visual-gallery">{"".join(sections)}</div><details><summary>Thời lượng dự kiến</summary><ol>{"".join(chapters)}</ol></details></section>{proof}<details><summary>Kết quả chấm</summary>{review(n)}</details>'
     return f'<section><h4>Kịch bản chi tiết · {len(story["scenes"])} cảnh</h4><p class="note">Mốc thời gian là dự kiến; chưa tạo giọng hoặc dựng video. Mở từng cảnh để đọc lời và xem hình thử.</p><details><summary>Mục lục và thời lượng từng cảnh</summary><ol>{"".join(chapters)}</ol></details>{"".join(sections)}</section>{proof}{review(n)}'
 
 
@@ -209,6 +215,12 @@ def longform_values(plan, proposal):
     one = proposal["episode_one"]
     approved = plan.get("production_root") == "longform"
     active = next((ep for ep in plan["episodes"] if ep.get("video_status") not in ("approved", "published")), None) if approved else None
+    active_story = None
+    if active:
+        stories = list((flow.production_root()/"videos").glob(f'{active["number"]:02}-*/story.json'))
+        if stories:
+            active_story = json.loads(stories[0].read_text())
+    focus = bool(active_story and active_story.get("visual_style")=="motion-v3" and active["content_status"]=="awaiting_approval")
     clock = lambda seconds: f"{seconds // 60:02}:{seconds % 60:02}"
     timeline = "".join(f'<tr><th scope="row">{clock(s["start"])}–{clock(s["end"])}</th><td><strong>{e(s["title"])}</strong><p>{e(s["content"])}</p><p class="note">Hình: {e(s["visual"])}</p></td></tr>' for s in one["sections"])
     principles = "".join(f"<li>{e(x)}</li>" for x in proposal["principles"] if not (approved and ("đang chờ bạn duyệt" in x or "Đây là lộ trình và đề cương mới" in x)))
@@ -233,10 +245,11 @@ def longform_values(plan, proposal):
             pre = ", ".join(f"bài {n:02}" for n in ep["prerequisites"]) or "Chưa cần biết Kafka"
             current = plan["episodes"][ep["number"] - 1] if approved else None
             label = STATES[state(plan, current)] if current else "Đề xuất"
-            content = longform_content(ep["number"]) if approved and current.get("content_status") != "changes_requested" else ""
+            content = longform_content(ep["number"]) if approved and current.get("content_status") != "changes_requested" and not focus else ""
             if approved and current.get("content_status") == "changes_requested":
                 content = '<section><h4>Đang sửa theo góp ý của bạn</h4><p>Bản trước đã được rút khỏi phần duyệt. Hướng mới tập trung chia sẻ và hướng dẫn bằng hình có diễn biến; source chỉ làm bằng chứng đi kèm. Bản mới sẽ hiện tại đây sau vòng chấm.</p></section>'
-            road += f'''<details class="ep" id="tap-{ep['number']:02}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip {'ask' if current and state(plan, current) == 'ask' else 'outline'}">{label}</i></summary><div class="body">{content}<dl class="plan">
+            item_id = f"plan-{ep['number']:02}" if focus and ep['number']==active['number'] else f"tap-{ep['number']:02}"
+            road += f'''<details class="ep" id="{item_id}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip {'ask' if current and state(plan, current) == 'ask' else 'outline'}">{label}</i></summary><div class="body">{content}<dl class="plan">
 <div><dt>Mục tiêu sau bài</dt><dd>{e(ep['objective'])}</dd></div><div><dt>Thí nghiệm dự kiến</dt><dd>{e(ep['experiment'])}</dd></div><div><dt>Giới hạn cần kiểm chứng</dt><dd>{e(ep['limit'])}</dd></div><div><dt>Cần biết</dt><dd>{e(pre)}</dd></div><div><dt>Gộp các chủ đề cũ</dt><dd>{old}</dd></div></dl></div></details>'''
         road += "</section>"
     archive = ""
@@ -258,15 +271,20 @@ def longform_values(plan, proposal):
     title, sub = headline(plan, active) if approved else (f"Lộ trình v{proposal['version']}: video khoảng 15 phút", "Làm lại từ bài 01; source Java và Spring theo yêu cầu của bạn. Đề xuất 24 bài thay cho 45 video ngắn đang chờ duyệt; chưa có kịch bản lời đọc hoặc video dài được duyệt.")
     if approved:
         sub += f' Lộ trình 24 bài Java/Spring đã được duyệt: “{plan["master_plan_approval"]["user_statement"]}”.'
-    return dict(TITLE=e(title), SUB=e(sub),
+    values = dict(TITLE=e(title), SUB=e(sub),
         FACTS=f'<div><dd>{len(eps)}</dd><dt>{"bài trong lộ trình đã duyệt" if approved else "bài đề xuất"}</dt></div><div><dd>{lo//60}–{hi//60}′</dd><dt>mỗi bài, mục tiêu 15′</dt></div><div><dd>16:9</dd><dt>khung hình</dt></div>',
         TIME=datetime.now().strftime("%H:%M ngày %d/%m/%Y"), LINK='<a href="#tap-01">Xem nội dung bài 01</a>' if approved else '<a href="#bai-dau">Xem cấu trúc bài 01</a>',
         LINKS='<a href="#dinh-dang">Cách làm</a><a href="#source">Java / Spring</a><a href="#bai-dau">Bài 01</a>' + "".join(f'<a href="#chang-{c["number"]}">Chặng {c["number"]}</a>' for c in proposal["chapters"]) + '<a href="#tu-lieu">Tư liệu cũ</a>',
         INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. " + ("Lộ trình đã duyệt; nội dung chi tiết và video từng bài có cửa duyệt riêng." if approved else "Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt."), ROAD=road)
+    if focus:
+        gallery = longform_content(active['number'])
+        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Xem hình trước. Lời đọc mở riêng. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK='<a href="#tap-01">Xem hình</a>',LINKS='<a href="#tap-01">Hình mới</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
+    return values
 
 
 def write_page(values):
     page = Path(__file__).with_name("page.html").read_text()
+    values.setdefault("PAGE_CLASS", "")
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", value)
     (OUT / "index.html").write_text(page)
