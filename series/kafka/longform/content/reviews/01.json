@@ -1,118 +1,87 @@
 {
   "episode": 1,
   "format": "longform-16:9",
-  "method": "Bốn agent riêng, chỉ đọc source/candidate/evidence; không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải đo với khán giả thật.",
+  "revision": 2,
+  "candidate_folder": "01/v2",
+  "method": "Ba kịch bản v2 mới; bốn agent chấm độc lập, không thấy ý kiến nhau. V1 lưu riêng và không dùng điểm v1 để duyệt v2. Điểm là nhận định agent, chưa phải thử với khán giả.",
+  "user_feedback": "Không nhúng source vào video; video chia sẻ và hướng dẫn. Source Spring chỉ làm bằng chứng và tài liệu đi kèm.",
   "rounds": [
     {
       "round": 1,
       "candidates": {
-        "A": "Bí ẩn từ bằng chứng: bếp tắt mà đơn vẫn gửi được",
-        "B": "Thực hành trước: dựng ứng dụng rồi khám phá vai trò",
-        "C": "Bài toán kiến trúc: tách gửi đơn khỏi lúc bếp hoạt động"
+        "A": "Bếp tắt, đơn ở đâu?",
+        "B": "Từ một lượt gửi/nhận thật tới tự thử",
+        "C": "Chữ thành công có nghĩa gì?"
       },
       "votes": {
         "nguoi_moi": "A",
         "ky_su": "C",
-        "nguoi_luot": "A",
-        "bien_tap": "A"
+        "nguoi_luot": "B",
+        "bien_tap": "B"
       },
       "scores": {
         "A": {
-          "nguoi_moi": 8.1,
-          "ky_su": 8.6,
-          "nguoi_luot": 7.6,
-          "bien_tap": 7.7
+          "nguoi_moi": 8.8,
+          "ky_su": 9.0,
+          "nguoi_luot": 7.9,
+          "bien_tap": 7.6
         },
         "B": {
-          "nguoi_moi": 7.2,
-          "ky_su": 8.3,
-          "nguoi_luot": 7.1,
-          "bien_tap": 7.0
+          "nguoi_moi": 8.4,
+          "ky_su": 8.9,
+          "nguoi_luot": 8.2,
+          "bien_tap": 8.0
         },
         "C": {
-          "nguoi_moi": 7.8,
-          "ky_su": 8.7,
-          "nguoi_luot": 7.2,
+          "nguoi_moi": 8.3,
+          "ky_su": 9.2,
+          "nguoi_luot": 7.4,
           "bien_tap": 7.3
         }
       },
-      "selected": "A",
+      "selected": "B",
       "agent_tasks": {
-        "nguoi_moi": "/root/review_newcomer",
+        "nguoi_moi": "/root/review_newcomer_v2",
         "ky_su": "/root/review_engineer",
         "nguoi_luot": "/root/review_learner",
         "bien_tap": "/root/review_editor"
       },
       "must_fix": [
-        "Hiện đầy đủ lệnh ORDER_ID cho từng mã DH-001, DH-002, DH-003, DH-004 và DH-TU-LAM; bổ sung lệnh dừng, kiểm tra trạng thái, mở lại và xem log.",
-        "Khung application.yml phải chứa đúng phần lời đang giải thích; tách producer/kết nối và consumer/AckMode, không dùng end_line vượt file.",
-        "Chia khung compose theo bước cấp quyền, listener/volume và cấu hình hai ứng dụng; không yêu cầu nhấn những dòng ngoài khung.",
-        "Tách lượt Kafka lỗi và lượt phục hồi, tăng tổng thời gian lên 70–80 giây để đọc lệnh và kết quả.",
-        "Bỏ cách tổng kết DH-003 bằng thời gian chờ; nói đúng ConfigException do hostname không phân giải được, chưa phải phép đo timeout."
-      ],
-      "reasons": {
-        "nguoi_moi": "A đặt câu hỏi dễ nhớ, giới thiệu vai trò trước cấu hình; cần dạy rõ cú pháp đổi mã và lệnh thao tác.",
-        "ky_su": "Ưu tiên C vì nêu nhu cầu và đánh đổi ngay đầu. Cả ba đúng phần code và bằng chứng, nhưng khung cấu hình chưa khớp lời.",
-        "nguoi_luot": "A có câu hỏi từ kết quả thật; cần lượt gửi nhận sớm hơn, đủ khoảng đọc lệnh và tách lỗi/phục hồi.",
-        "bien_tap": "A có mạch tốt nhất; thiếu lệnh đầy đủ và hình cấu hình cần chuyển đúng theo lời."
-      },
-      "evidence_snapshot": "01/round1-evidence.json"
-    },
-    {
-      "round": 2,
-      "script_sha": "1ac364561b26ca74c0fcd047d935ebfa95aa06ec0e8fded047fa1cd3a5db82c3",
-      "scores": {
-        "nguoi_moi": 8.8,
-        "ky_su": 9.1,
-        "nguoi_luot": 8.5,
-        "bien_tap": 8.6
-      },
-      "agent_tasks": {
-        "nguoi_moi": "/root/review_newcomer",
-        "ky_su": "/root/review_engineer",
-        "nguoi_luot": "/root/review_learner",
-        "bien_tap": "/root/review_editor"
-      },
-      "must_fix": [
-        "Font code thiếu chữ ở trong Phở bò; cần đổi font hỗ trợ tiếng Việt và dựng lại preview.",
-        "TAB trong recipe Makefile hiện ô vuông; chỉ sửa hiển thị, giữ nguyên source.",
-        "Lời cảnh explain gọi tới hình cuốn sổ không có trên khung; đổi thành một phép hình dung."
+        "Tách lệnh dừng/bật Kafka khỏi lượt gửi DH-003/DH-004, chỉ hiện kết quả sau lệnh gửi tương ứng.",
+        "Cho cảnh phân biệt gửi và xử lý có ba trạng thái thực, không dùng ba ảnh giống nhau.",
+        "Kiểm tra mở bài luôn có thẻ gửi ngay nhịp đầu, rồi mở thẻ nhận."
       ],
       "open_suggestions": [
-        "Khi dựng thật, kiểm tra khoảng đọc URL, đường dẫn, serializer và các lệnh; thời lượng 900 giây chưa phải số đo.",
-        "Giữ timestamp thật; không suy thứ tự hay độ trễ từ hai tiến trình.",
-        "Khi phát hành, chốt snapshot source và hướng dẫn clone/checkout đúng bản."
+        "Thay thêm thẻ chữ bằng trạng thái môi trường và điểm kiểm tra trên sơ đồ.",
+        "Nhắc mã DH-001 trước thao tác gửi và nối rõ sau lượt bình thường sang bài toán bếp dừng."
       ]
     },
     {
-      "round": 3,
-      "script_sha": "9171c53a88bfdd5a14217f5251f6b2a7f902170aeba65320226107c5903a19b1",
+      "round": 2,
+      "script_sha": "b8c3df520afcb6b31d5965601e80898b49e8523399f042905f5f454f692968ca",
       "scores": {
-        "nguoi_moi": 8.9,
-        "ky_su": 9.4,
+        "nguoi_moi": 8.8,
+        "ky_su": 9.3,
         "nguoi_luot": 8.8,
-        "bien_tap": 8.9
+        "bien_tap": 8.8
       },
       "agent_tasks": {
-        "nguoi_moi": "/root/review_newcomer",
+        "nguoi_moi": "/root/review_newcomer_v2",
         "ky_su": "/root/review_engineer",
         "nguoi_luot": "/root/review_learner",
         "bien_tap": "/root/review_editor"
       },
       "must_fix": [],
       "open_suggestions": [
-        "Khi dựng thật, giữ kết quả make group đủ lâu và chỉ rõ dấu hiệu CURRENT-OFFSET/LAG trước lần dừng consumer.",
-        "Kiểm tra nhịp lời và khoảng đọc cấu hình, URL, lệnh khi có giọng; 900 giây hiện là dự kiến.",
-        "Hiện lệnh trước, rồi kết quả thật theo thao tác; giữ mã đơn và tọa độ đủ lâu để đối chiếu.",
-        "Font code đã đủ tiếng Việt; khi mã hóa video kiểm tra độ đậm và khả năng đọc ở cửa sổ nhỏ.",
-        "Khi phát hành, chốt snapshot và thêm hướng dẫn clone/checkout/cd đầy đủ.",
-        "Không suy độ trễ hoặc thứ tự nhân quả từ hai dòng SENT/RECEIVED khác tiến trình."
+        "Khi dựng thật, đồng bộ các lần xuất hiện với lời; 900 giây vẫn là dự kiến.",
+        "Có thể điều chỉnh vị trí câu nhắc mã đơn để đại từ chỉ consumer liền mạch hơn.",
+        "Source giữ vai trò tài liệu đi kèm; phần chuẩn bị không cần lặp quá nhiều lời về source."
       ],
       "conclusions": {
-        "nguoi_moi": "Không còn lỗi phải sửa; người mới có đủ lệnh và thứ tự để tự làm.",
-        "ky_su": "Không còn lỗi phải sửa; chữ Phở bò và TAB đã hiển thị đúng, lời/source/evidence khớp.",
-        "nguoi_luot": "Đã đọc toàn bộ26cảnh và xem preview; mạch học và khả năng làm theo đạt ở cấp kịch bản, chưa là số đo video.",
-        "bien_tap": "Lời khớp hình, phép liên tưởng đúng, phần chuẩn bị gọn hơn; không còn lỗi biên tập bắt buộc."
+        "nguoi_moi": "Đã đọc toàn bộ lời và xem preview trọng điểm; không còn lỗi bắt buộc trong phạm vi hiểu/làm theo.",
+        "ky_su": "Không còn lỗi phải sửa; hình/trạng thái/kết luận khớp bằng chứng.",
+        "nguoi_luot": "Các cảnh đã có diễn biến trạng thái thực; không còn lỗi bắt buộc trong mạch video chia sẻ và hướng dẫn.",
+        "bien_tap": "Đã kiểm tra trực tiếp hook, lệnh dừng/bật và gửi, phân biệt gửi/nghiệp vụ; lời và hình khớp, không còn lỗi bắt buộc."
       }
     }
   ]

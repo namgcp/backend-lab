@@ -8,6 +8,8 @@ Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Lộ trình v4 đ
 
 **Source bài dài dùng Java + Spring Boot + Spring for Apache Kafka**, build bằng Maven; toàn bộ ứng dụng, test và công cụ minh họa dùng Java/Spring. Các lab cũ được giữ làm tư liệu, cần triển khai và chạy lại bằng Spring trước khi lấy log cho video mới.
 
+Video tập trung chia sẻ và hướng dẫn bằng tình huống, sơ đồ có diễn biến và kết quả thật. Source đi kèm để kiểm chứng/tự chạy; không nhúng code hoặc file cấu hình vào video. Khi cần chỉ nhắc ngắn cách triển khai bằng Spring.
+
 Source được cập nhật theo từng tập. Mỗi tập đã phát hành gắn với commit/tag cố định; repo có mục lục dẫn tới video, còn metadata video dẫn tới đúng source. Xem [quy trình cập nhật repo và gắn link YouTube](series/kafka/SOURCE-WORKFLOW.md).
 
 [Phân tích hành trình người xem và đề xuất triển khai](series/kafka/AUDIENCE-STRATEGY.md) bổ sung cách người xem gặp một tập bất kỳ, học theo playlist và chuyển sang chạy source. Đây là giả thuyết cần kiểm chứng bằng phản hồi/Analytics sau khi phát hành.

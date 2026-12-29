@@ -1,11 +1,11 @@
 # Bài 01 — Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối
 
-Định dạng: 16:9, mục tiêu khoảng 15 phút. Lộ trình v4 đã duyệt; nội dung chi tiết v1 đã qua ba vòng chấm độc lập, chờ người dùng duyệt. Chưa tạo giọng hoặc video.
+Định dạng: 16:9, mục tiêu khoảng 15 phút. V1 bị người dùng bác phần hình và cách đặt source vào video. V2 được viết lại theo hướng chia sẻ và hướng dẫn bằng tình huống, hình có diễn biến và kết quả. Source Spring chỉ là bằng chứng/tài liệu đi kèm. Chưa tạo giọng hoặc video.
 
 ## Mục tiêu
 
 - Gọi đúng vai trò producer, broker, consumer trong một luồng đơn hàng.
-- Build và chạy hai ứng dụng Java/Spring Boot dùng KafkaTemplate và @KafkaListener.
+- Hiểu cách tự thử bằng lab Spring đi kèm; không cần đọc code trên màn hình để theo phần giải thích.
 - Đối chiếu mã đơn, topic, partition, offset từ gửi/nhận thật; phần giải thích sâu về cấu trúc record dành cho bài 02.
 - Tự thực hiện thí nghiệm consumer tắt, gửi mã mới, mở lại và đối chiếu; phân biệt với tình huống container Kafka dừng.
 - Đọc kết quả gửi có điều kiện, biết dọn đúng môi trường lab.
@@ -33,11 +33,13 @@ Java cơ bản, cách khởi động ứng dụng Spring Boot, terminal, Docker 
 - Timestamp dòng nhận DH-004 sớm hơn dòng SENT 2 ms; thứ tự in log ở hai tiến trình không phải thứ tự nhân quả bắt buộc. Không kết luận độ trễ từ hai dòng đó.
 - Lượt phục hồi giữ volume, không thử mất dữ liệu broker. `make down` xóa dữ liệu riêng lab và chỉ chạy sau khi xong lượt thử.
 
-## Kịch bản
+## Kịch bản v2
 
-Ba bản đầu đầy đủ nằm trong `content/reviews/01/`: A mở bằng bằng chứng gây tò mò; B đi từ thao tác build/run; C mở bằng yêu cầu kiến trúc và đánh đổi. Mỗi bản đầu có 20 cảnh. A thắng 3/4 phiếu; bản gửi duyệt đã sửa thành 26 cảnh, dự kiến 900 giây, đưa lượt chạy lên sớm và chia hình/lệnh đúng lời. Sau ba vòng, cả bốn góc nhìn không còn lỗi phải sửa; điểm cuối lần lượt 8,9 / 9,4 / 8,8 / 8,9. Đây là điểm nhận định của agent, không phải thử nghiệm với khán giả. Kết quả và hash bản cuối ở `content/reviews/01.json`.
+Ba bản v2 đầy đủ ở `content/reviews/01/v2/`: A mở bằng câu hỏi bếp tắt, B mở bằng một lượt gửi/nhận thật rồi tự thử, C mở bằng ý nghĩa chữ thành công. B được chọn 2/4 phiếu; A và C mỗi bản 1 phiếu. Bản sửa có 20 cảnh và ba trạng thái hình cho mỗi cảnh, dự kiến 900 giây. Phần source, cấu hình, constructor và code gửi/nhận không còn xuất hiện trong video. Kết quả chấm và hash của đúng bản v2 nằm ở `content/reviews/01.json`; v1 được giữ riêng làm lịch sử, không dùng điểm v1 để duyệt v2.
 
-Các ghi chú còn lại dành cho vòng sản xuất: đo nhịp giọng thật, đủ khoảng đọc lệnh/log, kiểm tra font sau mã hóa, giữ nguyên timestamp và chốt snapshot source khi phát hành. Không đổi lời hoặc lệnh sau duyệt mà không quay lại cửa nội dung.
+Vòng cuối v2: người mới 8,8; kỹ sư 9,3; người học video dài 8,8; biên tập 8,8. Cả bốn không còn lỗi phải sửa. Đây là nhận định agent, chưa phải thử với khán giả hoặc số đo giữ chân/thời lượng video.
+
+Các ghi chú dành cho vòng sản xuất: đo nhịp giọng thật; hình chuyển theo lời; mỗi nhịp hướng dẫn tối đa một lệnh ngắn; kết quả thật chỉ trích ngắn để đối chiếu. Không dựng các khung preview thành video giữ nguyên nhiều giây. Giữ đúng bằng chứng và chốt snapshot source khi phát hành. Không đổi lời hoặc lệnh sau duyệt mà không quay lại cửa nội dung.
 
 ## Tài liệu
 

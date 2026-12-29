@@ -1,0 +1,13 @@
+{
+  "style": "explainer-v2",
+  "show_source_code": false,
+  "user_statement": "Hình ảnh không chấp nhận. không cần nhúng source code vào trong video. videos chia sẻ và hướng dẫn. source code chỉ để chứng minh thôi không nhất thiết phải đẩy vào trong videos. nếu có đẩy thì nhắc qua cách triển khai trong code như nào thôi.",
+  "principles": [
+    "Video tập trung chia sẻ, giải thích và hướng dẫn bằng tình huống, sơ đồ có chuyển trạng thái, thao tác và kết quả quan sát được.",
+    "Không nhúng source code, IDE, pom.xml hoặc file cấu hình thành nội dung hình chính. Khi cần, chỉ nhắc ngắn cách triển khai bằng Java/Spring.",
+    "Source Spring, cấu hình và log đầy đủ đi kèm để kiểm chứng và tự thực hành. Trong video chỉ trích kết quả ngắn đúng chỗ, từ lần chạy thật.",
+    "Hình dùng ứng dụng đặt món, nơi lưu Kafka, ứng dụng bếp, thẻ đơn và dòng thời gian. Không thay code bằng các bảng chữ đặc.",
+    "Lệnh thao tác có thể hiện ngắn khi hướng dẫn tự thử, tối đa một lệnh mỗi nhịp. Phần chuẩn bị và chi tiết triển khai nằm ở tài liệu đi kèm.",
+    "Mỗi cảnh có diễn biến hình theo lời. Khung hình thử là các trạng thái để duyệt, chưa phải video chuyển động hoặc giọng đọc đã sản xuất."
+  ]
+}
