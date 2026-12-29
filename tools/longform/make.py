@@ -35,10 +35,15 @@ def load(root):
             visual["render_lines"] = lines[a - 1:b]
         elif visual["kind"] == "evidence":
             visual["render_lines"] = [f'{evidence["observations"][i]["event"]}  {evidence["observations"][i]["orderId"]}  {evidence["observations"][i]["value"]}' for i in visual["indices"]]
+            for i in scene.get("diagnostic_indices", []):
+                line = evidence["diagnostics"][i]["line"]
+                visual["render_lines"].extend(textwrap.wrap(line[line.index("Couldn't resolve"):], width=98))
         else:
             require(visual["kind"] in ("diagram", "steps", "exercise"), "Loại hình không hỗ trợ")
             visual["render_lines"] = visual["lines"]
-        require(len(visual["render_lines"]) <= 15, "Quá nhiều dòng trên hình thử")
+        if scene.get("commands"):
+            visual["render_lines"] = ["LỆNH CẦN CHẠY:", *scene["commands"], "KẾT QUẢ TỪ LẦN CHẠY:", *visual["render_lines"]]
+        require(len(visual["render_lines"]) <= (15 if visual["kind"] == "code" else 12), "Quá nhiều dòng trên hình thử")
     return story
 
 
@@ -57,8 +62,9 @@ def frame(story, scene, number):
     lines = scene["visual"]["render_lines"]
     code = scene["visual"]["kind"] == "code"
     write(106, 310, scene["visual"].get("label", "SƠ ĐỒ MINH HỌA"), 23, "#abd6c5", bold=True)
-    size = 25 if code else 34
-    line_height = 31 if code else 50
+    dense = scene["visual"]["kind"] == "evidence" or len(lines) > 9
+    size = 25 if code else 29 if dense else 34
+    line_height = 31 if code else 40 if dense else 50
     for i, line in enumerate(lines):
         require(d.textbbox((0, 0), line, font=ImageFont.truetype(MONO if code else FONT, size))[2] <= 1680, f"Dòng quá dài ở cảnh {number}")
         write(106, 355 + i * line_height, line, size, "#f6f1e6", mono=code)

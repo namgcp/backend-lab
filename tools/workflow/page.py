@@ -176,14 +176,22 @@ def longform_content(n):
             Image.open(source).convert("RGB").resize((960, 540)).save(OUT / name, quality=85)
             picture = f'<img src="{name}" width="960" height="540" loading="lazy" alt="Khung hình thử cảnh {i}" style="width:100%;height:auto;border-radius:10px">'
         beats = "".join(f'<p>{e(b["text"])}</p>' for b in scene["beats"])
-        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
+        commands = "\n".join(scene.get("commands", []))
+        command_html = f'<p><strong>Lệnh thực hiện:</strong></p><pre style="white-space:pre-wrap">{e(commands)}</pre>' if commands else ""
+        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
     evidence = story_path.parent / "evidence.json"
     proof = ""
     if evidence.is_file():
         data = json.loads(evidence.read_text())
         rows_ = "".join(f'<tr><td>{e(x["event"])}</td><td>{e(x["orderId"])}</td><td>{e(str(x.get("value", "")))}</td></tr>' for x in data["observations"])
         proof = f'<section><h4>Bằng chứng của lab Spring</h4><p>Mã lần chạy: {e(data["run"])}. Các dòng dưới trích từ lần chạy thật; chỉ mang giá trị trong điều kiện lab.</p><table><thead><tr><th>Sự kiện</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>{rows_}</tbody></table></section>'
-    return f'<section><h4>Kịch bản chi tiết · {len(story["scenes"])} cảnh</h4><p class="note">Mốc thời gian là dự kiến; chưa tạo giọng hoặc dựng video. Mở từng cảnh để đọc lời và xem hình thử.</p>{"".join(sections)}</section>{proof}{review(n)}'
+    chapters = []
+    cursor = 0
+    for i, scene in enumerate(story["scenes"], 1):
+        end = cursor + scene["duration"]
+        chapters.append(f'<li>{cursor//60:02}:{cursor%60:02}–{end//60:02}:{end%60:02} · Cảnh {i}: {e(" ".join(scene["title"]))}</li>')
+        cursor = end
+    return f'<section><h4>Kịch bản chi tiết · {len(story["scenes"])} cảnh</h4><p class="note">Mốc thời gian là dự kiến; chưa tạo giọng hoặc dựng video. Mở từng cảnh để đọc lời và xem hình thử.</p><details><summary>Mục lục và thời lượng từng cảnh</summary><ol>{"".join(chapters)}</ol></details>{"".join(sections)}</section>{proof}{review(n)}'
 
 
 def longform_values(plan, proposal):
