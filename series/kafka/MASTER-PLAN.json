@@ -208,19 +208,36 @@
       "objective": "Đọc được các trường của record và tìm đúng một record bằng topic, partition, offset.",
       "experiment": "Gửi hai loại sự kiện vào hai topic; mở key, value, timestamp, headers; so topic một và ba partition, tìm hai record có cùng offset nhưng khác partition.",
       "limit": "Phân biệt cách record được lưu với ý nghĩa nghiệp vụ của payload; không dùng offset làm mã định danh chung cho cả topic.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "5f51ece4fa6af8e06b541e3193cafb79e2c89286974bdce12080c18a4608ee2e",
+        "at": "2026-12-29T22:54:52+07:00",
+        "user_statement": "Dựng cả bài\nDuyệt nội dung; dựng trọn 16 cảnh có giọng, chưa đăng YouTube"
+      },
+      "video_status": "awaiting_approval",
       "video_approval": null,
       "history": [
         {
           "at": "2026-12-29T16:15:41+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-29T22:54:52+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-29T23:28:38+07:00",
+          "step": "video_build",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "5f51ece4fa6af8e06b541e3193cafb79e2c89286974bdce12080c18a4608ee2e"
+      "content_sha": "5f51ece4fa6af8e06b541e3193cafb79e2c89286974bdce12080c18a4608ee2e",
+      "video_version": 1,
+      "video_sha": "c84265540b2a0e0b4547e69f3b661aaafcd21142f9d31c9f7f79edfc5edcef45"
     },
     {
       "number": 3,

@@ -1,6 +1,7 @@
 """Local narration and motion renderer for approved landscape lessons."""
 import copy
 import hashlib
+import importlib
 import importlib.util
 import inspect
 import json
@@ -17,7 +18,6 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw
 import diner
-import party
 import minimal
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -212,8 +212,8 @@ def segment(story, scene, number, evidence, directory, duration):
 _film = {}
 
 
-def _film_setup(timeline, evidence):
-    _film.update(scenes=timeline['scenes'], lunch=party.load(evidence['events']))
+def _film_setup(timeline, evidence, module='party'):
+    _film.update(scenes=timeline['scenes'], lunch=importlib.import_module(module).load(evidence['events']))
 
 
 def _film_frame(f):
@@ -230,13 +230,13 @@ def _film_frame(f):
     return im.tobytes()
 
 
-def film(timeline, evidence, target):
+def film(timeline, evidence, target, module='party'):
     """diner-v1: mỗi khung hình bám vị trí câu đang đọc, vẽ song song rồi mã hóa."""
     frames = round(timeline['duration']*30)
     cmd = [FF, '-v', 'warning', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', '30', '-i', 'pipe:0',
            '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
            '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', str(target)]
-    with multiprocessing.Pool(max(2, (os.cpu_count() or 4)-3), _film_setup, (timeline, evidence)) as pool, \
+    with multiprocessing.Pool(max(2, (os.cpu_count() or 4)-3), _film_setup, (timeline, evidence, module)) as pool, \
             subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
         for f, data in enumerate(pool.imap(_film_frame, range(frames), chunksize=8)):
             proc.stdin.write(data)
@@ -288,10 +288,11 @@ def verify(root, timeline, review, out, fingerprint):
 
 
 def render_manifest(root, out):
+    module = json.loads((root/'story.json').read_text()).get('drawing', 'party')
     # Verification-only changes need not re-encode a complete, identical render.
     sources = [narration, pace, _film_frame, film, Layers, sprite, position_expr, segment]
     key = hashlib.sha256(''.join(inspect.getsource(f) for f in sources).encode()
-                         + Path(minimal.__file__).read_bytes()+Path(diner.__file__).read_bytes()+Path(party.__file__).read_bytes()).hexdigest()
+                         + Path(minimal.__file__).read_bytes()+Path(diner.__file__).read_bytes()+(Path(__file__).parent/f'{module}.py').read_bytes()).hexdigest()
     files = ['story.json', 'evidence.json']
     hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files}
     for name in ('video.mp4', 'timeline.json', 'narration.wav', 'asr-review.json'):
@@ -344,7 +345,7 @@ def build(root, story, sample=None):
     chapters = out/'chapters.txt'
     chapters.write_text(';FFMETADATA1\n'+''.join(f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(s['start']*1000)}\nEND={round(s['end']*1000)}\ntitle={s['visual']['short_title']}\n" for s in timeline['scenes']))
     if motion:
-        film(timeline, evidence, out/'film.mp4')
+        film(timeline, evidence, out/'film.mp4', story.get('drawing', 'party'))
         picture = ['-i', str(out/'film.mp4')]
     else:
         picture = segments(story, timeline, evidence, out)
