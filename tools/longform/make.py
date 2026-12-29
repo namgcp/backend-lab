@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parents[2]
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-MONO = "/System/Library/Fonts/Menlo.ttc"
+MONO = "/System/Library/Fonts/Supplemental/Courier New.ttf"
 
 
 def require(ok, message):
@@ -32,7 +32,7 @@ def load(root):
             lines = source.read_text().splitlines()
             a, b = visual["start_line"], visual["end_line"]
             require(1 <= a <= b <= len(lines) and b - a < 15, "Chọn tối đa 15 dòng code có thật")
-            visual["render_lines"] = lines[a - 1:b]
+            visual["render_lines"] = [line.expandtabs(4) for line in lines[a - 1:b]]
         elif visual["kind"] == "evidence":
             visual["render_lines"] = [f'{evidence["observations"][i]["event"]}  {evidence["observations"][i]["orderId"]}  {evidence["observations"][i]["value"]}' for i in visual["indices"]]
             for i in scene.get("diagnostic_indices", []):

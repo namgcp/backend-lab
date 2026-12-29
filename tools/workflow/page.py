@@ -98,7 +98,8 @@ def review(n):
     first, last = rounds[0], rounds[-1]
     votes = list(first["votes"].values())
     win = max(sorted(set(votes)), key=votes.count)
-    bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%">{num(last["scores"][k])}</i></td></tr>' for k, name in PEOPLE.items())
+    people = PEOPLE | ({"nguoi_luot": "Người học video dài"} if data.get("format") == "longform-16:9" else {})
+    bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%">{num(last["scores"][k])}</i></td></tr>' for k, name in people.items())
     fixed = "".join(f"<li>{e(x)}</li>" for r in rounds[:-1] for x in r["must_fix"])
     weak = "".join(f"<li>{e(x)}</li>" for x in last.get("open_suggestions", []))
     drafts = "".join(f'<details><summary>Bản {k}: {e(v)} <span>{votes.count(k)}/{len(votes)} phiếu</span></summary><div class="draft">{draft((path.with_suffix("") / f"{k}.md").read_text())}</div></details>' for k, v in first["candidates"].items() if (path.with_suffix("") / f"{k}.md").is_file())
