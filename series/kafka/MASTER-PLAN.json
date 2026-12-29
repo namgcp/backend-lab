@@ -283,11 +283,19 @@
       "objective": "Phân biệt phát lại lịch sử, hai nhóm cùng đọc và nhiều consumer chia việc trong một nhóm.",
       "experiment": "Phát lại dữ liệu bằng nhóm mới; chạy nhóm bếp và thống kê; với ba partition tăng từ một tới bốn consumer và xem phân công thực tế.",
       "limit": "Nhắc dữ liệu phải còn trong retention; tăng consumer vượt số partition không tạo thêm partition để chia.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T00:33:23+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "c7179259194a03963c159bcc621f437df22a9f1a35a62a8e00e0ef4a2d910bf9"
     },
     {
       "number": 5,
