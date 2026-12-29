@@ -44,6 +44,17 @@ class Publish(unittest.TestCase):
         self.assertEqual(send.call_count, 1)
         self.assertEqual(flow.load()["episodes"][0]["video_status"], "published")
 
+    def test_recorded_private_video_is_not_uploaded_again(self):
+        send = MagicMock(return_value="VID")
+        with patch("builtins.print"):
+            upload.record(1, "VID", "private")
+        self.assertEqual(flow.load()["episodes"][0]["video_status"], "approved")
+        self.run_publish(send)
+        send.assert_not_called()
+        with patch("builtins.print"):
+            upload.record(1, "VID", "public")
+        self.assertEqual(flow.load()["episodes"][0]["video_status"], "published")
+
     def test_unknown_result_blocks_second_upload(self):
         with self.assertRaises(OSError):
             self.run_publish(MagicMock(side_effect=OSError("mất mạng")))
@@ -65,6 +76,18 @@ class Publish(unittest.TestCase):
         with self.assertRaises(flow.Refuse):
             self.run_publish(send)
         send.assert_not_called()
+
+    def test_format_change_blocks_upload_and_public_record_of_old_video(self):
+        plan = flow.load()
+        plan["format_change"] = {"status": "awaiting_plan_approval"}
+        flow.save(plan)
+        send = MagicMock(return_value="VID")
+        with self.assertRaises(flow.Refuse):
+            self.run_publish(send)
+        with self.assertRaises(flow.Refuse):
+            upload.record(1, "VID", "public")
+        send.assert_not_called()
+        self.assertEqual(flow.load(), plan)
 
 
 if __name__ == "__main__":

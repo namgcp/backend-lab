@@ -26,13 +26,16 @@ Theo [quy trình duyệt](APPROVAL-WORKFLOW.md), chỉ đi vào nội dung chi t
 
 ## Source POC
 
+- Source ứng dụng, test và công cụ minh họa: chỉ Java/Spring Boot/Spring for Apache Kafka; Maven. Lab cũ chỉ dùng tham khảo thiết kế, cần chạy lại bản Spring.
 - Kiểu thí nghiệm / bối cảnh theo [danh mục POC](POC-CATALOG.md):
 - Thí nghiệm lên video:
 - Phần thử thêm trong source:
 - Hình ảnh bằng chứng:
 - Đường dẫn hoặc snapshot source dành cho tập:
 - SHA commit source / tag kafka-NN:
-- Kafka / SDK / client / topology:
+- JDK / Spring Boot / Spring Kafka / kafka-clients / Kafka broker / topology:
+- Cấu hình `application.yml`, thuộc tính Kafka client và thuộc tính Spring listener container được tách rõ:
+- `AckMode`, loại listener, error handler và transaction manager nếu bài có dùng:
 - Lệnh dựng môi trường và lệnh chạy:
 - Dataset / workload:
 - Cấu hình ban đầu và giá trị có hiệu lực:

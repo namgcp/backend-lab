@@ -1,0 +1,2121 @@
+{
+  "run": "spring-long01-lunch-2026-12-29T07:35:08.532287721Z",
+  "passed": true,
+  "cleanup": "make down completed",
+  "runtime": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0",
+  "observations": [
+    {
+      "event": "Gọi thẳng: khách gửi được",
+      "orderId": "DT-001…060",
+      "value": "41/60"
+    },
+    {
+      "event": "Gọi thẳng: đơn hỏng",
+      "orderId": "DT-016…DT-034",
+      "value": "19 đơn"
+    },
+    {
+      "event": "Qua Kafka: khách gửi được",
+      "orderId": "DT-001…060",
+      "value": "60/60"
+    },
+    {
+      "event": "Qua Kafka: bếp làm được",
+      "orderId": "DT-001…060",
+      "value": "60/60, đúng thứ tự: True"
+    },
+    {
+      "event": "Đơn chờ lâu nhất",
+      "orderId": "DT-016",
+      "value": "3.93 giây"
+    },
+    {
+      "event": "Thống kê bật sau, đọc từ đầu",
+      "orderId": "DT-001…060",
+      "value": "offset=59 {Bánh mì=6, Bún chả=18, Cơm tấm=12, Phở bò=24}"
+    },
+    {
+      "event": "Tắt Kafka rồi gửi",
+      "orderId": "DH-003",
+      "value": "lỗi ConfigException (ứng dụng gửi mới khởi động, không phải phép đo thời gian chờ)"
+    }
+  ],
+  "events": [
+    {
+      "ms": 0,
+      "who": "bep-kafka",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 119,
+      "who": "bep-direct",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 849,
+      "who": "khach-direct",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 961,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-001",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 972,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-001",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 1107,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-002",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 1109,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-002",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 1303,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-003",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 1304,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-003",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 1508,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-004",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 1512,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-004",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 1710,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-005",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 1713,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-005",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 1908,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-006",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 1910,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-006",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 2110,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-007",
+      "value": "Bánh mì"
+    },
+    {
+      "ms": 2113,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-007",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 2310,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-008",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 2315,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-008",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 2503,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-009",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 2504,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-009",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 2703,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-010",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 2704,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-010",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 2909,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-011",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 2910,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-011",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 3108,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-012",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 3110,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-012",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 3311,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-013",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 3314,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-013",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 3507,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-014",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 3510,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-014",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 3708,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-015",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 3711,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-015",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 3726,
+      "who": "bep-direct",
+      "event": "KITCHEN_STOPPING",
+      "id": "-",
+      "value": "-"
+    },
+    {
+      "ms": 3779,
+      "who": "bep-direct",
+      "event": "KITCHEN_STOPPED",
+      "id": "-",
+      "value": "-"
+    },
+    {
+      "ms": 3859,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-016",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 4052,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-017",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 4252,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-018",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 4452,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-019",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 4653,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-020",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 4708,
+      "who": "khach-kafka",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 4851,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-021",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 5029,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-001",
+      "value": "partition=0 offset=0"
+    },
+    {
+      "ms": 5052,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-022",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 5091,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-001",
+      "value": "Phở bò offset=0"
+    },
+    {
+      "ms": 5123,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-002",
+      "value": "partition=0 offset=1"
+    },
+    {
+      "ms": 5174,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-002",
+      "value": "Bún chả offset=1"
+    },
+    {
+      "ms": 5252,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-023",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 5322,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-003",
+      "value": "partition=0 offset=2"
+    },
+    {
+      "ms": 5372,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-003",
+      "value": "Phở bò offset=2"
+    },
+    {
+      "ms": 5453,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-024",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 5526,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-004",
+      "value": "partition=0 offset=3"
+    },
+    {
+      "ms": 5576,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-004",
+      "value": "Cơm tấm offset=3"
+    },
+    {
+      "ms": 5653,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-025",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 5725,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-005",
+      "value": "partition=0 offset=4"
+    },
+    {
+      "ms": 5777,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-005",
+      "value": "Bún chả offset=4"
+    },
+    {
+      "ms": 5857,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-026",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 5929,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-006",
+      "value": "partition=0 offset=5"
+    },
+    {
+      "ms": 5984,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-006",
+      "value": "Phở bò offset=5"
+    },
+    {
+      "ms": 6059,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-027",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 6128,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-007",
+      "value": "partition=0 offset=6"
+    },
+    {
+      "ms": 6183,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-007",
+      "value": "Bánh mì offset=6"
+    },
+    {
+      "ms": 6255,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-028",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 6326,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-008",
+      "value": "partition=0 offset=7"
+    },
+    {
+      "ms": 6378,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-008",
+      "value": "Phở bò offset=7"
+    },
+    {
+      "ms": 6456,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-029",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 6527,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-009",
+      "value": "partition=0 offset=8"
+    },
+    {
+      "ms": 6582,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-009",
+      "value": "Bún chả offset=8"
+    },
+    {
+      "ms": 6656,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-030",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 6660,
+      "who": "bep-direct",
+      "event": "KITCHEN_STARTING",
+      "id": "-",
+      "value": "-"
+    },
+    {
+      "ms": 6722,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-010",
+      "value": "partition=0 offset=9"
+    },
+    {
+      "ms": 6771,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-010",
+      "value": "Cơm tấm offset=9"
+    },
+    {
+      "ms": 6853,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-031",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 6923,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-011",
+      "value": "partition=0 offset=10"
+    },
+    {
+      "ms": 6973,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-011",
+      "value": "Phở bò offset=10"
+    },
+    {
+      "ms": 7053,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-032",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 7129,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-012",
+      "value": "partition=0 offset=11"
+    },
+    {
+      "ms": 7179,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-012",
+      "value": "Bún chả offset=11"
+    },
+    {
+      "ms": 7254,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-033",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 7324,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-013",
+      "value": "partition=0 offset=12"
+    },
+    {
+      "ms": 7376,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-013",
+      "value": "Phở bò offset=12"
+    },
+    {
+      "ms": 7452,
+      "who": "khach-direct",
+      "event": "ORDER_FAILED",
+      "id": "DT-034",
+      "value": "ClosedChannelException"
+    },
+    {
+      "ms": 7471,
+      "who": "bep-direct",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 7522,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-014",
+      "value": "partition=0 offset=13"
+    },
+    {
+      "ms": 7578,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-014",
+      "value": "Cơm tấm offset=13"
+    },
+    {
+      "ms": 7721,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-015",
+      "value": "partition=0 offset=14"
+    },
+    {
+      "ms": 7727,
+      "who": "bep-kafka",
+      "event": "KITCHEN_STOPPING",
+      "id": "-",
+      "value": "-"
+    },
+    {
+      "ms": 7757,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-035",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 7761,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-035",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 7772,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-015",
+      "value": "Bún chả offset=14"
+    },
+    {
+      "ms": 7907,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-036",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 7909,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-036",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 7925,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-016",
+      "value": "partition=0 offset=15"
+    },
+    {
+      "ms": 7958,
+      "who": "bep-kafka",
+      "event": "KITCHEN_STOPPED",
+      "id": "-",
+      "value": "-"
+    },
+    {
+      "ms": 8105,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-037",
+      "value": "Bánh mì"
+    },
+    {
+      "ms": 8107,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-037",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 8122,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-017",
+      "value": "partition=0 offset=16"
+    },
+    {
+      "ms": 8302,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-038",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 8303,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-038",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 8321,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-018",
+      "value": "partition=0 offset=17"
+    },
+    {
+      "ms": 8512,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-039",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 8513,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-039",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 8522,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-019",
+      "value": "partition=0 offset=18"
+    },
+    {
+      "ms": 8712,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-040",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 8716,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-040",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 8729,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-020",
+      "value": "partition=0 offset=19"
+    },
+    {
+      "ms": 8909,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-041",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 8912,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-041",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 8928,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-021",
+      "value": "partition=0 offset=20"
+    },
+    {
+      "ms": 9121,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-042",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 9125,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-042",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 9128,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-022",
+      "value": "partition=0 offset=21"
+    },
+    {
+      "ms": 9310,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-043",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 9313,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-043",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 9328,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-023",
+      "value": "partition=0 offset=22"
+    },
+    {
+      "ms": 9503,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-044",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 9504,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-044",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 9524,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-024",
+      "value": "partition=0 offset=23"
+    },
+    {
+      "ms": 9710,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-045",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 9713,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-045",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 9726,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-025",
+      "value": "partition=0 offset=24"
+    },
+    {
+      "ms": 9908,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-046",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 9912,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-046",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 9928,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-026",
+      "value": "partition=0 offset=25"
+    },
+    {
+      "ms": 10109,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-047",
+      "value": "Bánh mì"
+    },
+    {
+      "ms": 10111,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-047",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 10126,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-027",
+      "value": "partition=0 offset=26"
+    },
+    {
+      "ms": 10308,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-048",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 10311,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-048",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 10334,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-028",
+      "value": "partition=0 offset=27"
+    },
+    {
+      "ms": 10509,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-049",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 10512,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-049",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 10526,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-029",
+      "value": "partition=0 offset=28"
+    },
+    {
+      "ms": 10708,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-050",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 10711,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-050",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 10728,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-030",
+      "value": "partition=0 offset=29"
+    },
+    {
+      "ms": 10729,
+      "who": "bep-kafka",
+      "event": "KITCHEN_STARTING",
+      "id": "-",
+      "value": "-"
+    },
+    {
+      "ms": 10903,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-051",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 10905,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-051",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 10932,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-031",
+      "value": "partition=0 offset=30"
+    },
+    {
+      "ms": 11103,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-052",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 11106,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-052",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 11124,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-032",
+      "value": "partition=0 offset=31"
+    },
+    {
+      "ms": 11305,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-053",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 11306,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-053",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 11325,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-033",
+      "value": "partition=0 offset=32"
+    },
+    {
+      "ms": 11503,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-054",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 11504,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-054",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 11521,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-034",
+      "value": "partition=0 offset=33"
+    },
+    {
+      "ms": 11638,
+      "who": "bep-kafka",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 11703,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-055",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 11704,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-055",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 11722,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-035",
+      "value": "partition=0 offset=34"
+    },
+    {
+      "ms": 11852,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-016",
+      "value": "Phở bò offset=15"
+    },
+    {
+      "ms": 11904,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-056",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 11904,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-017",
+      "value": "Bánh mì offset=16"
+    },
+    {
+      "ms": 11906,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-056",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 11923,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-036",
+      "value": "partition=0 offset=35"
+    },
+    {
+      "ms": 11956,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-018",
+      "value": "Phở bò offset=17"
+    },
+    {
+      "ms": 12008,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-019",
+      "value": "Bún chả offset=18"
+    },
+    {
+      "ms": 12062,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-020",
+      "value": "Cơm tấm offset=19"
+    },
+    {
+      "ms": 12107,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-057",
+      "value": "Bánh mì"
+    },
+    {
+      "ms": 12109,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-057",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 12118,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-021",
+      "value": "Phở bò offset=20"
+    },
+    {
+      "ms": 12126,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-037",
+      "value": "partition=0 offset=36"
+    },
+    {
+      "ms": 12174,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-022",
+      "value": "Bún chả offset=21"
+    },
+    {
+      "ms": 12230,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-023",
+      "value": "Phở bò offset=22"
+    },
+    {
+      "ms": 12287,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-024",
+      "value": "Cơm tấm offset=23"
+    },
+    {
+      "ms": 12310,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-058",
+      "value": "Phở bò"
+    },
+    {
+      "ms": 12313,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-058",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 12326,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-038",
+      "value": "partition=0 offset=37"
+    },
+    {
+      "ms": 12342,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-025",
+      "value": "Bún chả offset=24"
+    },
+    {
+      "ms": 12406,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-026",
+      "value": "Phở bò offset=25"
+    },
+    {
+      "ms": 12466,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-027",
+      "value": "Bánh mì offset=26"
+    },
+    {
+      "ms": 12510,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-059",
+      "value": "Bún chả"
+    },
+    {
+      "ms": 12514,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-059",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 12522,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-028",
+      "value": "Phở bò offset=27"
+    },
+    {
+      "ms": 12528,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-039",
+      "value": "partition=0 offset=38"
+    },
+    {
+      "ms": 12578,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-029",
+      "value": "Bún chả offset=28"
+    },
+    {
+      "ms": 12634,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-030",
+      "value": "Cơm tấm offset=29"
+    },
+    {
+      "ms": 12691,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-031",
+      "value": "Phở bò offset=30"
+    },
+    {
+      "ms": 12709,
+      "who": "bep-direct",
+      "event": "KITCHEN",
+      "id": "DT-060",
+      "value": "Cơm tấm"
+    },
+    {
+      "ms": 12713,
+      "who": "khach-direct",
+      "event": "ORDER_OK",
+      "id": "DT-060",
+      "value": "bếp trả lời"
+    },
+    {
+      "ms": 12725,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-040",
+      "value": "partition=0 offset=39"
+    },
+    {
+      "ms": 12747,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-032",
+      "value": "Bún chả offset=31"
+    },
+    {
+      "ms": 12805,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-033",
+      "value": "Phở bò offset=32"
+    },
+    {
+      "ms": 12861,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-034",
+      "value": "Cơm tấm offset=33"
+    },
+    {
+      "ms": 12916,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-035",
+      "value": "Bún chả offset=34"
+    },
+    {
+      "ms": 12926,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-041",
+      "value": "partition=0 offset=40"
+    },
+    {
+      "ms": 12977,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-036",
+      "value": "Phở bò offset=35"
+    },
+    {
+      "ms": 13036,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-037",
+      "value": "Bánh mì offset=36"
+    },
+    {
+      "ms": 13091,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-038",
+      "value": "Phở bò offset=37"
+    },
+    {
+      "ms": 13124,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-042",
+      "value": "partition=0 offset=41"
+    },
+    {
+      "ms": 13147,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-039",
+      "value": "Bún chả offset=38"
+    },
+    {
+      "ms": 13206,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-040",
+      "value": "Cơm tấm offset=39"
+    },
+    {
+      "ms": 13264,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-041",
+      "value": "Phở bò offset=40"
+    },
+    {
+      "ms": 13322,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-042",
+      "value": "Bún chả offset=41"
+    },
+    {
+      "ms": 13329,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-043",
+      "value": "partition=0 offset=42"
+    },
+    {
+      "ms": 13385,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-043",
+      "value": "Phở bò offset=42"
+    },
+    {
+      "ms": 13527,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-044",
+      "value": "partition=0 offset=43"
+    },
+    {
+      "ms": 13581,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-044",
+      "value": "Cơm tấm offset=43"
+    },
+    {
+      "ms": 13728,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-045",
+      "value": "partition=0 offset=44"
+    },
+    {
+      "ms": 13782,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-045",
+      "value": "Bún chả offset=44"
+    },
+    {
+      "ms": 13922,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-046",
+      "value": "partition=0 offset=45"
+    },
+    {
+      "ms": 13974,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-046",
+      "value": "Phở bò offset=45"
+    },
+    {
+      "ms": 14123,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-047",
+      "value": "partition=0 offset=46"
+    },
+    {
+      "ms": 14173,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-047",
+      "value": "Bánh mì offset=46"
+    },
+    {
+      "ms": 14324,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-048",
+      "value": "partition=0 offset=47"
+    },
+    {
+      "ms": 14375,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-048",
+      "value": "Phở bò offset=47"
+    },
+    {
+      "ms": 14521,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-049",
+      "value": "partition=0 offset=48"
+    },
+    {
+      "ms": 14572,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-049",
+      "value": "Bún chả offset=48"
+    },
+    {
+      "ms": 14728,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-050",
+      "value": "partition=0 offset=49"
+    },
+    {
+      "ms": 14780,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-050",
+      "value": "Cơm tấm offset=49"
+    },
+    {
+      "ms": 14927,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-051",
+      "value": "partition=0 offset=50"
+    },
+    {
+      "ms": 14980,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-051",
+      "value": "Phở bò offset=50"
+    },
+    {
+      "ms": 15126,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-052",
+      "value": "partition=0 offset=51"
+    },
+    {
+      "ms": 15180,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-052",
+      "value": "Bún chả offset=51"
+    },
+    {
+      "ms": 15334,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-053",
+      "value": "partition=0 offset=52"
+    },
+    {
+      "ms": 15387,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-053",
+      "value": "Phở bò offset=52"
+    },
+    {
+      "ms": 15525,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-054",
+      "value": "partition=0 offset=53"
+    },
+    {
+      "ms": 15578,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-054",
+      "value": "Cơm tấm offset=53"
+    },
+    {
+      "ms": 15727,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-055",
+      "value": "partition=0 offset=54"
+    },
+    {
+      "ms": 15780,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-055",
+      "value": "Bún chả offset=54"
+    },
+    {
+      "ms": 15929,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-056",
+      "value": "partition=0 offset=55"
+    },
+    {
+      "ms": 15984,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-056",
+      "value": "Phở bò offset=55"
+    },
+    {
+      "ms": 16125,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-057",
+      "value": "partition=0 offset=56"
+    },
+    {
+      "ms": 16178,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-057",
+      "value": "Bánh mì offset=56"
+    },
+    {
+      "ms": 16329,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-058",
+      "value": "partition=0 offset=57"
+    },
+    {
+      "ms": 16383,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-058",
+      "value": "Phở bò offset=57"
+    },
+    {
+      "ms": 16521,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-059",
+      "value": "partition=0 offset=58"
+    },
+    {
+      "ms": 16574,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-059",
+      "value": "Bún chả offset=58"
+    },
+    {
+      "ms": 16721,
+      "who": "khach-kafka",
+      "event": "ORDER_OK",
+      "id": "DT-060",
+      "value": "partition=0 offset=59"
+    },
+    {
+      "ms": 16774,
+      "who": "bep-kafka",
+      "event": "KITCHEN",
+      "id": "DT-060",
+      "value": "Cơm tấm offset=59"
+    },
+    {
+      "ms": 19524,
+      "who": "thong-ke",
+      "event": "RUNTIME",
+      "id": "-",
+      "value": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0"
+    },
+    {
+      "ms": 19743,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-001",
+      "value": "offset=0 {Phở bò=1}"
+    },
+    {
+      "ms": 19746,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-002",
+      "value": "offset=1 {Bún chả=1, Phở bò=1}"
+    },
+    {
+      "ms": 19747,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-003",
+      "value": "offset=2 {Bún chả=1, Phở bò=2}"
+    },
+    {
+      "ms": 19749,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-004",
+      "value": "offset=3 {Bún chả=1, Cơm tấm=1, Phở bò=2}"
+    },
+    {
+      "ms": 19750,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-005",
+      "value": "offset=4 {Bún chả=2, Cơm tấm=1, Phở bò=2}"
+    },
+    {
+      "ms": 19752,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-006",
+      "value": "offset=5 {Bún chả=2, Cơm tấm=1, Phở bò=3}"
+    },
+    {
+      "ms": 19753,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-007",
+      "value": "offset=6 {Bánh mì=1, Bún chả=2, Cơm tấm=1, Phở bò=3}"
+    },
+    {
+      "ms": 19754,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-008",
+      "value": "offset=7 {Bánh mì=1, Bún chả=2, Cơm tấm=1, Phở bò=4}"
+    },
+    {
+      "ms": 19754,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-009",
+      "value": "offset=8 {Bánh mì=1, Bún chả=3, Cơm tấm=1, Phở bò=4}"
+    },
+    {
+      "ms": 19755,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-010",
+      "value": "offset=9 {Bánh mì=1, Bún chả=3, Cơm tấm=2, Phở bò=4}"
+    },
+    {
+      "ms": 19756,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-011",
+      "value": "offset=10 {Bánh mì=1, Bún chả=3, Cơm tấm=2, Phở bò=5}"
+    },
+    {
+      "ms": 19757,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-012",
+      "value": "offset=11 {Bánh mì=1, Bún chả=4, Cơm tấm=2, Phở bò=5}"
+    },
+    {
+      "ms": 19758,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-013",
+      "value": "offset=12 {Bánh mì=1, Bún chả=4, Cơm tấm=2, Phở bò=6}"
+    },
+    {
+      "ms": 19759,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-014",
+      "value": "offset=13 {Bánh mì=1, Bún chả=4, Cơm tấm=3, Phở bò=6}"
+    },
+    {
+      "ms": 19760,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-015",
+      "value": "offset=14 {Bánh mì=1, Bún chả=5, Cơm tấm=3, Phở bò=6}"
+    },
+    {
+      "ms": 19761,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-016",
+      "value": "offset=15 {Bánh mì=1, Bún chả=5, Cơm tấm=3, Phở bò=7}"
+    },
+    {
+      "ms": 19762,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-017",
+      "value": "offset=16 {Bánh mì=2, Bún chả=5, Cơm tấm=3, Phở bò=7}"
+    },
+    {
+      "ms": 19762,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-018",
+      "value": "offset=17 {Bánh mì=2, Bún chả=5, Cơm tấm=3, Phở bò=8}"
+    },
+    {
+      "ms": 19763,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-019",
+      "value": "offset=18 {Bánh mì=2, Bún chả=6, Cơm tấm=3, Phở bò=8}"
+    },
+    {
+      "ms": 19764,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-020",
+      "value": "offset=19 {Bánh mì=2, Bún chả=6, Cơm tấm=4, Phở bò=8}"
+    },
+    {
+      "ms": 19765,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-021",
+      "value": "offset=20 {Bánh mì=2, Bún chả=6, Cơm tấm=4, Phở bò=9}"
+    },
+    {
+      "ms": 19765,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-022",
+      "value": "offset=21 {Bánh mì=2, Bún chả=7, Cơm tấm=4, Phở bò=9}"
+    },
+    {
+      "ms": 19766,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-023",
+      "value": "offset=22 {Bánh mì=2, Bún chả=7, Cơm tấm=4, Phở bò=10}"
+    },
+    {
+      "ms": 19766,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-024",
+      "value": "offset=23 {Bánh mì=2, Bún chả=7, Cơm tấm=5, Phở bò=10}"
+    },
+    {
+      "ms": 19767,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-025",
+      "value": "offset=24 {Bánh mì=2, Bún chả=8, Cơm tấm=5, Phở bò=10}"
+    },
+    {
+      "ms": 19767,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-026",
+      "value": "offset=25 {Bánh mì=2, Bún chả=8, Cơm tấm=5, Phở bò=11}"
+    },
+    {
+      "ms": 19768,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-027",
+      "value": "offset=26 {Bánh mì=3, Bún chả=8, Cơm tấm=5, Phở bò=11}"
+    },
+    {
+      "ms": 19769,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-028",
+      "value": "offset=27 {Bánh mì=3, Bún chả=8, Cơm tấm=5, Phở bò=12}"
+    },
+    {
+      "ms": 19770,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-029",
+      "value": "offset=28 {Bánh mì=3, Bún chả=9, Cơm tấm=5, Phở bò=12}"
+    },
+    {
+      "ms": 19771,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-030",
+      "value": "offset=29 {Bánh mì=3, Bún chả=9, Cơm tấm=6, Phở bò=12}"
+    },
+    {
+      "ms": 19771,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-031",
+      "value": "offset=30 {Bánh mì=3, Bún chả=9, Cơm tấm=6, Phở bò=13}"
+    },
+    {
+      "ms": 19772,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-032",
+      "value": "offset=31 {Bánh mì=3, Bún chả=10, Cơm tấm=6, Phở bò=13}"
+    },
+    {
+      "ms": 19773,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-033",
+      "value": "offset=32 {Bánh mì=3, Bún chả=10, Cơm tấm=6, Phở bò=14}"
+    },
+    {
+      "ms": 19773,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-034",
+      "value": "offset=33 {Bánh mì=3, Bún chả=10, Cơm tấm=7, Phở bò=14}"
+    },
+    {
+      "ms": 19774,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-035",
+      "value": "offset=34 {Bánh mì=3, Bún chả=11, Cơm tấm=7, Phở bò=14}"
+    },
+    {
+      "ms": 19775,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-036",
+      "value": "offset=35 {Bánh mì=3, Bún chả=11, Cơm tấm=7, Phở bò=15}"
+    },
+    {
+      "ms": 19777,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-037",
+      "value": "offset=36 {Bánh mì=4, Bún chả=11, Cơm tấm=7, Phở bò=15}"
+    },
+    {
+      "ms": 19777,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-038",
+      "value": "offset=37 {Bánh mì=4, Bún chả=11, Cơm tấm=7, Phở bò=16}"
+    },
+    {
+      "ms": 19778,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-039",
+      "value": "offset=38 {Bánh mì=4, Bún chả=12, Cơm tấm=7, Phở bò=16}"
+    },
+    {
+      "ms": 19779,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-040",
+      "value": "offset=39 {Bánh mì=4, Bún chả=12, Cơm tấm=8, Phở bò=16}"
+    },
+    {
+      "ms": 19780,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-041",
+      "value": "offset=40 {Bánh mì=4, Bún chả=12, Cơm tấm=8, Phở bò=17}"
+    },
+    {
+      "ms": 19781,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-042",
+      "value": "offset=41 {Bánh mì=4, Bún chả=13, Cơm tấm=8, Phở bò=17}"
+    },
+    {
+      "ms": 19783,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-043",
+      "value": "offset=42 {Bánh mì=4, Bún chả=13, Cơm tấm=8, Phở bò=18}"
+    },
+    {
+      "ms": 19783,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-044",
+      "value": "offset=43 {Bánh mì=4, Bún chả=13, Cơm tấm=9, Phở bò=18}"
+    },
+    {
+      "ms": 19784,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-045",
+      "value": "offset=44 {Bánh mì=4, Bún chả=14, Cơm tấm=9, Phở bò=18}"
+    },
+    {
+      "ms": 19785,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-046",
+      "value": "offset=45 {Bánh mì=4, Bún chả=14, Cơm tấm=9, Phở bò=19}"
+    },
+    {
+      "ms": 19786,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-047",
+      "value": "offset=46 {Bánh mì=5, Bún chả=14, Cơm tấm=9, Phở bò=19}"
+    },
+    {
+      "ms": 19787,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-048",
+      "value": "offset=47 {Bánh mì=5, Bún chả=14, Cơm tấm=9, Phở bò=20}"
+    },
+    {
+      "ms": 19788,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-049",
+      "value": "offset=48 {Bánh mì=5, Bún chả=15, Cơm tấm=9, Phở bò=20}"
+    },
+    {
+      "ms": 19789,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-050",
+      "value": "offset=49 {Bánh mì=5, Bún chả=15, Cơm tấm=10, Phở bò=20}"
+    },
+    {
+      "ms": 19789,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-051",
+      "value": "offset=50 {Bánh mì=5, Bún chả=15, Cơm tấm=10, Phở bò=21}"
+    },
+    {
+      "ms": 19792,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-052",
+      "value": "offset=51 {Bánh mì=5, Bún chả=16, Cơm tấm=10, Phở bò=21}"
+    },
+    {
+      "ms": 19793,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-053",
+      "value": "offset=52 {Bánh mì=5, Bún chả=16, Cơm tấm=10, Phở bò=22}"
+    },
+    {
+      "ms": 19795,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-054",
+      "value": "offset=53 {Bánh mì=5, Bún chả=16, Cơm tấm=11, Phở bò=22}"
+    },
+    {
+      "ms": 19800,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-055",
+      "value": "offset=54 {Bánh mì=5, Bún chả=17, Cơm tấm=11, Phở bò=22}"
+    },
+    {
+      "ms": 19801,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-056",
+      "value": "offset=55 {Bánh mì=5, Bún chả=17, Cơm tấm=11, Phở bò=23}"
+    },
+    {
+      "ms": 19802,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-057",
+      "value": "offset=56 {Bánh mì=6, Bún chả=17, Cơm tấm=11, Phở bò=23}"
+    },
+    {
+      "ms": 19805,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-058",
+      "value": "offset=57 {Bánh mì=6, Bún chả=17, Cơm tấm=11, Phở bò=24}"
+    },
+    {
+      "ms": 19807,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-059",
+      "value": "offset=58 {Bánh mì=6, Bún chả=18, Cơm tấm=11, Phở bò=24}"
+    },
+    {
+      "ms": 19808,
+      "who": "thong-ke",
+      "event": "STATS",
+      "id": "DT-060",
+      "value": "offset=59 {Bánh mì=6, Bún chả=18, Cơm tấm=12, Phở bò=24}"
+    }
+  ],
+  "source_sha256": {
+    "Makefile": "2c6d8bb52170c98c0fb533ad44021d8758b1c26ed747d08319a322b8ff9f4e6c",
+    "compose.yaml": "23c3c45a567c098454c1ef63aad811be0e6bceb1600343ccbae1a4ef545c2d5e",
+    "pom.xml": "2c6c9b7c9d97d066661fd2266db8bb39e9b563b93a129ff6a410a0892eda5c5d",
+    "src/main/java/vn/backendlab/kafka/DirectKitchen.java": "39425a871f0c2d7dd61e319863e169294fc7cc757169e52691bf93d3fffd27fb",
+    "src/main/java/vn/backendlab/kafka/DishStats.java": "c414b59837d489e7d7bff08d60791b81d0c4a3059638c175894303dccae89858",
+    "src/main/java/vn/backendlab/kafka/EventLog.java": "da66455153836478a758189c9262cd5d6d366c84f4230a2ca5cc09ceb45bcc6c",
+    "src/main/java/vn/backendlab/kafka/EvidenceRunner.java": "ffb398b7158c24d0c7b35a392b168d1500d8d8e0e1f1814df35954c1b13236e6",
+    "src/main/java/vn/backendlab/kafka/LabApplication.java": "7bec042c8ef2a89ba23d600c371d96650443ed885be83f2c2890e1c36771318a",
+    "src/main/java/vn/backendlab/kafka/LunchDemo.java": "9adf52626ddf1b56a01e8711a9edf475c742bbc6ef19781e912e23b46de572c5",
+    "src/main/java/vn/backendlab/kafka/LunchKitchen.java": "b56a87ca938810af8e3458d1efaa7693f5e1b1476cf09634b9bbc12a728341d3",
+    "src/main/java/vn/backendlab/kafka/LunchRush.java": "7be222fbe11db4ca429aa04f14becaa437ec0df2b876b4079387147ff6798e29",
+    "src/main/java/vn/backendlab/kafka/OrderConsumer.java": "a79f9f1eefd8b48d77e7926fe886521bbb8aadf8c5560da138eb801fbbda8e33",
+    "src/main/java/vn/backendlab/kafka/OrderProducer.java": "2a8be927218b1ee46b1ae3054b4ea1a03f04be87019b746e07d63f05f3133332",
+    "src/main/resources/application.yml": "0cdc87334660346ec3036b1061e584521f062808e8470c560e872310e46f9ab0",
+    "src/test/java/vn/backendlab/kafka/ApplicationContextTest.java": "1ca4705db66b99f1ad4ffbb3faab9eb8e5f6ca1d3c0773ae49c9a791152e688b",
+    "src/test/java/vn/backendlab/kafka/OrderProducerTest.java": "0e2d32c113ee41559f520cd3227e5f192f6dfa12b6a568aa90eed60cf58b6759"
+  }
+}

@@ -30,9 +30,9 @@ Mỗi cảnh có `id` duy nhất, `type`, `label`, `title` (1–2 dòng), `tag`,
 | `log` | Hai log thật: `indices` (chỉ số từ 0 trong evidence), `labels` (hai nhãn), `highlight_word` (chỉ số từ từ 0 trong log đầu, phải có ở cả hai dòng), `source_label`, `run_label`. Ba beat nên lần lượt nói bên gửi, bên nhận, đối chiếu. Dòng thứ hai hiện ở beat thứ hai; beat thứ ba nối phần giống nhau. |
 | `code` | `source` trỏ tới file thật, `start_line`/`end_line` tính từ 1, bao gồm cả hai đầu; thêm `source_label`. Hiển thị nguyên văn 1–10 dòng, nhấn lần lượt theo beat, hoặc theo `focus` tùy chọn: chỉ số dòng (từ 0) cho từng beat. Không chấp nhận nội dung code nhập tay. |
 | `recap` | Ghi nhớ bằng sơ đồ ba nút; dùng cấu hình `mode=send` và `focus` như trên. |
-| `question` | Câu hỏi kết: hai `actors` (bên đầu có icon `shop` đang tắt), `question`, `next`. |
+| `question` | Câu hỏi kết: hai `actors` (bên đầu có icon `shop` hoặc `kafka` đang tắt), `question`, `next`. |
 
-`nodes` gồm `{ "label": "…", "sub": "…" }`. `actors` chọn icon có sẵn: `phone` cần `label`, `screen`, `button`; `shop` cần `label`, `off`. Nhãn và tên các bên đều lấy từ story. Icon giữ mô-típ điện thoại/quầy hàng của bản thử; đây chưa phải bộ icon cho mọi chủ đề.
+`nodes` gồm `{ "label": "…", "sub": "…" }`. `actors` chọn icon có sẵn: `phone` cần `label`, `screen`, `button`; `shop` và `kafka` cần `label`, `off`. Nhãn và tên các bên đều lấy từ story. Icon giữ mô-típ điện thoại/quầy hàng của bản thử; đây chưa phải bộ icon cho mọi chủ đề.
 
 Evidence có dạng `{ "run": "…", "log": [{ "giay": 0.249, "dong": "…" }] }`. Log và code luôn đọc từ nguồn lúc dựng, không nhập nội dung vào story. `indices`/đường dẫn sai, log quá dài hoặc code vượt bố cục đều làm lệnh dừng. SHA-256 của nguồn, story, bộ dựng và sản phẩm được lưu để đối chiếu.
 

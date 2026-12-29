@@ -1,10 +1,23 @@
-# Đăng YouTube tự động
+# Đăng YouTube
+
+Có hai đường. **Qua YouTube Studio** dùng được ngay: AI có quyền điều khiển Chrome tải lên bằng tài khoản đang đăng nhập của bạn; không có quyền đó thì bạn tự tải lên. **Tự động bằng API** chạy không cần Chrome, sau khi bạn làm một lần các bước ở dưới.
+
+Đưa lên bằng Studio, hoặc đổi chế độ hiển thị trong Studio, thì ghi lại ngay để không bị tải lên lần hai:
+
+```sh
+.venv/bin/python tools/youtube/upload.py record 1 VIDEO_ID private
+.venv/bin/python tools/youtube/upload.py record 1 VIDEO_ID public
+```
+
+Danh sách phát hiện để riêng tư. Khi công khai tập đầu tiên thì công khai cả danh sách phát.
+
+## Tự động bằng API
 
 Sau khi bạn duyệt video, `upload.py publish N` đăng video, thêm vào playlist và gắn phụ đề. Lệnh chỉ đăng đúng file đã duyệt, đúng kênh đã ghi nhận, và không tự đăng lần hai nếu lần trước dừng giữa chừng.
 
 ## Bạn làm một lần
 
-1. **Tạo kênh.** Đăng nhập YouTube bằng tài khoản Google bạn muốn dùng: ảnh đại diện → Cài đặt → Tài khoản → Tạo kênh.
+1. **Kênh.** Đã có, ghi trong `channel.json`. Khi đăng nhập ở bước 6, chọn đúng kênh này.
 2. **Bật API.** Trong [Google Cloud Console](https://console.cloud.google.com/), tạo project và bật **YouTube Data API v3**.
 3. **Tạo quyền đăng nhập.** Cấu hình màn hình xin quyền OAuth (loại External), rồi tạo OAuth client loại **Desktop app** và tải file JSON.
 4. **Chuyển app sang In production.** Nếu để ở trạng thái Testing, quyền đăng hết hạn sau 7 ngày.
@@ -31,4 +44,8 @@ Cài thư viện trên máy khác: `uv pip install --python .venv/bin/python -r 
 
 ## Chưa kiểm chứng
 
-Các kiểm thử dùng API giả. Chưa có lần đăng thật nào cho tới khi bạn kết nối kênh, nên hãy xem kỹ video đầu tiên sau khi đăng.
+Tập 01 đã đưa lên thật qua Studio (27/12/2026). Đường API mới kiểm thử bằng API giả, nên hãy xem kỹ video đầu tiên đăng bằng API.
+
+## Link GitHub trên Shorts
+
+Mô tả của mọi tập có link tới đúng tag source. YouTube [không cho bấm link trong mô tả và bình luận của Shorts](https://support.google.com/youtube/answer/13748639), nên địa chỉ repo cần hiện cả trong hình video.

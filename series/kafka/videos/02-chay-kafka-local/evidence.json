@@ -1,0 +1,80 @@
+{
+  "run": "60f4fd82",
+  "thoi_diem_utc": "2026-12-27T11:48:54+00:00",
+  "moi_truong": {
+    "kafka_image": "apache/kafka:4.4.0",
+    "confluent_kafka": "2.16.2",
+    "librdkafka": "2.16.0",
+    "python": "3.13.18",
+    "topology": "1 broker, 1 partition, 1 bản sao"
+  },
+  "giay_khoi_dong_image_da_tai": 4.2,
+  "checks": [
+    "bếp đã tắt, đơn vẫn gửi thành công",
+    "mở lại bếp, nhận đúng đơn đã gửi hơn 5 giây trước",
+    "chương trình trên máy, dùng 127.0.0.1:29092: kết nối được",
+    "chương trình trên máy, dùng kafka:9092: không kết nối được",
+    "chương trình trong Docker, dùng kafka:9092: kết nối được",
+    "chương trình trong Docker, dùng 127.0.0.1:29092: không kết nối được",
+    "cổng đúng nhưng Kafka báo sai địa chỉ (kafka:29092): không kết nối được"
+  ],
+  "dia_chi": [
+    {
+      "truong_hop": "chương trình trên máy, dùng 127.0.0.1:29092",
+      "ket_noi_duoc": true,
+      "output": "ĐÃ GỬI   DH-102  Bún chả"
+    },
+    {
+      "truong_hop": "chương trình trên máy, dùng kafka:9092",
+      "ket_noi_duoc": false,
+      "output": "otstrap: Failed to resolve 'kafka:9092': nodename nor servname provided, or not known (after 3ms in state CONNECT)\n%3|1798372111.112|FAIL|rdkafka#producer-1| [thrd:kafka:9092/bootstrap]: kafka:9092/bootstrap: Failed to resolve 'kafka:9092': nodename nor servname provided, or not known (after 2ms in state CONNECT)\nGửi thất bại: KafkaError{code=_MSG_TIMED_OUT,val=-192,str=\"Local: Message timed out\"}\n%3|1798372111.511|FAIL|rdkafka#producer-1| [thrd:kafka:9092/bootstrap]: kafka:9092/bootstrap: Failed to resolve 'kafka:9092': nodename nor servname provided, or not known (after 3ms in state CONNECT)"
+    },
+    {
+      "truong_hop": "chương trình trong Docker, dùng kafka:9092",
+      "ket_noi_duoc": true,
+      "output": "__consumer_offsets\nep02-60f4fd82\n Container kafka-series-ep02-khach-run-5e107cfbd478 Creating \n Container kafka-series-ep02-khach-run-5e107cfbd478 Created"
+    },
+    {
+      "truong_hop": "chương trình trong Docker, dùng 127.0.0.1:29092",
+      "ket_noi_duoc": false,
+      "output": "s.NetworkClient)\n[2026-12-27 11:48:34,665] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (/127.0.0.1:29092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)\n[2026-12-27 11:48:35,674] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (/127.0.0.1:29092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)\n[2026-12-27 11:48:36,134] ERROR org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: listTopics\n (org.apache.kafka.tools.TopicCommand)"
+    },
+    {
+      "truong_hop": "cổng đúng nhưng Kafka báo sai địa chỉ (kafka:29092)",
+      "ket_noi_duoc": false,
+      "output": "rd:kafka:29092/1]: kafka:29092/1: Failed to resolve 'kafka:29092': nodename nor servname provided, or not known (after 2ms in state CONNECT)\n%3|1798372126.391|FAIL|rdkafka#producer-1| [thrd:kafka:29092/1]: kafka:29092/1: Failed to resolve 'kafka:29092': nodename nor servname provided, or not known (after 4ms in state CONNECT)\n%3|1798372128.397|FAIL|rdkafka#producer-1| [thrd:kafka:29092/1]: kafka:29092/1: Failed to resolve 'kafka:29092': nodename nor servname provided, or not known (after 2ms in state CONNECT)\nGửi thất bại: KafkaError{code=_MSG_TIMED_OUT,val=-192,str=\"Local: Message timed out\"}"
+    }
+  ],
+  "log": [
+    {
+      "giay": 3.089,
+      "ben": "bếp",
+      "dong": "BẾP MỞ CỬA"
+    },
+    {
+      "giay": 3.104,
+      "ben": "bếp",
+      "dong": "BẾP ĐÓNG CỬA"
+    },
+    {
+      "giay": 3.192,
+      "ben": "đặt",
+      "dong": "ĐÃ GỬI   DH-101  Phở bò"
+    },
+    {
+      "giay": 8.351,
+      "ben": "bếp",
+      "dong": "BẾP MỞ CỬA"
+    },
+    {
+      "giay": 8.491,
+      "ben": "bếp",
+      "dong": "BẾP NHẬN DH-101  Phở bò"
+    },
+    {
+      "giay": 8.695,
+      "ben": "bếp",
+      "dong": "BẾP ĐÓNG CỬA"
+    }
+  ]
+}

@@ -1,0 +1,1074 @@
+{
+  "format": "longform-16:9",
+  "visual_style": "diner-v1",
+  "episode": "01",
+  "title": "Kafka là gì? Ứng dụng viết buổi chiều vẫn biết chuyện buổi trưa",
+  "candidate": "B",
+  "angle": "Hai giờ chiều: ứng dụng vừa viết xong vẫn biết từng đơn buổi trưa",
+  "revision": "v5",
+  "lab": "../../labs/01-spring-orders",
+  "presentation": {
+    "show_source_code": false,
+    "max_screen_words": 18,
+    "screen_text": "Chỉ từ khóa, số đếm và tên vai trò",
+    "motion": "Mỗi khung là hàm của tiến độ cảnh; đơn xanh, đỏ, chờ lấy từ lượt chạy thật"
+  },
+  "timing_note": "Thời lượng dự kiến tính từ số từ; chưa tạo giọng hoặc video",
+  "selection": "B được 2/4 phiếu; A và C mỗi bản 1 phiếu. Bản chốt mượn ý của A và C.",
+  "scenes": [
+    {
+      "id": "hai-gio-chieu",
+      "type": "explain",
+      "duration": 35,
+      "title": [
+        "Món nào bán chạy?"
+      ],
+      "takeaway": "Món nào bán chạy?",
+      "beats": [
+        {
+          "text": "Tưởng tượng bạn viết phần mềm cho một quán ăn."
+        },
+        {
+          "text": "Hai giờ chiều, khách về hết, bạn vừa pha xong ly cà phê thì sếp đi ngang, hỏi bâng quơ: trưa nay món nào bán chạy nhất em nhỉ?"
+        },
+        {
+          "text": "Bạn khựng lại. Quán có ứng dụng cho khách đặt món, có ứng dụng cho bếp nhận đơn."
+        },
+        {
+          "text": "Còn thống kê thì chưa ai làm."
+        },
+        {
+          "text": "Suốt giờ trưa, chẳng có dòng nào đếm phở hay đếm bún."
+        },
+        {
+          "text": "Bình thường bạn sẽ trả lời: dạ để em làm, từ mai mình có số."
+        },
+        {
+          "text": "Nghĩa là trưa nay coi như bỏ."
+        },
+        {
+          "text": "Nhưng bạn lại nói: sếp đợi em một lát."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "boss",
+        "refs": [],
+        "short_title": "Món nào bán chạy?"
+      },
+      "direction": "Hai giờ chiều. Sếp hỏi, 60 ô đơn úp mặt, chưa có số nào."
+    },
+    {
+      "id": "sinh-sau",
+      "type": "explain",
+      "duration": 52,
+      "title": [
+        "Sinh sau, biết đủ"
+      ],
+      "takeaway": "Sinh sau, biết đủ",
+      "beats": [
+        {
+          "text": "Bạn ngồi viết một ứng dụng nhỏ, chỉ biết đếm món."
+        },
+        {
+          "text": "Viết xong, bật lên lần đầu tiên trong đời nó."
+        },
+        {
+          "text": "Nó đọc hết đơn của buổi trưa trong chưa tới một phần mười giây."
+        },
+        {
+          "text": "Phở bò hai mươi bốn."
+        },
+        {
+          "text": "Bún chả mười tám."
+        },
+        {
+          "text": "Cơm tấm mười hai. Bánh mì sáu."
+        },
+        {
+          "text": "Cộng lại vừa đúng sáu mươi đơn, tính từ đơn đầu tiên."
+        },
+        {
+          "text": "Sếp có câu trả lời, gật gù đi mất."
+        },
+        {
+          "text": "Còn người ngồi cạnh bạn thì nhíu mày."
+        },
+        {
+          "text": "Lúc khách gọi tô phở đầu tiên, ứng dụng này còn chưa được viết."
+        },
+        {
+          "text": "Không ai gửi gì cho nó cả."
+        },
+        {
+          "text": "Bếp thậm chí không biết là có nó."
+        },
+        {
+          "text": "Vậy nó lấy đâu ra chuyện của buổi trưa?"
+        },
+        {
+          "text": "Muốn trả lời, mình phải quay về lúc mười hai giờ."
+        },
+        {
+          "text": "Nhưng khoan kể buổi trưa của sếp."
+        },
+        {
+          "text": "Kể trước một buổi trưa y hệt, chỉ khác là quán làm theo cách quen thuộc."
+        },
+        {
+          "text": "Buổi đó, quán mất gần một phần ba số đơn."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "stats",
+        "refs": [],
+        "short_title": "Sinh sau, biết đủ"
+      },
+      "direction": "Ứng dụng mới sáng đèn, đọc một mạch từ đơn đầu, bốn cột món mọc lên."
+    },
+    {
+      "id": "goi-thang",
+      "type": "explain",
+      "duration": 41,
+      "title": [
+        "Gọi thẳng cho bếp"
+      ],
+      "takeaway": "Gọi thẳng cho bếp",
+      "beats": [
+        {
+          "text": "Cách quen thuộc là thế này."
+        },
+        {
+          "text": "Có hai ứng dụng: một cái khách dùng để đặt món, một cái nằm trong bếp."
+        },
+        {
+          "text": "Khách bấm đặt, ứng dụng đặt món gọi thẳng sang bếp bằng một cái API."
+        },
+        {
+          "text": "Bếp làm xong thì trả lời, khách thấy chữ thành công."
+        },
+        {
+          "text": "Kiểu này chắc bạn viết cả trăm lần rồi."
+        },
+        {
+          "text": "Dễ viết, dễ hiểu, và ngày thường chạy rất ngon."
+        },
+        {
+          "text": "Mình dựng thử một buổi trưa thu nhỏ như vậy và cho chạy thật."
+        },
+        {
+          "text": "Sáu mươi đơn, mỗi giây năm đơn, nên cả giờ trưa gói gọn trong mười hai giây."
+        },
+        {
+          "text": "Bếp thì nhanh, khách gọi tới đâu làm xong tới đó, còn dư thời gian ngồi chơi."
+        },
+        {
+          "text": "Mười lăm đơn đầu trôi qua êm ru. Rồi bếp tắt."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "call",
+        "refs": [],
+        "short_title": "Gọi thẳng cho bếp"
+      },
+      "direction": "Điện thoại nối thẳng sang bếp. Đơn chạy sang, dấu tích chạy về."
+    },
+    {
+      "id": "bep-tat",
+      "type": "explain",
+      "duration": 43,
+      "title": [
+        "Bếp nghỉ bốn giây"
+      ],
+      "takeaway": "Bếp nghỉ bốn giây",
+      "beats": [
+        {
+          "text": "Chẳng có gì ghê gớm."
+        },
+        {
+          "text": "Ai đó cập nhật phiên bản mới, hoặc máy cần khởi động lại."
+        },
+        {
+          "text": "Chuyện tuần nào cũng có, chỉ xui là rơi đúng giờ trưa."
+        },
+        {
+          "text": "Đơn mười sáu bay sang, không ai trả lời."
+        },
+        {
+          "text": "Khách nhận một dòng báo lỗi."
+        },
+        {
+          "text": "Đơn mười bảy cũng vậy, rồi mười tám, rồi mười chín."
+        },
+        {
+          "text": "Mỗi người bấm đúng một lần, và ai cũng nhận về đúng dòng chữ đó."
+        },
+        {
+          "text": "Một lát sau mới có người chạy vào bật bếp lên."
+        },
+        {
+          "text": "Nhưng bật lên cũng chưa dùng được ngay, ứng dụng cần chừng một giây để khởi động."
+        },
+        {
+          "text": "Thêm mấy đơn nữa rơi nốt trong một giây ấy."
+        },
+        {
+          "text": "Tính ra bếp chỉ nghỉ khoảng bốn giây."
+        },
+        {
+          "text": "Từ đơn ba mươi lăm, mọi thứ lại êm như chưa có gì xảy ra."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "crash",
+        "refs": [],
+        "short_title": "Bếp nghỉ bốn giây"
+      },
+      "direction": "Bếp tối. Từng đơn bay tới, đập vào cửa, rơi xuống."
+    },
+    {
+      "id": "muoi-chin-don",
+      "type": "explain",
+      "duration": 39,
+      "title": [
+        "19 đơn đi đâu?"
+      ],
+      "takeaway": "19 đơn đi đâu?",
+      "beats": [
+        {
+          "text": "Hết giờ, mình đếm lại."
+        },
+        {
+          "text": "Mười chín đơn hỏng, liền một mạch từ đơn mười sáu tới đơn ba mươi tư."
+        },
+        {
+          "text": "Bốn giây thôi, mà gần một phần ba số khách không đặt được món."
+        },
+        {
+          "text": "Khó chịu nhất là đoạn sau khi bếp mở lại."
+        },
+        {
+          "text": "Bếp đang rảnh, sẵn sàng làm."
+        },
+        {
+          "text": "Mà mười chín đơn kia không quay về."
+        },
+        {
+          "text": "Bếp không hề biết đã có ai gọi."
+        },
+        {
+          "text": "Khách thì thấy lỗi, bỏ sang quán bên cạnh rồi."
+        },
+        {
+          "text": "Mở nhật ký của bếp ra tìm cũng chẳng thấy gì, vì trong bốn giây đó bếp có chạy đâu mà ghi."
+        },
+        {
+          "text": "Mình chạy lại lần nữa cho chắc, lần này hỏng mười tám đơn."
+        },
+        {
+          "text": "Hơn kém một đơn, chuyện vẫn vậy."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "grid",
+        "refs": [],
+        "short_title": "19 đơn đi đâu?"
+      },
+      "direction": "Phát lại đúng lượt chạy thật trên 60 ô: xanh, 19 ô đỏ liền một dải, rồi xanh."
+    },
+    {
+      "id": "goi-lai",
+      "type": "explain",
+      "duration": 68,
+      "title": [
+        "Thì gọi lại?"
+      ],
+      "takeaway": "Thì gọi lại?",
+      "beats": [
+        {
+          "text": "Ngẫm lại thì vô lý."
+        },
+        {
+          "text": "Ứng dụng đặt món có hỏng gì đâu."
+        },
+        {
+          "text": "Nó vẫn chạy, vẫn mở được thực đơn, vẫn nhận được cú bấm của khách."
+        },
+        {
+          "text": "Vậy mà bếp nghỉ là nó cũng coi như nghỉ."
+        },
+        {
+          "text": "Giống gọi điện thoại, đầu kia không bắt máy thì câu chuyện dừng ở đó."
+        },
+        {
+          "text": "Chắc bạn đang nghĩ: thì gọi lại."
+        },
+        {
+          "text": "Lỗi thì đợi một giây, thử lần nữa."
+        },
+        {
+          "text": "Được chứ, nhiều nơi làm đúng như vậy, và với mấy cú chập chờn ngắn thì thế là đủ."
+        },
+        {
+          "text": "Nhưng trong lúc chờ gọi lại, cái đơn nằm ở đâu?"
+        },
+        {
+          "text": "Trong bộ nhớ của ứng dụng đặt món."
+        },
+        {
+          "text": "Bếp nghỉ bốn giây thì nó ôm hai chục đơn."
+        },
+        {
+          "text": "Bếp nghỉ mười phút thì là ba nghìn đơn."
+        },
+        {
+          "text": "Đúng lúc đó mà nó cũng phải khởi động lại, thì cả ba nghìn đơn bay theo, và chẳng còn ai nhớ là từng có chúng."
+        },
+        {
+          "text": "Mà giả sử nó không tắt, thì lúc bếp vừa sáng đèn, cả đống đơn ấy cùng gọi lại một lượt."
+        },
+        {
+          "text": "Bếp vừa đứng dậy rất dễ bị xô ngã tiếp."
+        },
+        {
+          "text": "Cái mình thiếu là một chỗ để đặt đơn xuống."
+        },
+        {
+          "text": "Mà quán ăn ngoài đời thì có chỗ đó từ lâu rồi."
+        },
+        {
+          "text": "Đầu bếp ra ngoài năm phút, khách vẫn gọi món được."
+        },
+        {
+          "text": "Họ làm thế nào?"
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "retry",
+        "refs": [],
+        "short_title": "Thì gọi lại?",
+        "cover": 0.7
+      },
+      "direction": "Điện thoại ôm chồng đơn cao dần, gọi mãi không được. Rồi chính nó tắt, chồng đơn đổ."
+    },
+    {
+      "id": "ghi-ra-so",
+      "type": "explain",
+      "duration": 55,
+      "title": [
+        "Ghi ra sổ"
+      ],
+      "takeaway": "Ghi ra sổ",
+      "beats": [
+        {
+          "text": "Họ ghi ra sổ."
+        },
+        {
+          "text": "Người phục vụ nghe khách gọi, viết một dòng, rồi quay sang bàn khác."
+        },
+        {
+          "text": "Bếp rảnh lúc nào thì ngó ra đọc sổ mà làm."
+        },
+        {
+          "text": "Người ghi chỉ cần cuốn sổ."
+        },
+        {
+          "text": "Người nấu cũng chỉ cần cuốn sổ."
+        },
+        {
+          "text": "Không ai phải chờ ai."
+        },
+        {
+          "text": "Lập trình viên thì sẽ nghĩ ngay tới một cái bảng trong cơ sở dữ liệu, thêm một cột đánh dấu là đã làm."
+        },
+        {
+          "text": "Với quán nhỏ thì vậy là đủ thật."
+        },
+        {
+          "text": "Nhưng mai mốt bên giao hàng cũng muốn đọc đơn."
+        },
+        {
+          "text": "Cái cột đánh dấu kia là của bếp, họ đâu dùng ké được."
+        },
+        {
+          "text": "Lại thêm một cột."
+        },
+        {
+          "text": "Bên tích điểm tới, thêm cột nữa."
+        },
+        {
+          "text": "Mỗi người đọc mới là một lần sửa cái bảng."
+        },
+        {
+          "text": "Thử bỏ hết mấy cột đó đi."
+        },
+        {
+          "text": "Đơn tới thì viết thêm một dòng vào cuối sổ, viết xong để yên, không ai sửa, cũng không ai xé."
+        },
+        {
+          "text": "Còn ai đọc tới đâu thì tự kẹp một dải đánh dấu của mình."
+        },
+        {
+          "text": "Bạn vừa tự nghĩ ra Kafka đấy."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "book",
+        "refs": [],
+        "short_title": "Ghi ra sổ"
+      },
+      "direction": "Cuốn sổ ở giữa. Đơn ghi xuống từng dòng, bếp tắt rồi sáng, sổ vẫn dài ra."
+    },
+    {
+      "id": "kafka",
+      "type": "explain",
+      "duration": 55,
+      "title": [
+        "Đó là Kafka"
+      ],
+      "takeaway": "Đó là Kafka",
+      "beats": [
+        {
+          "text": "Kafka là một phần mềm chạy riêng, đứng giữa các ứng dụng, và giữ những cuốn sổ như thế."
+        },
+        {
+          "text": "Máy chủ đang giữ sổ, người ta gọi là broker."
+        },
+        {
+          "text": "Giờ khách bấm đặt, ứng dụng đặt món gửi đơn cho Kafka."
+        },
+        {
+          "text": "Kafka ghi xong, báo lại: có rồi nhé."
+        },
+        {
+          "text": "Thế là khách đặt xong."
+        },
+        {
+          "text": "Bên gửi dữ liệu vào như vậy gọi là producer."
+        },
+        {
+          "text": "Còn bếp thì mở sổ ra đọc."
+        },
+        {
+          "text": "Bên đọc gọi là consumer."
+        },
+        {
+          "text": "Kafka không chạy theo đưa đơn cho ai cả."
+        },
+        {
+          "text": "Ai cần thì tự tới lấy, nhanh chậm tùy sức mình."
+        },
+        {
+          "text": "Mỗi dòng trong sổ cũng đơn giản thôi."
+        },
+        {
+          "text": "Có mã đơn, có tên món, có giờ ghi."
+        },
+        {
+          "text": "Phở hay bún, Kafka không quan tâm."
+        },
+        {
+          "text": "Nó chỉ lo ghi lại cho đúng thứ tự."
+        },
+        {
+          "text": "Nhớ giúp mình một chuyện."
+        },
+        {
+          "text": "Lúc gọi thẳng, chữ thành công nghĩa là bếp đã làm xong."
+        },
+        {
+          "text": "Còn bây giờ, thành công nghĩa là đơn đã nằm trong sổ."
+        },
+        {
+          "text": "Tô phở thì chưa chắc đã ai nấu."
+        },
+        {
+          "text": "Nghe thì hay. Nhưng bếp tắt thật thì sao?"
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "names",
+        "refs": [],
+        "short_title": "Đó là Kafka"
+      },
+      "direction": "Cuốn sổ nằm vào trong máy chủ Kafka. Chữ broker, producer, consumer hiện đúng lúc được gọi tên."
+    },
+    {
+      "id": "van-vao",
+      "type": "explain",
+      "duration": 48,
+      "title": [
+        "Bếp tắt, đơn vẫn vào"
+      ],
+      "takeaway": "Bếp tắt, đơn vẫn vào",
+      "beats": [
+        {
+          "text": "Giờ mới tới buổi trưa của sếp."
+        },
+        {
+          "text": "Mình cho chạy lại y như cũ."
+        },
+        {
+          "text": "Vẫn sáu mươi đơn, vẫn mỗi giây năm đơn, bếp vẫn tắt sau đơn mười lăm."
+        },
+        {
+          "text": "Chỉ khác là ở giữa có Kafka."
+        },
+        {
+          "text": "Đơn mười sáu tới. Bếp tối om."
+        },
+        {
+          "text": "Kafka ghi lại, báo: có rồi nhé."
+        },
+        {
+          "text": "Khách thấy đặt thành công, cất điện thoại, ngồi chờ."
+        },
+        {
+          "text": "Đơn mười bảy, có rồi nhé."
+        },
+        {
+          "text": "Đơn mười tám, có rồi nhé."
+        },
+        {
+          "text": "Ứng dụng đặt món còn không biết là bếp đang tắt."
+        },
+        {
+          "text": "Biết để làm gì, nó có nói chuyện với bếp nữa đâu."
+        },
+        {
+          "text": "Hàng chờ thì dài dần ra."
+        },
+        {
+          "text": "Năm đơn, mười đơn, mười lăm đơn."
+        },
+        {
+          "text": "Rồi có người chạy vào bật bếp."
+        },
+        {
+          "text": "Thêm một giây khởi động, bếp sáng đèn, và trước mặt nó là hai mươi đơn đang chờ."
+        },
+        {
+          "text": "Nhưng bếp vừa khởi động lại, trong đầu trống trơn."
+        },
+        {
+          "text": "Nó sẽ làm từ đâu?"
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "live",
+        "refs": [],
+        "short_title": "Bếp tắt, đơn vẫn vào",
+        "from": 2.0,
+        "to": 6.81,
+        "cover": 0.97
+      },
+      "direction": "Phát lại lượt chạy thật. Bếp tối sau đơn 15, đơn vẫn vào Kafka, hàng chờ dài ra tới 20."
+    },
+    {
+      "id": "dong-ke-tiep",
+      "type": "explain",
+      "duration": 55,
+      "title": [
+        "Bếp nhớ chỗ nào?"
+      ],
+      "takeaway": "Bếp nhớ chỗ nào?",
+      "beats": [
+        {
+          "text": "Làm lại từ đơn đầu tiên thì mười lăm người được ăn hai lần."
+        },
+        {
+          "text": "Làm từ đơn mới nhất thì gần hai chục người ngồi đợi tới tối."
+        },
+        {
+          "text": "Bếp làm đúng đơn mười sáu."
+        },
+        {
+          "text": "Nó biết được là nhờ mỗi dòng trong sổ có một con số, gọi là offset."
+        },
+        {
+          "text": "Dòng đầu là số không, rồi cứ thế tăng dần, không ai chen ngang được."
+        },
+        {
+          "text": "Nên đơn mười sáu nằm ở dòng số mười lăm."
+        },
+        {
+          "text": "Làm xong đơn nào, bếp nhờ Kafka dời dải đánh dấu tới đó, giống bạn kẹp thẻ vào quyển truyện trước khi đi ngủ."
+        },
+        {
+          "text": "Dải đánh dấu nằm bên Kafka, nên bếp tắt cũng không mất."
+        },
+        {
+          "text": "Bật lên, nó hỏi: lần trước tôi tới đâu rồi?"
+        },
+        {
+          "text": "Rồi đọc tiếp dòng kế."
+        },
+        {
+          "text": "Trong lượt chạy này bếp được tắt đàng hoàng, làm xong món trên tay rồi mới nghỉ."
+        },
+        {
+          "text": "Nếu nó sập ngang lúc đang nấu, có thể sẽ có đơn bị làm hai lần, hoặc bị bỏ sót, tùy cách bạn cấu hình."
+        },
+        {
+          "text": "Chuyện đó đáng một bài riêng."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "offset",
+        "refs": [],
+        "short_title": "Bếp nhớ chỗ nào?"
+      },
+      "direction": "Sổ có số dòng. Dải đánh dấu của bếp kẹp sau đơn 15, bếp tắt dải vẫn nằm đó, bếp sáng thì trượt tiếp."
+    },
+    {
+      "id": "duoi-kip",
+      "type": "explain",
+      "duration": 40,
+      "title": [
+        "Trả nợ hai mươi đơn"
+      ],
+      "takeaway": "Trả nợ hai mươi đơn",
+      "beats": [
+        {
+          "text": "Bếp đang nợ hai mươi đơn, mà khách có ngừng gọi đâu."
+        },
+        {
+          "text": "Nợ cũ chưa trả xong, đơn mới đã tới."
+        },
+        {
+          "text": "May là bếp làm nhanh hơn khách gọi."
+        },
+        {
+          "text": "Hàng chờ ngắn lại từng chút, và tới đơn bốn mươi ba thì hết nợ."
+        },
+        {
+          "text": "Từ lúc bếp làm lại tới lúc đuổi kịp chỉ khoảng một giây rưỡi."
+        },
+        {
+          "text": "Tính nhẩm cũng ra."
+        },
+        {
+          "text": "Mỗi giây có thêm năm đơn mới, mà bếp làm được chừng hai mươi."
+        },
+        {
+          "text": "Tức là mỗi giây nó trả bớt được mười lăm đơn nợ."
+        },
+        {
+          "text": "Nợ hai mươi thì hơn một giây là xong."
+        },
+        {
+          "text": "Cuối buổi đếm sổ."
+        },
+        {
+          "text": "Khách gửi sáu mươi, bếp làm đủ sáu mươi, đúng thứ tự khách gửi, không đơn nào làm hai lần."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "live",
+        "refs": [],
+        "short_title": "Trả nợ hai mươi đơn",
+        "from": 6.7,
+        "to": 9.2,
+        "cover": 0.4
+      },
+      "direction": "Phát lại lượt chạy thật. Hàng 20 đơn ngắn dần, thanh \"Bếp làm\" đuổi kịp \"Khách gửi\" ở đơn 43."
+    },
+    {
+      "id": "tre-chu-khong-mat",
+      "type": "explain",
+      "duration": 53,
+      "title": [
+        "Trễ, nhưng không mất"
+      ],
+      "takeaway": "Trễ, nhưng không mất",
+      "beats": [
+        {
+          "text": "Có ai thiệt không? Có."
+        },
+        {
+          "text": "Người gọi đơn mười sáu phải chờ gần bốn giây mới tới lượt, lâu nhất trong cả buổi."
+        },
+        {
+          "text": "Ở buổi trưa kia, cũng vị khách ấy nhận một dòng báo lỗi rồi đi về."
+        },
+        {
+          "text": "Có Kafka thì bếp vẫn nghỉ từng ấy giây."
+        },
+        {
+          "text": "Chỉ là đơn của khách tới trễ một chút, chứ không mất."
+        },
+        {
+          "text": "Đổi lại, có một việc khó hơn trước."
+        },
+        {
+          "text": "Lỡ bếp đọc tới đơn mười sáu mà hết phở thì sao?"
+        },
+        {
+          "text": "Khách đã cất điện thoại từ lâu rồi."
+        },
+        {
+          "text": "Lúc này đâu còn báo ngay trên màn hình được nữa, bạn phải nghĩ cách nhắn lại cho họ sau."
+        },
+        {
+          "text": "Đã dùng Kafka thì phải tính trước chuyện đó."
+        },
+        {
+          "text": "Và cách này chỉ ổn khi bếp nấu nhanh hơn khách gọi."
+        },
+        {
+          "text": "Nếu ngày nào khách cũng gọi nhanh hơn bếp nấu, hàng chờ sẽ dài mãi."
+        },
+        {
+          "text": "Kafka không làm bếp nấu nhanh lên được."
+        },
+        {
+          "text": "Xong chuyện cái bếp."
+        },
+        {
+          "text": "Nhưng câu hỏi lúc hai giờ chiều thì vẫn còn đó."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "wait",
+        "refs": [],
+        "short_title": "Trễ, nhưng không mất",
+        "cover": 1
+      },
+      "direction": "Đơn 16 và đồng hồ chạy tới 3,9 giây, bếp sáng, đơn chuyển xanh."
+    },
+    {
+      "id": "doc-xong-van-con",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Đọc xong vẫn còn"
+      ],
+      "takeaway": "Đọc xong vẫn còn",
+      "beats": [
+        {
+          "text": "Nếu Kafka là một cái ống, đơn chui vào đầu này, rơi ra đầu kia, thì hai giờ chiều cái ống đã rỗng."
+        },
+        {
+          "text": "Bếp lấy ra đủ sáu mươi đơn rồi, ứng dụng thống kê có tới cũng chẳng còn gì mà đọc."
+        },
+        {
+          "text": "Vậy mà nó đọc được cả sáu mươi."
+        },
+        {
+          "text": "Vì đây là cuốn sổ."
+        },
+        {
+          "text": "Bạn đọc xong một trang, chữ trên trang có biến mất đâu."
+        },
+        {
+          "text": "Thứ duy nhất nhúc nhích là dải đánh dấu của bạn."
+        },
+        {
+          "text": "Cuốn sổ này quán đặt tên là đơn trưa."
+        },
+        {
+          "text": "Mỗi cuốn có tên riêng như vậy, Kafka gọi là một topic."
+        },
+        {
+          "text": "Đơn hàng một cuốn, thanh toán một cuốn, khỏi lẫn."
+        },
+        {
+          "text": "Tất nhiên sổ không dày lên mãi."
+        },
+        {
+          "text": "Kafka chỉ giữ trong thời hạn bạn đặt, mặc định là bảy ngày, quá hạn thì dọn, dù đã có người đọc hay chưa."
+        },
+        {
+          "text": "Sếp mà hỏi về buổi trưa tháng trước thì đành chịu."
+        },
+        {
+          "text": "Còn trưa nay thì mới cách có hai tiếng."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "pipe",
+        "refs": [],
+        "short_title": "Đọc xong vẫn còn"
+      },
+      "direction": "Trái là ống, đơn rơi ra là hết. Phải là sổ, dải đánh dấu trượt qua mà dòng vẫn còn; vài dòng cũ mờ dần vì quá hạn."
+    },
+    {
+      "id": "hai-dai-danh-dau",
+      "type": "explain",
+      "duration": 48,
+      "title": [
+        "Mỗi bên một dấu"
+      ],
+      "takeaway": "Mỗi bên một dấu",
+      "beats": [
+        {
+          "text": "Thế là hết bí ẩn."
+        },
+        {
+          "text": "Ứng dụng thống kê mở cuốn sổ đơn trưa ra, đọc từ dòng đầu tới dòng cuối, vừa đọc vừa đếm."
+        },
+        {
+          "text": "Khoan, nó lật lại từ đầu thì bếp có bị lật theo không?"
+        },
+        {
+          "text": "Có phải nấu lại sáu mươi món không?"
+        },
+        {
+          "text": "Không. Mỗi bên khi tới đọc phải xưng một cái tên, gọi là consumer group."
+        },
+        {
+          "text": "Kafka giữ dải đánh dấu theo tên."
+        },
+        {
+          "text": "Dấu của thống kê chạy từ đầu xuống cuối, dấu của bếp vẫn nằm yên."
+        },
+        {
+          "text": "Có một chi tiết hay làm người mới mất cả buổi chiều."
+        },
+        {
+          "text": "Ứng dụng nào tới với một cái tên mới toanh, mà bạn không dặn gì, thì chỉ đọc được những dòng ghi sau lúc nó tới."
+        },
+        {
+          "text": "Muốn đọc chuyện cũ thì phải dặn nó đọc từ đầu."
+        },
+        {
+          "text": "Quên chỗ này, bạn sẽ ngồi nhìn một màn hình trống và tưởng Kafka làm mất dữ liệu."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "readers",
+        "refs": [],
+        "short_title": "Mỗi bên một dấu"
+      },
+      "direction": "Một cuốn sổ, dải của bếp nằm cuối, dải thống kê chạy từ đầu xuống. Sau đó thêm giao hàng, tích điểm."
+    },
+    {
+      "id": "dem-sai",
+      "type": "explain",
+      "duration": 39,
+      "title": [
+        "Đếm sai? Đọc lại"
+      ],
+      "takeaway": "Đếm sai? Đọc lại",
+      "beats": [
+        {
+          "text": "Sổ còn đó thì còn gỡ được một chuyện nữa."
+        },
+        {
+          "text": "Giả sử chiều hôm sau bạn mới phát hiện ứng dụng thống kê có lỗi, đếm nhầm bún chả thành phở."
+        },
+        {
+          "text": "Nếu hồi trưa đơn được gọi thẳng cho bếp mà không ai lưu lại, thì sai rồi là chịu, chẳng còn gì để đếm lại."
+        },
+        {
+          "text": "Ở đây bạn sửa lỗi, xóa số cũ, kéo dải đánh dấu của nó về dòng đầu, rồi cho đọc lại một lượt."
+        },
+        {
+          "text": "Sáu mươi đơn vẫn nằm đó chờ."
+        },
+        {
+          "text": "Bếp không hay biết, khách cũng không hay biết."
+        },
+        {
+          "text": "Tuần sau quán thêm giao hàng, thêm tích điểm, cứ việc thêm người đọc."
+        },
+        {
+          "text": "Ứng dụng đặt món không phải sửa một chữ."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "replay",
+        "refs": [],
+        "short_title": "Đếm sai? Đọc lại"
+      },
+      "direction": "Bốn cột đếm sai (bún chả gộp vào phở). Xóa số, dải đánh dấu quay về dòng đầu, chạy lại, bốn cột đúng."
+    },
+    {
+      "id": "tat-kafka",
+      "type": "explain",
+      "duration": 44,
+      "title": [
+        "Kafka tắt thì sao?"
+      ],
+      "takeaway": "Kafka tắt thì sao?",
+      "beats": [
+        {
+          "text": "Nghe tới đây, ai hơi đa nghi chắc đang muốn hỏi."
+        },
+        {
+          "text": "Bếp tắt thì có Kafka đỡ."
+        },
+        {
+          "text": "Vậy Kafka tắt thì ai đỡ?"
+        },
+        {
+          "text": "Mình cũng thử luôn."
+        },
+        {
+          "text": "Tắt Kafka, gửi một đơn."
+        },
+        {
+          "text": "Bên gửi báo lỗi, và đơn đó không vào đâu cả."
+        },
+        {
+          "text": "Chẳng khác gì lúc gọi thẳng cho bếp."
+        },
+        {
+          "text": "Nên có Kafka thì vẫn còn chỗ để hỏng, chỉ là giờ nó dồn về một chỗ."
+        },
+        {
+          "text": "Trước đây mình phải lo cho mọi ứng dụng đều chạy cùng lúc, giờ mình lo cho cuốn sổ luôn mở."
+        },
+        {
+          "text": "Lo cho một chỗ thì dễ làm kỹ hơn."
+        },
+        {
+          "text": "Ngoài thực tế người ta chạy nhiều máy, máy này chép sổ của máy kia, để một máy hỏng thì máy khác đứng ra thay."
+        },
+        {
+          "text": "Mình thử với đúng một máy, nên nó tắt là cả quán tắt theo."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "kafka_down",
+        "refs": [],
+        "short_title": "Kafka tắt thì sao?",
+        "cover": 1
+      },
+      "direction": "Kafka tối, đơn rơi xuống đỏ. Sau đó ba máy giữ bản chép, một máy tắt, hai máy vẫn sáng."
+    },
+    {
+      "id": "khi-nao-dung",
+      "type": "explain",
+      "duration": 59,
+      "title": [
+        "Khi nào đừng dùng?"
+      ],
+      "takeaway": "Khi nào đừng dùng?",
+      "beats": [
+        {
+          "text": "Vậy có nên về đổi hết API sang Kafka không? Đừng."
+        },
+        {
+          "text": "Khách hỏi còn phở không em, họ cần câu trả lời ngay lúc đó."
+        },
+        {
+          "text": "Ghi câu hỏi vào sổ rồi chờ ai rảnh thì đọc, khách bỏ đi mất."
+        },
+        {
+          "text": "Kiểm tra mật khẩu cũng vậy, xem giá cũng vậy."
+        },
+        {
+          "text": "Cần biết kết quả mới đi tiếp được thì cứ gọi thẳng."
+        },
+        {
+          "text": "Còn nếu chỉ có một bên gửi, một bên nhận, đơn không dày, thì cái bảng với một cột đánh dấu như hồi nãy là đủ."
+        },
+        {
+          "text": "Đừng ngại vì nó đơn giản."
+        },
+        {
+          "text": "Kafka cũng không miễn phí."
+        },
+        {
+          "text": "Bạn nuôi thêm một hệ thống nữa, phải có người trông, phải lo ổ đĩa, và có khi phải thức dậy lúc nửa đêm vì nó."
+        },
+        {
+          "text": "Nó đáng tiền khi đơn đã nhận là không được để mất, việc làm trễ một chút cũng không sao, và có nhiều bên cùng cần đọc."
+        },
+        {
+          "text": "Lần tới có người đòi thêm Kafka, bạn thử hỏi một câu: ngoài bên này ra, còn ai cần đọc những dòng đó nữa không?"
+        },
+        {
+          "text": "Nếu cả phòng im lặng, chắc là chưa cần đâu."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "choose",
+        "refs": [],
+        "short_title": "Khi nào đừng dùng?"
+      },
+      "direction": "Trái: khách hỏi \"Còn phở không?\", gọi thẳng, có câu trả lời ngay. Phải: một đơn qua Kafka tỏa ra ba bên."
+    },
+    {
+      "id": "mot-cau",
+      "type": "explain",
+      "duration": 59,
+      "title": [
+        "Kể lại bằng một câu"
+      ],
+      "takeaway": "Kể lại bằng một câu",
+      "beats": [
+        {
+          "text": "Quay lại bàn cà phê lúc hai giờ chiều."
+        },
+        {
+          "text": "Người ngồi cạnh vẫn đang chờ bạn giải thích."
+        },
+        {
+          "text": "Bạn chỉ cần nói: Kafka là một cuốn sổ chung."
+        },
+        {
+          "text": "Ai có chuyện thì ghi thêm vào cuối, ai cần thì tự tới đọc, và mỗi bên có dải đánh dấu riêng."
+        },
+        {
+          "text": "Rồi sao ứng dụng mới tinh kia biết được chuyện buổi trưa?"
+        },
+        {
+          "text": "Thì chuyện vẫn nằm trong sổ, nó lật lại từ trang đầu thôi."
+        },
+        {
+          "text": "Còn mười chín đơn rơi mất ở buổi trưa kia?"
+        },
+        {
+          "text": "Có Kafka thì bếp vẫn nghỉ chừng ấy giây."
+        },
+        {
+          "text": "Chỉ là lần này chúng có một chỗ để nằm chờ, thay vì rơi xuống sàn."
+        },
+        {
+          "text": "Nếu muốn tự tay tắt bếp giữa giờ trưa, bạn chạy lại được cả buổi trưa này, hướng dẫn mình để ở phần mô tả."
+        },
+        {
+          "text": "Và còn một chuyện mình chưa kể."
+        },
+        {
+          "text": "Hôm nay quán có sáu mươi đơn và một cái bếp."
+        },
+        {
+          "text": "Mai mốt là sáu chục nghìn đơn, bạn thuê thêm hai bếp nữa, cùng đọc một cuốn sổ."
+        },
+        {
+          "text": "Làm sao để ba bếp không cùng nấu một tô phở?"
+        },
+        {
+          "text": "Bài sau mình kể tiếp."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "finale",
+        "refs": [],
+        "short_title": "Kể lại bằng một câu",
+        "cover": 0.5
+      },
+      "direction": "60 ô của buổi trưa đầu: 19 ô đỏ chuyển vàng rồi xanh."
+    }
+  ]
+}

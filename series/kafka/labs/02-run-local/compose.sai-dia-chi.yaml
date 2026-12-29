@@ -1,0 +1,5 @@
+# Cố ý sai để thử: mở đúng cổng, nhưng Kafka đưa lại tên mà máy bạn không biết.
+services:
+  kafka:
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: "TRONG_DOCKER://kafka:9092,MAY_BAN://kafka:29092"

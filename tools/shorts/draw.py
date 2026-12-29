@@ -101,6 +101,15 @@ def actor(d, x, y, data, active=False, closed=False):
         text(d, x+125, y+260, data['screen'], 32, INK, True, True)
         rr(d, (x+22, y+335, x+228, y+400), ORANGE, None, 15)
         text(d, x+125, y+354, data['button'], 24, LIGHT, True, True)
+    elif data['icon'] == 'kafka':
+        # Cùng hình cuốn sổ với cảnh store để người xem nhận ra Kafka.
+        rr(d, (x, y+30, x+280, y+400), INK if closed else TEAL, None, 20)
+        rr(d, (x+42, y+48, x+262, y+382), GRID if closed else LIGHT, None, 10)
+        for n in range(6):
+            d.ellipse((x-12, y+68+n*54, x+18, y+92+n*54), outline=INK, width=4)
+        text(d, x+152, y+85, 'KAFKA', 44, MUTED if closed else TEAL, True, True)
+        if closed:
+            pill(d, x+62, y+210, data['off'], INK, LIGHT, 26)
     else:
         rr(d, (x, y+100, x+280, y+360), LIGHT, color, 12)
         d.polygon([(x-10, y+100), (x+28, y+30), (x+252, y+30), (x+290, y+100)], fill=color)
@@ -275,7 +284,7 @@ def frame(story, scene, index, absolute, timeline):
             y = 680+n*60
             if n == active:
                 rr(d, (92, y-28, 898, y+28), '#28505A', None, 8)
-            d.text((110, y), line, font=mono(size), fill=LIGHT, anchor='lm')
+            d.text((110, y), line, font=mono(size), fill=LIGHT if n == active else '#8FA3A6', anchor='lm')
     elif kind == 'question':
         actor(d, 120, 590, data['actors'][0], closed=True)
         actor(d, 620, 590, data['actors'][1], beat_index >= 1)

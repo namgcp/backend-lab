@@ -8,3 +8,6 @@ episodes/*/artifacts/
 series/*/labs/*/artifacts/
 series/*/trials/**/artifacts/
 series/*/videos/*/artifacts/
+review/
+series/kafka/longform/**/artifacts/
+series/kafka/longform/**/target/

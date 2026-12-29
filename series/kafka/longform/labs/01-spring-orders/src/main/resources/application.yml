@@ -1,0 +1,35 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 5000
+        delivery.timeout.ms: 5000
+        request.timeout.ms: 1000
+    consumer:
+      group-id: kitchen-long01
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        group.protocol: classic
+        allow.auto.create.topics: false
+    listener:
+      ack-mode: record
+lab:
+  role: producer
+  topic: don-hang
+  order-id: DH-001
+  lunch-topic: don-trua
+  kitchen-url: http://localhost:8080
+logging:
+  level:
+    root: WARN
