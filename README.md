@@ -2,11 +2,13 @@
 
 Các video nối tiếp thành một chuỗi học công nghệ từ cơ bản tới nâng cao, từ lý thuyết tới thực hành, ứng dụng, kiến trúc và vận hành. Mỗi chuỗi được tổ chức thành một playlist YouTube có thứ tự học rõ ràng.
 
-Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Đang chuyển sang video khoảng 15 phút và làm lại từ tập 01. Đề xuất v4 gộp 45 chủ đề thành 24 bài; đang chờ người dùng duyệt trên trang HTML tạo bằng `tools/workflow/page.py`. [Lộ trình v3](series/kafka/ROADMAP.md) được giữ làm tư liệu.
+Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Lộ trình v4 đã duyệt, gộp 45 chủ đề thành 24 bài Java/Spring khoảng 15 phút và làm lại từ bài 01. Theo dõi và duyệt từng bài trên trang HTML tạo bằng `tools/workflow/page.py`. [Lộ trình v3](series/kafka/ROADMAP.md) được giữ làm tư liệu.
 
 **Master plan v4 đã được duyệt**, 24 bài Java/Spring, khoảng 15 phút, khung ngang 16:9, bắt đầu lại từ bài 01. [Quy trình sản xuất](WORKFLOW.md): soạn và chấm nhiều bản → người dùng duyệt nội dung chi tiết → dựng → người dùng duyệt video → đăng YouTube riêng tư. Các lời duyệt v3 chỉ thuộc định dạng ngắn cũ. Source bài dài ở `series/kafka/longform/`.
 
 **Source bài dài dùng Java + Spring Boot + Spring for Apache Kafka**, build bằng Maven; toàn bộ ứng dụng, test và công cụ minh họa dùng Java/Spring. Các lab cũ được giữ làm tư liệu, cần triển khai và chạy lại bằng Spring trước khi lấy log cho video mới.
+
+Video tập trung chia sẻ và hướng dẫn bằng tình huống, sơ đồ có diễn biến và kết quả thật. Source đi kèm để kiểm chứng/tự chạy; không nhúng code hoặc file cấu hình vào video. Khi cần chỉ nhắc ngắn cách triển khai bằng Spring.
 
 Source được cập nhật theo từng tập. Mỗi tập đã phát hành gắn với commit/tag cố định; repo có mục lục dẫn tới video, còn metadata video dẫn tới đúng source. Xem [quy trình cập nhật repo và gắn link YouTube](series/kafka/SOURCE-WORKFLOW.md).
 

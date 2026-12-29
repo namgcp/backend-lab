@@ -99,11 +99,86 @@
       "objective": "Tự bật Kafka local, gửi và nhận một đơn; gọi đúng tên producer, broker, consumer và giải thích điều quan sát được khi consumer tắt.",
       "experiment": "Dựng môi trường và hai ứng dụng Spring Boot: bên gửi dùng KafkaTemplate, bên nhận dùng @KafkaListener. Đối chiếu mã đơn; tắt bên nhận trước khi gửi thêm đơn rồi mở lại. Có một lượt gửi khi broker dừng để phân biệt hai loại lỗi.",
       "limit": "Một broker local; thí nghiệm consumer tắt không chứng minh chịu lỗi broker hoặc bảo đảm không mất dữ liệu trong mọi tình huống.",
-      "content_status": "not_started",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
-      "history": []
+      "content_status": "approved",
+      "content_approval": {
+        "version": 4,
+        "script_sha": "f21ca11a7bede06c9e98f0490320758b9a3f63ddd3903b4a0228c6bbed33e824",
+        "at": "2026-12-29T14:54:27+07:00",
+        "user_statement": "Nghe thử trước\nDuyệt nội dung, nhưng chỉ dựng ba cảnh đầu có giọng cho bạn nghe"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 2,
+        "video_sha": "d9aebed2dbc8fcd9ad6b6eeaf7db482d58cca969c5f05134968311b090ce6e01",
+        "at": "2026-12-29T15:26:36+07:00",
+        "user_statement": "xong đăng youtube luôn nhé"
+      },
+      "history": [
+        {
+          "at": "2026-12-29T10:04:22+07:00",
+          "step": "content_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-29T11:53:12+07:00",
+          "step": "content_changes",
+          "note": "Hình ảnh không chấp nhận. không cần nhúng source code vào trong video. videos chia sẻ và hướng dẫn. source code chỉ để chứng minh thôi không nhất thiết phải đẩy vào trong videos. nếu có đẩy thì nhắc qua cách triển khai trong code như nào thôi."
+        },
+        {
+          "at": "2026-12-29T12:28:30+07:00",
+          "step": "content_ready",
+          "version": 2
+        },
+        {
+          "at": "2026-12-29T12:52:41+07:00",
+          "step": "content_changes",
+          "note": "nhiều chữ quá không hấp dẫn chút nào."
+        },
+        {
+          "at": "2026-12-29T13:09:29+07:00",
+          "step": "content_ready",
+          "version": 3
+        },
+        {
+          "at": "2026-12-29T13:29:20+07:00",
+          "step": "content_approve",
+          "version": 3
+        },
+        {
+          "at": "2026-12-29T13:44:23+07:00",
+          "step": "video_build",
+          "version": 1
+        },
+        {
+          "at": "2026-12-29T13:46:19+07:00",
+          "step": "video_changes",
+          "note": "Review lại content trong videos nó nói không tự nhiên cứ dính tới source code thôi"
+        },
+        {
+          "at": "2026-12-29T14:47:49+07:00",
+          "step": "content_ready",
+          "version": 4
+        },
+        {
+          "at": "2026-12-29T14:54:27+07:00",
+          "step": "content_approve",
+          "version": 4
+        },
+        {
+          "at": "2026-12-29T15:25:55+07:00",
+          "step": "video_build",
+          "version": 2
+        },
+        {
+          "at": "2026-12-29T15:26:36+07:00",
+          "step": "video_approve",
+          "version": 2
+        }
+      ],
+      "content_version": 4,
+      "content_sha": "f21ca11a7bede06c9e98f0490320758b9a3f63ddd3903b4a0228c6bbed33e824",
+      "video_version": 2,
+      "video_sha": "d9aebed2dbc8fcd9ad6b6eeaf7db482d58cca969c5f05134968311b090ce6e01"
     },
     {
       "number": 2,

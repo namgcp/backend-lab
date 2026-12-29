@@ -2,6 +2,8 @@
 
 ## Nguyên tắc
 
+Source là căn cứ kiểm chứng và tài liệu tự thực hành đi kèm. Video chia sẻ/hướng dẫn không nhúng source, IDE hoặc file cấu hình; khi cần chỉ nhắc ngắn cách triển khai. Kiểm tra source kỹ không đồng nghĩa đưa source lên hình. Quy tắc trình bày hiện tại nằm ở `PRESENTATION-POLICY.json`.
+
 Source cho định dạng bài dài mới chỉ dùng Java với Spring Boot và Spring for Apache Kafka, Maven và test Java. Cả công cụ tạo tải/gây lỗi minh họa cũng dùng Java/Spring. Không chuyển nguyên log hoặc kết luận phụ thuộc client từ lab cũ sang; phải triển khai và chạy lại bản Spring. Ghi đủ JDK, Spring Boot, Spring Kafka, kafka-clients và broker, cùng giá trị cấu hình có hiệu lực. Chốt phiên bản tương thích trước khi lấy bằng chứng.
 
 Một repo cho chuỗi Kafka. Làm tới tập nào thì bổ sung source, cấu hình, giải thích và kết quả của tập đó. Các tập được phát hành dần theo playlist; không chờ hoàn thành cả khóa mới đưa source lên.

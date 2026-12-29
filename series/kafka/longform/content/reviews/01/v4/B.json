@@ -1,0 +1,1064 @@
+{
+  "format": "longform-16:9",
+  "visual_style": "motion-v3",
+  "episode": "01",
+  "title": "Kafka là gì? Theo hành trình một đơn phở",
+  "candidate": "B",
+  "angle": "Theo một đơn từ gửi tới đọc rồi mới gây gián đoạn",
+  "revision": "v4-candidate",
+  "lab": "../../labs/01-spring-orders",
+  "presentation": {
+    "show_source_code": false,
+    "source_role": "Bằng chứng và hướng dẫn đi kèm",
+    "implementation": "Chỉ nhắc ngắn ứng dụng Java/Spring, không đọc code",
+    "commands": "Tối đa một lệnh ngắn mỗi nhịp làm theo",
+    "motion": "Hình thay đổi trạng thái theo lời, không giữ một bảng chữ cả cảnh",
+    "max_screen_words": 18,
+    "screen_text": "Chỉ từ khóa và mã đơn; không tiêu đề dài, đoạn chốt ý, bảng hoặc thẻ giải thích.",
+    "review": "Hình là phần chính; lời đọc và bằng chứng mở riêng.",
+    "narration": "Lời chia sẻ tự nhiên, theo câu chuyện và hành động. Không nói về source/repo/code, cách dựng video hoặc quy trình duyệt."
+  },
+  "timing_note": "900 giây là dự kiến; bản lời mới chưa tạo giọng hoặc video.",
+  "scenes": [
+    {
+      "id": "hook-result",
+      "type": "explain",
+      "duration": 35,
+      "title": [
+        "Một mã đơn, hai kết quả cần đối chiếu"
+      ],
+      "takeaway": "Theo một mã đơn để hiểu đúng kết quả.",
+      "beats": [
+        {
+          "text": "Một đơn phở mang mã DH-001 vừa được gửi đi. Ở phía bếp, đúng mã ấy cũng xuất hiện."
+        },
+        {
+          "text": "Đường đi nhìn có vẻ đơn giản: có người gửi, có người nhận, thông tin đã tới nơi."
+        },
+        {
+          "text": "Nhưng giữa hai ứng dụng còn có Kafka. Nó đã làm gì mà hai bên lại chọn trao đổi qua đó?"
+        },
+        {
+          "text": "Mình sẽ đi theo đơn hàng từ lúc tạo ra, vào Kafka, tới lúc ứng dụng bếp đọc được."
+        },
+        {
+          "text": "Sau đó thử dừng từng bên để xem đơn đi tới đâu và mắc lại ở chặng nào."
+        },
+        {
+          "text": "Chỉ cần bám vào một đơn cụ thể, bạn sẽ hiểu ba vai trò thường gặp khi bắt đầu học Kafka."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "evidence",
+        "refs": [
+          0,
+          1
+        ],
+        "caption": "Mở đầu bằng bằng chứng thật, chưa gây lỗi",
+        "short_title": "Một đơn. Hai nơi.",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "roles",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Ba vai trò, một đường đi"
+      ],
+      "takeaway": "Producer gửi · Broker nhận và lưu · Consumer đọc.",
+      "beats": [
+        {
+          "text": "Có ba bên tham gia vào chuyện này: ứng dụng đặt món, Kafka và ứng dụng bếp."
+        },
+        {
+          "text": "Ứng dụng đặt món tạo thông tin đơn hàng rồi gửi đi. Trong Kafka, bên làm việc đó được gọi là producer."
+        },
+        {
+          "text": "Bạn có thể nhớ producer là bên gửi. Nó có thông tin mới và muốn đưa thông tin ấy vào hệ thống."
+        },
+        {
+          "text": "Một ứng dụng bán hàng có thể gửi đơn; một cảm biến cũng có thể gửi số đo. Vai trò vẫn giống nhau."
+        },
+        {
+          "text": "Ở giữa là broker, máy chủ Kafka nhận và lưu dữ liệu mà producer gửi tới."
+        },
+        {
+          "text": "Có chỗ lưu ở giữa, bên gửi và bên đọc mới có thể làm việc ở những thời điểm khác nhau."
+        },
+        {
+          "text": "Thông tin của một đơn là một mẩu dữ liệu. Kafka gọi mẩu dữ liệu đó là record."
+        },
+        {
+          "text": "Đến đây, mình đã có bên tạo thông tin và nơi giữ thông tin. Còn ai lấy nó ra để dùng?"
+        },
+        {
+          "text": "Đó là consumer, bên kết nối tới Kafka và đọc dữ liệu. Trong ví dụ này, consumer là ứng dụng bếp."
+        },
+        {
+          "text": "Producer và consumer là tên của hai vai trò. Một bên gửi vào; bên còn lại đọc ra."
+        },
+        {
+          "text": "Bạn thử thay tên các ứng dụng bằng ba động từ: gửi, lưu, đọc. Đường đi của đơn vẫn giữ nguyên."
+        },
+        {
+          "text": "Vậy khi một bên tạm nghỉ, mình cần nhìn xem nó đang giữ vai trò nào, thay vì coi cả hệ thống là một khối."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "journey",
+        "order": "DH-001",
+        "broker_on": true,
+        "consumer_on": true,
+        "caption": "Sơ đồ minh họa ba vai trò",
+        "short_title": "Gửi · Lưu · Đọc",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "journey",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Một đơn đi qua hệ thống như thế nào?"
+      ],
+      "takeaway": "Đơn có mã để theo dõi ở cả hai phía.",
+      "beats": [
+        {
+          "text": "Mình chọn một đơn phở bò và gắn cho nó mã DH-001."
+        },
+        {
+          "text": "Mã này giúp theo dõi đơn từ lúc gửi đến lúc đọc. Ở hai đầu, mình sẽ tìm cùng một mã."
+        },
+        {
+          "text": "Tên món trả lời câu hỏi khách đặt gì. Mã đơn giúp phân biệt đơn đó với các đơn phở bò khác."
+        },
+        {
+          "text": "Bên gửi đưa thông tin đơn vào một luồng có tên don-hang. Trong Kafka, luồng có tên như vậy gọi là topic."
+        },
+        {
+          "text": "Bạn có thể hiểu topic là tên nơi hai bên đã thống nhất dùng để gửi và đọc loại dữ liệu này."
+        },
+        {
+          "text": "Bên đặt món gửi vào don-hang; ứng dụng bếp cũng chọn don-hang để đọc."
+        },
+        {
+          "text": "Nếu mỗi bên chọn một tên khác nhau thì có thể đều đang chạy, nhưng bếp vẫn không thấy đơn mình cần."
+        },
+        {
+          "text": "Giống như gửi đúng một bức thư nhưng người nhận lại mở nhầm hộp thư để tìm."
+        },
+        {
+          "text": "Khi thông tin đã vào Kafka, việc tiếp theo là consumer đọc nó ra. Đường đi này có hai chặng riêng."
+        },
+        {
+          "text": "Chặng đầu từ ứng dụng đặt món đến Kafka; chặng sau từ Kafka đến ứng dụng bếp."
+        },
+        {
+          "text": "Giữ hai chặng đó trong đầu sẽ rất có ích khi mình sắp dừng một bên để thử."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "journey",
+        "order": "DH-001",
+        "broker_on": true,
+        "consumer_on": true,
+        "caption": "Mã đơn dùng xuyên suốt để đối chiếu",
+        "short_title": "Đơn đi đâu?",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "first-guide",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Bật môi trường, mở bếp, gửi một mã mới"
+      ],
+      "takeaway": "Làm ba bước, rồi kiểm tra kết quả.",
+      "beats": [
+        {
+          "text": "Bắt đầu với lượt dễ nhất: cho cả Kafka và ứng dụng bếp cùng hoạt động."
+        },
+        {
+          "text": "Mình bật Kafka trước, đợi nó sẵn sàng rồi mới làm các bước tiếp theo."
+        },
+        {
+          "text": "Topic don-hang cũng được chuẩn bị trong bước này, để bên gửi và bên đọc có cùng một nơi làm việc."
+        },
+        {
+          "text": "Tiếp theo, mở ứng dụng bếp. Nó kết nối tới Kafka và chờ có đơn để đọc."
+        },
+        {
+          "text": "Lúc chưa gửi gì, việc chưa thấy một đơn mới là bình thường. Bếp đang chờ chứ chưa có việc để nhận."
+        },
+        {
+          "text": "Hai ứng dụng trong lần thử này dùng Java với Spring Boot: một ứng dụng gửi và một ứng dụng nhận."
+        },
+        {
+          "text": "Bây giờ gửi đơn phở bò mang mã DH-001. Mình giữ mã đó để lát nữa tìm lại ở phía bếp."
+        },
+        {
+          "text": "Thứ tự này giúp quan sát lượt đầu rõ hơn: nơi nhận dữ liệu sẵn sàng, bên đọc đã mở, rồi đơn mới được gửi vào."
+        },
+        {
+          "text": "Sau thao tác gửi, mình xem ứng dụng đặt món nhận được kết quả gì."
+        },
+        {
+          "text": "Rồi nhìn sang phía bếp và tìm DH-001, thay vì chỉ thấy một dòng bất kỳ là chuyển sang bước khác."
+        },
+        {
+          "text": "Mình đang kiểm tra cả đường đi, từ lúc thông tin rời bên gửi tới lúc bên đọc lấy được nó."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "guide",
+        "items": [
+          {
+            "title": "Bật Kafka",
+            "detail": "Chờ môi trường sẵn sàng"
+          },
+          {
+            "title": "Mở ứng dụng bếp",
+            "detail": "Consumer bắt đầu chờ đọc"
+          },
+          {
+            "title": "Gửi mã DH-001",
+            "detail": "Dùng một mã dễ theo dõi"
+          }
+        ],
+        "phase_commands": [
+          "make up",
+          "make consumer",
+          "make order ORDER_ID=DH-001"
+        ],
+        "show_source": false,
+        "short_title": "Tự chạy thử"
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "baseline",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Đối chiếu lần gửi và nhận đầu tiên"
+      ],
+      "takeaway": "Cùng mã đơn, có kết quả ở cả hai phía.",
+      "beats": [
+        {
+          "text": "Bên gửi ghi nhận DH-001 đã gửi thành công. Đó là kết quả của chặng đi vào Kafka."
+        },
+        {
+          "text": "Phía bếp cũng đọc được DH-001, với tên món phở bò. Hai đầu đang nói tới cùng một đơn."
+        },
+        {
+          "text": "Vậy ở lượt đầu, thông tin đã đi qua cả hai chặng: gửi vào Kafka, rồi được consumer đọc ra."
+        },
+        {
+          "text": "Đây là điểm bắt đầu tốt để thử thay đổi. Mình đã biết các bên có thể nối với nhau khi cùng hoạt động."
+        },
+        {
+          "text": "Nếu chưa có lượt bình thường này, lúc gặp lỗi sẽ khó biết do vừa dừng một bên hay do môi trường vốn chưa chạy được."
+        },
+        {
+          "text": "Bạn có thể áp dụng cách đó khi kiểm tra hệ thống của mình: tìm một trường hợp đơn giản đang chạy đúng trước."
+        },
+        {
+          "text": "Sau đó chỉ thay một yếu tố, giữ các phần còn lại như cũ, rồi xem kết quả khác ở đâu."
+        },
+        {
+          "text": "Với đơn DH-001, phía gửi có kết quả và bên đọc thấy đúng thông tin. Mình giữ lại hai dấu mốc này."
+        },
+        {
+          "text": "Lượt sau sẽ dùng một mã mới, để dễ phân biệt với đơn đã đọc ở đây."
+        },
+        {
+          "text": "Trước khi thử, có một chữ cần hiểu rõ: khi ứng dụng nói thành công, nó đang nói thành công ở bước nào?"
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "evidence",
+        "refs": [
+          0,
+          1
+        ],
+        "caption": "Hai kết quả được rút từ cùng lượt chạy thật",
+        "short_title": "Cùng một đơn",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "problem",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Bếp tạm nghỉ, thông tin đơn đi đâu?"
+      ],
+      "takeaway": "Tách việc nhận thông tin khỏi thời điểm xử lý.",
+      "beats": [
+        {
+          "text": "Thử đặt mình vào lúc một ứng dụng đặt món đang hoạt động bình thường."
+        },
+        {
+          "text": "Mỗi đơn mới đều cần chuyển tới một ứng dụng khác để bếp biết có món cần làm."
+        },
+        {
+          "text": "Nếu hai ứng dụng trao đổi trực tiếp, bên nhận tạm nghỉ có thể khiến bên gửi phải chờ hoặc xử lý lỗi."
+        },
+        {
+          "text": "Lúc ấy xuất hiện một câu hỏi rất thực tế: ai sẽ giữ thông tin trong khoảng thời gian chờ đó?"
+        },
+        {
+          "text": "Cho bên gửi tự giữ cũng là một lựa chọn, nhưng nó sẽ phải lo thêm chuyện lưu lại và gửi tiếp."
+        },
+        {
+          "text": "Một cách khác là đặt một nơi nhận và lưu thông tin ở giữa hai ứng dụng."
+        },
+        {
+          "text": "Bên gửi giao thông tin cho nơi đó. Bên bếp kết nối vào đọc khi nó hoạt động."
+        },
+        {
+          "text": "Kafka có thể đảm nhận vai trò ở giữa như vậy. Điểm mình muốn tìm hiểu là sự tách rời hai thời điểm."
+        },
+        {
+          "text": "Thời điểm khách đặt món và thời điểm ứng dụng bếp đọc đơn có cần xảy ra cùng lúc hay không?"
+        },
+        {
+          "text": "Để trả lời, mình sẽ cho luồng chạy bình thường trước, rồi lần lượt dừng bên bếp và dừng Kafka."
+        },
+        {
+          "text": "Cùng một cách gửi, nhưng thay chỗ đang dừng. Sự khác nhau ở kết quả sẽ giúp mình thấy trách nhiệm của từng bên."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "decision",
+        "items": [
+          {
+            "title": "Tiếp nhận đơn",
+            "detail": "Thông tin được gửi tới đâu?"
+          },
+          {
+            "title": "Bếp tạm dừng",
+            "detail": "Ai giữ thông tin trong lúc chờ?"
+          },
+          {
+            "title": "Bếp quay lại",
+            "detail": "Đọc tiếp bằng cách nào?"
+          }
+        ],
+        "caption": "Tình huống minh họa, chưa phải kết quả thử",
+        "short_title": "Bếp nghỉ?",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "sent-vs-done",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Đã gửi chưa có nghĩa là đã xử lý xong"
+      ],
+      "takeaway": "Nhận dữ liệu và hoàn thành nghiệp vụ là hai mốc khác nhau.",
+      "beats": [
+        {
+          "text": "Gửi thành công nghe có vẻ như mọi việc đã xong. Nhưng với một đơn phở, vẫn còn nhiều bước sau đó."
+        },
+        {
+          "text": "Kafka nhận được thông tin đơn là một mốc. Ứng dụng bếp đọc được thông tin ấy là một mốc khác."
+        },
+        {
+          "text": "Còn làm xong món, giao cho khách hay thu tiền lại là những việc của ứng dụng và quy trình phía sau."
+        },
+        {
+          "text": "Ở lần thử này, consumer chỉ đọc đơn rồi ghi ra log. Dòng đó cho mình biết nó đã đọc được gì."
+        },
+        {
+          "text": "Bởi vậy, có dòng nhận DH-001 chưa có nghĩa một món phở đã được nấu xong."
+        },
+        {
+          "text": "Bạn có thể hình dung một người nhận tờ yêu cầu ở quầy. Nhận tờ giấy và hoàn thành yêu cầu là hai việc."
+        },
+        {
+          "text": "Thông báo của bên gửi cũng vậy: nó xác nhận thao tác gửi vào Kafka theo cấu hình đang dùng."
+        },
+        {
+          "text": "Muốn biết việc ở bếp đã xong chưa, hệ thống cần một kết quả riêng từ phần xử lý đó."
+        },
+        {
+          "text": "Tách các mốc ra sẽ giúp đọc thông báo chính xác hơn, nhất là khi có một bên đang nghỉ."
+        },
+        {
+          "text": "Ngay sau đây, mình sẽ dừng bếp. Nếu bên gửi vẫn báo thành công thì hãy nhớ nó đang xác nhận chặng nào."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "outcome",
+        "order": "MÃ ĐƠN",
+        "caption": "Phân biệt ý nghĩa của hai mốc",
+        "short_title": "Gửi ≠ Xong",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "predict",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Nếu bếp dừng trước thì sao?"
+      ],
+      "takeaway": "Tách trạng thái của consumer khỏi trạng thái của Kafka.",
+      "beats": [
+        {
+          "text": "Bây giờ mình dừng ứng dụng bếp, còn Kafka vẫn giữ nguyên và tiếp tục chạy."
+        },
+        {
+          "text": "Consumer đã nghỉ. Bên gửi vẫn có thể hoạt động, và nơi lưu thông tin ở giữa cũng còn đó."
+        },
+        {
+          "text": "Trước khi gửi đơn mới, bạn thử đoán: producer có cần chờ bếp mở lại không?"
+        },
+        {
+          "text": "Hay nó chỉ cần giao được thông tin cho Kafka là đã hoàn thành chặng gửi của mình?"
+        },
+        {
+          "text": "Đây là lúc ba vai trò trở nên hữu ích. Producer đang làm việc với Kafka, còn bếp là bên đọc từ Kafka."
+        },
+        {
+          "text": "Dừng bên đọc làm gián đoạn chặng thứ hai. Nó có nhất thiết chặn luôn chặng đầu tiên hay không?"
+        },
+        {
+          "text": "Mình sẽ dùng DH-002 cho lượt này, để tách hẳn với DH-001 đã đọc lúc cả hai bên cùng chạy."
+        },
+        {
+          "text": "Thứ tự rất quan trọng: dừng consumer trước, xác nhận nó đã dừng, rồi mới gửi đơn DH-002."
+        },
+        {
+          "text": "Nếu chỉ đóng cửa sổ hiển thị mà ứng dụng vẫn chạy thì mình chưa thử đúng điều đang muốn biết."
+        },
+        {
+          "text": "Kafka và dữ liệu vẫn được giữ nguyên. Bây giờ chỉ có một thay đổi: ứng dụng bếp đang nghỉ."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "journey",
+        "broker_on": true,
+        "consumer_on": false,
+        "command": "make consumer-stop",
+        "caption": "Kafka còn chạy; chỉ ứng dụng nhận tạm dừng",
+        "short_title": "Nếu bếp tắt?",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "send-paused",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Gửi đơn khi bếp đang tạm dừng"
+      ],
+      "takeaway": "Lần này DH-002 vẫn được gửi vào Kafka.",
+      "beats": [
+        {
+          "text": "Mình gửi DH-002 trong lúc consumer đang dừng. Kết quả phía gửi vẫn là thành công."
+        },
+        {
+          "text": "Ở bên bếp, lúc này chưa có kết quả đọc đơn mới, vì ứng dụng đó đang không hoạt động."
+        },
+        {
+          "text": "Điều vừa thấy trả lời một nửa câu hỏi: producer đã gửi được dù consumer không mở cùng lúc."
+        },
+        {
+          "text": "Nơi nó giao thông tin là Kafka, và Kafka vẫn đang chạy. Đó là khác biệt quan trọng của lượt này."
+        },
+        {
+          "text": "Producer không phải giữ kết nối trực tiếp với ứng dụng bếp để nhờ bếp nhận ngay đơn vừa tạo."
+        },
+        {
+          "text": "Mình có thể tách việc tiếp nhận thông tin khỏi thời điểm chương trình ở phía sau đọc thông tin ấy."
+        },
+        {
+          "text": "Với DH-002, chặng gửi vào đã hoàn tất. Chặng đọc ra vẫn đang chờ consumer quay lại."
+        },
+        {
+          "text": "Trong khoảng chờ đó, mình giữ nguyên Kafka và dữ liệu đang lưu, để tiếp tục theo dõi cùng đơn này."
+        },
+        {
+          "text": "Nếu xóa dữ liệu giữa chừng rồi bật bếp lên, mình sẽ không còn đang kiểm tra chính lượt vừa gửi nữa."
+        },
+        {
+          "text": "Câu hỏi còn lại là: khi bếp mở lại, nó có tìm thấy DH-002 hay không? Mình sẽ kiểm tra ngay bước đó."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "journey",
+        "order": "DH-002",
+        "broker_on": true,
+        "consumer_on": false,
+        "refs": [
+          2,
+          3
+        ],
+        "command": "make order ORDER_ID=DH-002",
+        "caption": "SENT DH-002 đã được xác minh trong bằng chứng",
+        "short_title": "Vẫn gửi được",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "resume",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Mở lại bếp và tìm đúng mã đơn"
+      ],
+      "takeaway": "Consumer đọc được DH-002 sau khi quay lại.",
+      "beats": [
+        {
+          "text": "Giờ mình mở lại consumer trong cùng môi trường. Ứng dụng bếp bắt đầu kết nối trở lại."
+        },
+        {
+          "text": "Mã cần tìm là DH-002, đơn đã gửi trong lúc bên bếp nghỉ."
+        },
+        {
+          "text": "Và ở kết quả đọc, DH-002 xuất hiện. Consumer đọc được đúng đơn của lượt vừa rồi."
+        },
+        {
+          "text": "Bạn nối lại thứ tự sẽ thấy điều đáng chú ý: bếp dừng trước, đơn được gửi sau, rồi bếp mở lại và đọc được đơn."
+        },
+        {
+          "text": "Như vậy, thời điểm gửi và thời điểm đọc đã tách ra. Hai ứng dụng vẫn trao đổi được thông tin qua Kafka."
+        },
+        {
+          "text": "Bên gửi đã làm xong chặng của nó từ trước. Consumer quay lại tiếp tục phần đọc ở phía mình."
+        },
+        {
+          "text": "Đơn DH-002 có một khoảng thời gian nằm giữa hai chặng, thay vì phải được giao trực tiếp ngay khi tạo ra."
+        },
+        {
+          "text": "Đó chính là tác dụng mình muốn quan sát trong lượt thử này: có nơi giữ dữ liệu khi bên đọc tạm vắng."
+        },
+        {
+          "text": "Khi tự làm, consumer có thể cần một chút thời gian để kết nối và bắt đầu đọc trở lại."
+        },
+        {
+          "text": "Cứ giữ đúng mã đơn để tìm. Đừng vội gửi thêm nhiều đơn giống nhau, vì như vậy sẽ khó biết mình đang nhìn lượt nào."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "timeline",
+        "refs": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "command": "make consumer",
+        "caption": "Thứ tự quan sát, không phải phép đo độ trễ",
+        "short_title": "Bếp mở lại",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "retained",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Vì sao mở lại vẫn đọc được?"
+      ],
+      "takeaway": "Kafka giữ dữ liệu; consumer quay lại để đọc.",
+      "beats": [
+        {
+          "text": "Vì sao mở lại bếp vẫn đọc được đơn? Vì thông tin đã được Kafka nhận và lưu từ trước."
+        },
+        {
+          "text": "Consumer tạm nghỉ không làm Kafka nghỉ theo. Hai bên là những phần riêng trong đường đi này."
+        },
+        {
+          "text": "Bạn có thể liên tưởng tới một cuốn sổ ghi yêu cầu: yêu cầu đã được ghi vào sổ, còn người đọc có thể đến sau."
+        },
+        {
+          "text": "Điều cần giữ từ hình dung đó là nơi lưu và người đọc có vai trò khác nhau."
+        },
+        {
+          "text": "Trong lần vừa thử, Kafka còn chạy, dữ liệu được giữ nguyên và consumer quay lại với cách đọc phù hợp."
+        },
+        {
+          "text": "Nhờ vậy, đơn DH-002 vẫn có để consumer đọc. Các điều kiện đó đi cùng với kết quả mình vừa thấy."
+        },
+        {
+          "text": "Kafka giữ dữ liệu theo chính sách lưu trữ, chứ không đợi vô hạn tới lúc mọi consumer đều đọc xong."
+        },
+        {
+          "text": "Nếu bên đọc nghỉ quá lâu và dữ liệu đã hết thời hạn lưu thì tình huống sẽ khác."
+        },
+        {
+          "text": "Bài này dùng một Kafka local và một lần dừng consumer ngắn; chuyện lưu lâu hay chịu sự cố máy chủ cần được kiểm tra riêng."
+        },
+        {
+          "text": "Vậy nên khi thiết kế một luồng như thế này, câu hỏi tiếp theo luôn là: bên đọc có thể nghỉ bao lâu, và dữ liệu được giữ bao lâu?"
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "receipt",
+        "order": "DH-002",
+        "refs": [
+          3,
+          5
+        ],
+        "caption": "Minh họa vai trò lưu dữ liệu, không mô tả cấu trúc file",
+        "short_title": "Đơn còn đây",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "broker-stop",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Nếu dừng chính Kafka thì khác gì?"
+      ],
+      "takeaway": "Dừng consumer và dừng nơi nhận dữ liệu là hai việc khác nhau.",
+      "beats": [
+        {
+          "text": "Mình thử thay đổi vị trí đang dừng. Lần này bếp có thể còn mở, nhưng Kafka bị dừng."
+        },
+        {
+          "text": "Nơi producer cần đưa thông tin tới đang không hoạt động. Nó không thể nhờ consumer nhận thay vai trò đó."
+        },
+        {
+          "text": "Mình dừng container Kafka, rồi khởi chạy một producer mới để gửi đơn mang mã DH-003."
+        },
+        {
+          "text": "Lượt này phía gửi báo lỗi. Khác với lúc chỉ dừng consumer, chặng đi vào Kafka đã gặp vấn đề."
+        },
+        {
+          "text": "Cụ thể, producer mới lỗi ngay khi chuẩn bị kết nối: nó không phân giải được tên máy kafka sau khi container dừng."
+        },
+        {
+          "text": "Vậy lỗi của lượt này xảy ra trước bước chờ kết quả gửi. Đây không phải phép đo Kafka chờ bao lâu rồi thử lại."
+        },
+        {
+          "text": "Đặt cạnh DH-002, sự khác nhau sẽ rõ hơn: khi bếp nghỉ, nơi nhận và lưu vẫn chạy; khi Kafka nghỉ, nơi đó vắng mặt."
+        },
+        {
+          "text": "Bởi vậy, hai hành động cùng gọi là tắt một bên lại có ảnh hưởng rất khác lên producer."
+        },
+        {
+          "text": "Muốn xử lý một lỗi gửi, trước hết cần biết phần nào đang gặp vấn đề và lỗi xuất hiện ở bước nào."
+        },
+        {
+          "text": "Với DH-003, mình ghi nhận đúng kết quả gửi bị lỗi ở khâu kết nối. Giờ bật lại Kafka để kiểm tra đường đi một lần nữa."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "evidence",
+        "refs": [
+          7
+        ],
+        "caption": "DH-003: lỗi chuẩn bị kết nối trong lượt thử này",
+        "phase_commands": [
+          "make kafka-stop",
+          "make order ORDER_ID=DH-003",
+          null
+        ],
+        "defer_results": true,
+        "starting_state": "broker_off",
+        "short_title": "Kafka dừng",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "recover",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Bật lại Kafka và kiểm tra bằng mã mới"
+      ],
+      "takeaway": "Khôi phục xong vẫn cần đối chiếu một lượt gửi và nhận.",
+      "beats": [
+        {
+          "text": "Mình bật lại Kafka và đợi nó sẵn sàng, vẫn giữ dữ liệu của môi trường vừa thử."
+        },
+        {
+          "text": "Tiếp theo, gửi một đơn mới mang mã DH-004. Mã mới giúp nhận ra kết quả của lần kiểm tra này."
+        },
+        {
+          "text": "Bên gửi ghi nhận thành công. Ứng dụng bếp cũng đọc được DH-004 với thông tin tương ứng."
+        },
+        {
+          "text": "Vậy đường đi đã hoạt động trở lại: thông tin vào được Kafka và consumer lấy được thông tin đó ra."
+        },
+        {
+          "text": "Chỉ thấy Kafka đang chạy là một dấu hiệu tốt, nhưng gửi và đọc được một đơn còn cho mình thêm kết quả thực tế."
+        },
+        {
+          "text": "Đây là cách kiểm tra từ đầu đến cuối mà bạn có thể dùng sau khi khởi động lại một phần của hệ thống."
+        },
+        {
+          "text": "Chọn một thông tin dễ nhận ra, cho nó đi qua luồng rồi xem kết quả ở nơi mình mong đợi."
+        },
+        {
+          "text": "Ở đây mình chọn mã đơn mới, thay vì nhìn thấy một dòng cũ rồi tưởng rằng hệ thống vừa xử lý thêm đơn."
+        },
+        {
+          "text": "Hai ứng dụng tự ghi log, nên mình đối chiếu mã và nội dung; khoảng cách giữa hai dòng không phải số đo thời gian nấu món."
+        },
+        {
+          "text": "Đến lúc này, mình đã có đủ ba lượt để đặt cạnh nhau: chạy bình thường, bếp nghỉ và Kafka nghỉ."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "evidence",
+        "refs": [
+          9,
+          10
+        ],
+        "caption": "Cùng môi trường được bật lại; đối chiếu DH-004",
+        "phase_commands": [
+          "make kafka-start",
+          "make order ORDER_ID=DH-004",
+          null
+        ],
+        "defer_results": true,
+        "starting_state": "recovering",
+        "short_title": "Thử lại",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "compare",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Nhìn ba tình huống cạnh nhau"
+      ],
+      "takeaway": "Cùng một mô hình, kết quả phụ thuộc bên nào đang hoạt động.",
+      "beats": [
+        {
+          "text": "Lượt đầu, cả Kafka và ứng dụng bếp cùng chạy. DH-001 gửi vào được và bên bếp đọc được."
+        },
+        {
+          "text": "Đường đi khi ấy liền mạch qua cả hai chặng. Nó giúp mình biết môi trường ban đầu đang hoạt động."
+        },
+        {
+          "text": "Sau đó mình thay đúng một điều: dừng consumer, còn Kafka giữ nguyên."
+        },
+        {
+          "text": "DH-002 vẫn gửi thành công. Đến lúc mở lại consumer, đúng mã ấy được đọc ra."
+        },
+        {
+          "text": "Kết quả này cho thấy trong điều kiện vừa thử, bên gửi và bên đọc không cần hoạt động đúng cùng một thời điểm."
+        },
+        {
+          "text": "Chỗ lưu ở giữa là phần nối hai thời điểm đó với nhau. Bếp nghỉ nhưng thông tin đã có nơi tiếp nhận."
+        },
+        {
+          "text": "Ở lượt tiếp theo, mình dừng Kafka và khởi chạy producer mới. DH-003 báo lỗi ở bước chuẩn bị kết nối."
+        },
+        {
+          "text": "Cùng là một lần tạm dừng, nhưng lần này phần bị dừng nằm ngay trên chặng producer đang cần hoàn tất."
+        },
+        {
+          "text": "Bật lại Kafka và gửi DH-004, hai đầu lại có kết quả tương ứng. Đường đi hoạt động trở lại."
+        },
+        {
+          "text": "Nếu chỉ nhớ một điều từ ba lượt, hãy nhớ nhìn từng bên theo vai trò của nó: ai gửi, ai giữ, ai đọc."
+        },
+        {
+          "text": "Cách nhìn đó giúp bạn dự đoán điều sẽ xảy ra trước khi chạy thử, rồi dùng kết quả để kiểm tra dự đoán của mình."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "comparison",
+        "refs": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "short_title": "Đổi một điều kiện",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "tradeoff",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Khi nào cách tổ chức này có ích?"
+      ],
+      "takeaway": "Lợi ích tách thời điểm đi kèm thêm trách nhiệm vận hành.",
+      "beats": [
+        {
+          "text": "Vậy khi nào cách tổ chức này đáng để cân nhắc? Khi bạn có lý do để tách việc gửi thông tin và việc đọc, xử lý nó."
+        },
+        {
+          "text": "Ví dụ, một phần của hệ thống cần nhận yêu cầu trong khi một phần phía sau có thể tạm nghỉ rồi quay lại."
+        },
+        {
+          "text": "Có nơi giữ dữ liệu ở giữa giúp hai bên bớt phụ thuộc vào việc phải mở đúng cùng lúc."
+        },
+        {
+          "text": "Nhưng mình cũng vừa thấy mặt còn lại: thêm Kafka là thêm một phần cần vận hành và theo dõi."
+        },
+        {
+          "text": "Ứng dụng vẫn phải biết đọc tới đâu, lỗi thì làm gì và một yêu cầu đọc lại có gây tác động lặp hay không."
+        },
+        {
+          "text": "Những câu hỏi ấy vẫn thuộc về thiết kế của hệ thống, kể cả khi Kafka đã nhận và lưu thông tin giúp mình."
+        },
+        {
+          "text": "Với một ứng dụng nhỏ chỉ cần xử lý một yêu cầu rồi trả kết quả ngay, trao đổi trực tiếp có thể dễ làm hơn."
+        },
+        {
+          "text": "Điều nên hỏi trước là mình cần tách hai thời điểm vì lý do gì, và bên đọc có thể chậm tới mức nào."
+        },
+        {
+          "text": "Rồi mới cân nhắc thời gian lưu dữ liệu, cách theo dõi lỗi và công sức duy trì thêm một thành phần."
+        },
+        {
+          "text": "Có một nhu cầu rõ ràng thì việc chọn Kafka mới có mục đích. Còn sơ đồ nhiều hộp hơn tự nó chưa làm ứng dụng tốt hơn."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "decision",
+        "items": [
+          {
+            "title": "Nhu cầu",
+            "detail": "Có cần tách thời điểm gửi và đọc?"
+          },
+          {
+            "title": "Dữ liệu",
+            "detail": "Có cần giữ lại để đọc theo nhu cầu?"
+          },
+          {
+            "title": "Trách nhiệm",
+            "detail": "Cấu hình, theo dõi, xử lý lỗi"
+          }
+        ],
+        "caption": "Câu hỏi để cân nhắc, không phải khuyến nghị cho mọi hệ thống",
+        "short_title": "Đổi lấy gì?",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "investigate",
+      "type": "explain",
+      "duration": 51,
+      "title": [
+        "Chưa thấy đơn: kiểm tra theo đường đi"
+      ],
+      "takeaway": "Tìm điểm gần nhất có bằng chứng, rồi đi tiếp.",
+      "beats": [
+        {
+          "text": "Giả sử bạn tự thử mà chưa thấy đơn xuất hiện ở phía bếp. Bắt đầu tìm ở đâu cho đỡ rối?"
+        },
+        {
+          "text": "Mình đi lại đúng đường của đơn, bắt đầu từ Kafka: nó đã sẵn sàng để nhận kết nối chưa?"
+        },
+        {
+          "text": "Nếu nơi ở giữa chưa hoạt động thì cần xử lý bước đó trước, rồi mới kiểm tra các bên còn lại."
+        },
+        {
+          "text": "Tiếp theo là producer. Tìm kết quả của mã đơn vừa gửi: đã thành công, đang chờ hay đã báo lỗi?"
+        },
+        {
+          "text": "Một ứng dụng vừa khởi động chưa đủ để nói đơn đã vào Kafka. Mình cần kết quả của thao tác gửi đó."
+        },
+        {
+          "text": "Sau cùng nhìn sang consumer: nó có đang hoạt động và đọc đúng topic của lượt thử không?"
+        },
+        {
+          "text": "Consumer cũng cần dùng đúng nhóm đọc đã chuẩn bị, để tiếp tục đúng luồng mình đang theo dõi."
+        },
+        {
+          "text": "Khi mở lại ứng dụng, cho nó thời gian kết nối rồi tìm đúng mã đơn mới, phân biệt với các dòng log cũ."
+        },
+        {
+          "text": "Mỗi lần chỉ chỉnh một chỗ và thử lại. Làm vậy sẽ dễ biết thay đổi nào giúp đường đi hoạt động trở lại."
+        },
+        {
+          "text": "Ba câu hỏi đủ để bắt đầu: Kafka sẵn sàng chưa, producer gửi được chưa, consumer đang đọc ở đâu?"
+        },
+        {
+          "text": "Đó cũng là cách dùng ba vai trò để tìm lỗi, thay vì nhìn cả hệ thống rồi đoán ngẫu nhiên một nguyên nhân."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "guide",
+        "items": [
+          {
+            "title": "Nhìn trạng thái",
+            "detail": "Kafka và ứng dụng nào đang chạy?"
+          },
+          {
+            "title": "Theo mã đơn",
+            "detail": "Tìm đúng mã của lượt thử"
+          },
+          {
+            "title": "Đọc kết quả",
+            "detail": "Đã gửi, đã đọc hay chỉ mới khởi động?"
+          }
+        ],
+        "caption": "Lệnh kiểm tra chi tiết ở hướng dẫn lab",
+        "short_title": "Kiểm tra đâu?",
+        "show_source": false
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "exercise",
+      "type": "explain",
+      "duration": 65,
+      "title": [
+        "Đến lượt bạn: thử một mã đơn mới"
+      ],
+      "takeaway": "Giữ Kafka và dữ liệu; chỉ dừng rồi mở lại consumer.",
+      "beats": [
+        {
+          "text": "Bây giờ đến lượt bạn dự đoán và kiểm tra. Hãy chọn một mã đơn mới, chẳng hạn DH-TU-LAM."
+        },
+        {
+          "text": "Bắt đầu khi Kafka đã sẵn sàng. Mình sẽ làm lại lượt chỉ dừng consumer, giữ Kafka và dữ liệu như cũ."
+        },
+        {
+          "text": "Dừng consumer trước, rồi gửi đúng một đơn bằng mã vừa chọn. Bạn chờ phía gửi ghi nhận kết quả."
+        },
+        {
+          "text": "Trong lúc bếp còn nghỉ, thử tự nói xem đơn đang ở đâu và phần việc nào vẫn chưa diễn ra."
+        },
+        {
+          "text": "Sau đó mở lại consumer và tìm đúng mã ấy. Nếu đọc được, bạn đã nối lại được hai thời điểm của lượt thử."
+        },
+        {
+          "text": "Cần nhớ cả thứ tự: bếp dừng trước khi đơn được gửi, và chỉ mở lại sau khi phía gửi đã có kết quả."
+        },
+        {
+          "text": "Nhìn thấy một đơn cũ chưa trả lời được câu hỏi này. Vì vậy mã mới là cách đơn giản để tự kiểm tra."
+        },
+        {
+          "text": "Bạn có thể ghi lại bốn mốc: dừng bếp, gửi đơn, mở bếp, đọc được mã đơn vừa gửi."
+        },
+        {
+          "text": "Rồi thử giải thích kết quả bằng lời của mình, như đang kể cho một người chưa biết Kafka."
+        },
+        {
+          "text": "Ai đã nhận thông tin lúc bếp nghỉ? Vì sao producer vẫn hoàn thành chặng gửi? Bếp quay lại thì lấy đơn ở đâu?"
+        },
+        {
+          "text": "Trả lời được ba câu đó là bạn đã nắm được vai trò ở giữa của Kafka qua một tình huống cụ thể."
+        },
+        {
+          "text": "Khi thử xong và đã lưu kết quả, mới dọn môi trường của bài. Lệnh dọn sẽ xóa cả dữ liệu riêng của lượt thực hành."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "exercise",
+        "items": [
+          {
+            "title": "Dừng consumer",
+            "detail": "Kafka và dữ liệu vẫn giữ nguyên"
+          },
+          {
+            "title": "Gửi mã mới",
+            "detail": "Chỉ gửi một lần để dễ đối chiếu"
+          },
+          {
+            "title": "Mở lại và tìm",
+            "detail": "Đúng mã vừa gửi trong lượt thử"
+          }
+        ],
+        "phase_commands": [
+          "make consumer-stop",
+          "make order ORDER_ID=DH-TU-LAM",
+          "make consumer"
+        ],
+        "show_source": false,
+        "short_title": "Đến lượt bạn"
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    },
+    {
+      "id": "recap",
+      "type": "explain",
+      "duration": 35,
+      "title": [
+        "Nhớ gửi, lưu, đọc — rồi đi sâu hơn"
+      ],
+      "takeaway": "Hiểu đường đi trước khi học cấu trúc bên trong.",
+      "beats": [
+        {
+          "text": "Producer tạo và gửi thông tin. Broker Kafka nhận và lưu. Consumer kết nối vào để đọc."
+        },
+        {
+          "text": "Ba vai trò ấy giúp mình nhìn một luồng dữ liệu thành từng chặng rõ ràng."
+        },
+        {
+          "text": "DH-002 cho thấy bên đọc có thể tạm nghỉ trong lúc bên gửi vẫn đưa được thông tin vào Kafka đang chạy."
+        },
+        {
+          "text": "Khi consumer quay lại và đơn vẫn còn được giữ, nó đọc được thông tin đã gửi trước đó."
+        },
+        {
+          "text": "Còn dừng Kafka đã cho kết quả khác: producer mới của lượt DH-003 lỗi ngay khi chuẩn bị kết nối."
+        },
+        {
+          "text": "Vậy câu hỏi hữu ích không chỉ là hệ thống có chạy hay không, mà là chặng nào đang chạy và chặng nào đang chờ."
+        },
+        {
+          "text": "Bài tiếp theo, mình sẽ mở kỹ hơn mẩu dữ liệu này: topic, partition và offset giúp Kafka sắp xếp và theo dõi nó ra sao."
+        },
+        {
+          "text": "Bạn thử tự vẽ lại đường đi của đơn qua ba bên. Sau đó che một bên đi và dự đoán chặng nào sẽ bị gián đoạn."
+        }
+      ],
+      "visual": {
+        "kind": "explainer",
+        "layout": "journey",
+        "order": "DH-001",
+        "broker_on": true,
+        "consumer_on": true,
+        "show_source": false,
+        "caption": "Bài 02: record · topic · partition · offset",
+        "short_title": "Gửi · Lưu · Đọc"
+      },
+      "direction": "Hình đổi theo ý đang được kể; lời tập trung vào đơn hàng và hành động, không giải thích hậu trường sản xuất."
+    }
+  ],
+  "selection": "B được chọn 2/4 phiếu; A và C mỗi bản 1 phiếu."
+}

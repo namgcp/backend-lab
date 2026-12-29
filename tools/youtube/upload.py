@@ -27,7 +27,13 @@ def metadata(n, config):
     text = data["description"]
     if config["source_url"]:
         first, _, rest = text.partition("\n\n")
-        text = f"{first}\n\nCode chạy thật trong video: {config['source_url']}/tree/kafka-{n:02}/series/kafka/{data['lab']}\n\n{rest}"
+        long = folder.parents[1].name == "longform"
+        where = f"kafka-long-{n:02}/series/kafka/longform" if long else f"kafka-{n:02}/series/kafka"
+        text = f"{first}\n\nCode chạy thật trong video: {config['source_url']}/tree/{where}/{data['lab']}\n\n{rest}"
+    timeline = folder / "artifacts" / "timeline.json"
+    if data.get("chapters") and timeline.is_file():
+        rows = [f"{int(s['start']) // 60:02}:{int(s['start']) % 60:02} {s['visual']['short_title']}" for s in json.loads(timeline.read_text())["scenes"]]
+        text = text.replace("{chapters}", "\n".join(rows))
     flow.need(0 < len(data["title"]) <= 100, "Tiêu đề YouTube phải từ 1 đến 100 ký tự")
     flow.need(len(text.encode()) <= 5000 and not set("<>") & set(data["title"] + text), "Mô tả quá dài hoặc có ký tự < >")
     return {"snippet": {"title": data["title"], "description": text, "tags": data["tags"], "categoryId": config["category_id"], "defaultLanguage": "vi", "defaultAudioLanguage": "vi"},

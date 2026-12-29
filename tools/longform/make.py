@@ -5,6 +5,7 @@ import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+import diner
 import explainer
 import minimal
 
@@ -25,7 +26,7 @@ def load(root):
     require(720 <= sum(s["duration"] for s in story["scenes"]) <= 1080, "Thời lượng dự kiến phải trong 12–18 phút")
     require(len({s["id"] for s in story["scenes"]}) == len(story["scenes"]), "ID cảnh phải duy nhất")
     evidence = json.loads((root / "evidence.json").read_text())
-    if story.get("visual_style") in ("explainer-v2", "motion-v3"):
+    if story.get("visual_style") in ("explainer-v2", "motion-v3", "diner-v1"):
         require(story.get("presentation", {}).get("show_source_code") is False, "Video chia sẻ không nhúng source")
         for scene in story["scenes"]:
             require(scene["visual"]["kind"] == "explainer" and "source" not in scene["visual"], "Không đưa code vào hình giải thích")
@@ -90,19 +91,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_dir", type=Path)
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--sample", type=int, metavar="N", help="Chỉ dựng N cảnh đầu có giọng vào artifacts/sample để nghe thử")
     args = parser.parse_args()
     root = args.video_dir.resolve()
     story = load(root)
     if not args.preview:
         import produce
-        produce.build(root, story)
+        produce.build(root, story, args.sample)
         return
     evidence = json.loads((root / "evidence.json").read_text())
     out = root / "artifacts" / "preview"
     out.mkdir(parents=True, exist_ok=True)
     thumbs = []
+    for old in out.glob("*.png"):
+        old.unlink()
+    lunch = diner.Lunch(evidence["events"]) if story.get("visual_style") == "diner-v1" else None
     for i, scene in enumerate(story["scenes"], 1):
-        if story.get("visual_style") == "motion-v3":
+        if story.get("visual_style") == "diner-v1":
+            for phase, u in enumerate((.2, .55, 1)):
+                diner.draw(scene, u, lunch).save(out/f"{i:02}-{scene['id']}-phase-{phase+1}.png")
+            im = diner.draw(scene, scene["visual"].get("cover", diner.COVER.get(scene["visual"]["layout"], 1)), lunch)
+        elif story.get("visual_style") == "motion-v3":
             for phase in range(3):
                 minimal.render(story,scene,i,evidence,phase)[0].save(out/f"{i:02}-{scene['id']}-phase-{phase+1}.png")
             im, _ = minimal.render(story,scene,i,evidence,1)

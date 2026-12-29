@@ -1,0 +1,97 @@
+{
+  "episode": 1,
+  "format": "longform-16:9",
+  "revision": 5,
+  "candidate_folder": "01/v5",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "user_feedback": "nội dung nó làm dở quá bạn thử làm giúp tôi; nói không tự nhiên cứ dính tới source code",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "19 đơn biến mất, tự chế cuốn sổ rồi nhận ra đó là Kafka",
+        "B": "Ứng dụng viết buổi chiều vẫn biết chuyện buổi trưa",
+        "C": "Người hoài nghi: gọi API là xong, cần gì Kafka?"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "C",
+        "nguoi_luot": "B",
+        "bien_tap": "B"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 7.8,
+          "ky_su": 7.5,
+          "nguoi_luot": 7.6,
+          "bien_tap": 7.0
+        },
+        "B": {
+          "nguoi_moi": 7.3,
+          "ky_su": 8.5,
+          "nguoi_luot": 8.1,
+          "bien_tap": 7.5
+        },
+        "C": {
+          "nguoi_moi": 6.6,
+          "ky_su": 9,
+          "nguoi_luot": 6.4,
+          "bien_tap": 6.5
+        }
+      },
+      "selected": "B",
+      "must_fix": [
+        "Nói rõ có hai buổi trưa: buổi gọi thẳng và buổi có Kafka",
+        "Bỏ câu “lỗi ngay” khi tắt Kafka, vì thí nghiệm không chứng minh điều đó",
+        "Sửa mốc đo của ứng dụng thống kê: dưới một phần mười giây là thời gian đọc, không tính khởi động",
+        "Gọi tên consumer sớm, không dồn thuật ngữ",
+        "Đổi các câu dịch, ẩn dụ lẫn lộn (cả làng, tiếng gió, lỗ thủng)"
+      ]
+    },
+    {
+      "round": 2,
+      "scores": {
+        "nguoi_moi": 8.2,
+        "ky_su": 9,
+        "nguoi_luot": 8.5,
+        "bien_tap": 8.4
+      },
+      "must_fix": [
+        "Cảnh 14 nhồi năm ý: tách chuyện đếm sai thành cảnh riêng",
+        "Hình cảnh 11 ghi “trống” làm người xem tưởng Kafka xóa đơn sau khi đọc",
+        "Hình cảnh 7: dải đánh dấu chạy trong lúc bếp tắt",
+        "Hình cảnh 16: các máy chép từ bản chính, không chép nối đuôi",
+        "Bảy câu nghe gượng hoặc dễ hiểu nhầm"
+      ]
+    },
+    {
+      "round": 3,
+      "scores": {
+        "nguoi_moi": 8.7,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.8,
+        "bien_tap": 8.8
+      },
+      "must_fix": [
+        "Cảnh 9: bỏ câu giải thích chen ngang đoạn hồi hộp",
+        "Cảnh 13: trả lời câu đố xong mới đặt tên topic"
+      ]
+    },
+    {
+      "round": 4,
+      "script_sha": "f21ca11a7bede06c9e98f0490320758b9a3f63ddd3903b4a0228c6bbed33e824",
+      "scores": {
+        "nguoi_moi": 8.8,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.9,
+        "bien_tap": 9.0
+      },
+      "must_fix": [],
+      "open_suggestions": [
+        "Chưa nghe giọng đọc thử: producer, consumer, broker, offset, topic là các từ cần nghe kỹ khi dựng",
+        "Cảnh 12 có hai lời dặn liền nhau, nhịp chùng nhẹ",
+        "Hình mới là khung tĩnh trích từ chuyển động, chưa xem được cả đoạn"
+      ]
+    }
+  ]
+}
