@@ -69,6 +69,24 @@ def script_sha(n):
     """
     s = json.loads((video_dir(n) / "story.json").read_text())
     script = [s["title"]] + [[c["type"], c["title"], [[b["text"], b.get("subtitle", b["text"])] for b in c["beats"]]] for c in s["scenes"]]
+    if s.get("format") == "longform-16:9":
+        script.append([[c.get("commands", []), c["visual"], c.get("diagnostic_indices", [])] for c in s["scenes"]])
+        evidence_path = video_dir(n) / "evidence.json"
+        inputs = {"evidence.json": file_sha(evidence_path)}
+        evidence = json.loads(evidence_path.read_text())
+        if s.get("lab"):
+            need(evidence.get("passed") and evidence.get("cleanup") == "make down completed", "Lab chưa đạt hoặc chưa dọn môi trường")
+            for name, expected in evidence["source_sha256"].items():
+                path = (video_dir(n) / s["lab"] / name).resolve()
+                need(path.is_relative_to(REPO.resolve()), "Source bằng chứng nằm ngoài repo")
+                actual = file_sha(path)
+                need(actual == expected, f"Source đã đổi sau khi chạy lab: {name}; chạy lại trước khi gửi duyệt")
+                inputs[str(path.relative_to(REPO.resolve()))] = actual
+        for c in s["scenes"]:
+            if c["visual"]["kind"] == "code":
+                path = (video_dir(n) / c["visual"]["source"]).resolve()
+                inputs[str(path.relative_to(REPO.resolve()))] = file_sha(path)
+        script.append(inputs)
     return hashlib.sha256(json.dumps(script, ensure_ascii=False).encode()).hexdigest()
 
 

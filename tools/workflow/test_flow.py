@@ -98,6 +98,25 @@ class Gates(unittest.TestCase):
         self.plan["master_plan_approval"]["approved_episodes"] = [2, 11]
         self.refused(flow.content_ready)
 
+    def test_longform_approval_binds_commands_source_and_evidence(self):
+        path = self.video / "story.json"
+        story = json.loads(path.read_text())
+        story["format"] = "longform-16:9"
+        story["scenes"][0]["visual"] = {"kind": "code", "source": "Example.java", "start_line": 1, "end_line": 1}
+        path.write_text(json.dumps(story))
+        (self.video / "Example.java").write_text("class Example {}")
+        (self.video / "evidence.json").write_text("{}")
+        previous = flow.script_sha(1)
+        story["scenes"][0]["commands"] = ["make order ORDER_ID=DH-001"]
+        path.write_text(json.dumps(story))
+        changed = flow.script_sha(1)
+        self.assertNotEqual(previous, changed)
+        (self.video / "Example.java").write_text("class Changed {}")
+        source_changed = flow.script_sha(1)
+        self.assertNotEqual(changed, source_changed)
+        (self.video / "evidence.json").write_text('{"run":"another"}')
+        self.assertNotEqual(source_changed, flow.script_sha(1))
+
     def proposal(self):
         self.plan.update(version=3, status="old_plan")
         data = {"version": 4, "format": {"restart_episode": 1, "target_seconds": 900, "range_seconds": [720, 1080]},
