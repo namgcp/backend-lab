@@ -91,10 +91,12 @@ def main():
     parser.add_argument("video_dir", type=Path)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
-    if not args.preview:
-        parser.error("Bộ dựng bài dài hiện chỉ có --preview; chưa tạo giọng hoặc MP4")
     root = args.video_dir.resolve()
     story = load(root)
+    if not args.preview:
+        import produce
+        produce.build(root, story)
+        return
     evidence = json.loads((root / "evidence.json").read_text())
     out = root / "artifacts" / "preview"
     out.mkdir(parents=True, exist_ok=True)
