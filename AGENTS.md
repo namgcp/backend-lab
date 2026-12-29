@@ -22,6 +22,7 @@ Rồi đọc [WORKFLOW.md](WORKFLOW.md) và làm đúng bước `status` nêu. `
 7. Không đổi video hay danh sách phát sang công khai nếu người dùng chưa nói rõ.
 8. Container không thuộc `kafka-series-…` là của dự án khác, không đụng tới. Chạy xong thí nghiệm thì `make down`.
 9. Mỗi lúc chỉ một AI sửa repo này. Thấy thay đổi chưa commit không phải của mình thì hỏi trước.
+10. **Source bài học chỉ dùng Java/Spring.** Người dùng yêu cầu: “Source code sử dụng spring nhé. Đừng dùng ngôn ngữ khác”. Source ứng dụng, test, bộ tạo tải và gây lỗi minh họa cho bài dài dùng Java, Spring Boot và Spring for Apache Kafka. Không đưa ngôn ngữ lập trình khác vào source bài mới. Các lab cũ chỉ là tư liệu; phải viết và chạy lại bản Spring để lấy bằng chứng. Ghim JDK, Spring Boot, Spring Kafka, kafka-clients và broker sau khi xác minh tương thích. Phân biệt config Kafka Java client với Spring listener container; không bê mặc định hay cơ chế client cũ sang.
 
 ## Việc cần công cụ riêng
 

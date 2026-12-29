@@ -4,6 +4,8 @@
 
 Người dùng yêu cầu bỏ định dạng Shorts và làm lại từ tập 01. `series/kafka/LONGFORM-PLAN.json` là đề xuất lộ trình v4: 24 bài gộp đủ 45 chủ đề cũ, mục tiêu 15 phút (khoảng 12–18 phút), hình ngang 16:9. Chưa có lời duyệt cho số bài, cách gộp, khung hình hoặc nội dung mới. Trang HTML duy nhất hiển thị đề xuất và cấu trúc dự kiến của bài 01, kèm tư liệu ngắn cũ.
 
+Source bài học đã được người dùng yêu cầu dùng Spring, không dùng ngôn ngữ lập trình khác: Java, Spring Boot, Spring for Apache Kafka, Maven và test Java. Ứng dụng gửi dùng `KafkaTemplate`, nhận dùng `@KafkaListener`; các bài commit/retry phải làm rõ vai trò của listener container, `AckMode`, error handler và Kafka Java client. Kiểm tra phiên bản thực tế và BOM Spring Boot khi triển khai; không lấy mặc định, số đo hoặc log từ client cũ làm bằng chứng cho Spring.
+
 Yêu cầu đã ghi bằng `flow.py format-propose PROPOSAL "nguyên văn yêu cầu" "nguyên văn lựa chọn làm lại"`. Lệnh chỉ ghi nhận đề xuất, không tự duyệt hay xóa trạng thái cũ. Khi đang chuyển, `status` yêu cầu duyệt lộ trình và chặn sản xuất/đăng theo lời duyệt bản ngắn. Bản v3 và các MP4 cũ được giữ nguyên. Lần sau cần xử lý góp ý hoặc lời duyệt đúng lộ trình v4 trước, rồi mới triển khai vùng sản xuất mới, viết kịch bản và dựng bài 01.
 
 Bộ dựng `tools/shorts/` hiện chỉ dành cho tư liệu ngắn, không dùng nó để kéo dài thành bài 15 phút. Bộ dựng bài dài cần hỗ trợ code/terminal và sơ đồ ngang, timeline theo chương, mã hóa từng đoạn để có thể dựng lại phần sửa. Giữ giọng Hải Đăng; không tự thêm nhạc. Nội dung mới vẫn qua ít nhất ba kịch bản và bốn agent độc lập. Góc `nguoi_luot` đổi thành người học video dài, xem nhịp học, điểm bỏ dở và khả năng làm theo; các điểm đã chấm cho bản ngắn là lịch sử.

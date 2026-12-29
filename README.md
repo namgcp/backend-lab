@@ -6,6 +6,8 @@ Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Đang chuyển sa
 
 **Đề xuất master plan v4 đang chờ duyệt.** [Quy trình sản xuất](WORKFLOW.md): duyệt lộ trình mới → soạn và chấm nhiều bản → người dùng duyệt nội dung → dựng → người dùng duyệt video → đăng YouTube riêng tư. Các lời duyệt v3 chỉ thuộc định dạng ngắn cũ.
 
+**Source bài dài dùng Java + Spring Boot + Spring for Apache Kafka**, build bằng Maven; toàn bộ ứng dụng, test và công cụ minh họa dùng Java/Spring. Các lab cũ được giữ làm tư liệu, cần triển khai và chạy lại bằng Spring trước khi lấy log cho video mới.
+
 Source được cập nhật theo từng tập. Mỗi tập đã phát hành gắn với commit/tag cố định; repo có mục lục dẫn tới video, còn metadata video dẫn tới đúng source. Xem [quy trình cập nhật repo và gắn link YouTube](series/kafka/SOURCE-WORKFLOW.md).
 
 [Phân tích hành trình người xem và đề xuất triển khai](series/kafka/AUDIENCE-STRATEGY.md) bổ sung cách người xem gặp một tập bất kỳ, học theo playlist và chuyển sang chạy source. Đây là giả thuyết cần kiểm chứng bằng phản hồi/Analytics sau khi phát hành.

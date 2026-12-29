@@ -1,6 +1,20 @@
 {
   "version": 4,
   "title": "Kafka từ cơ bản đến vận hành — bài học khoảng 15 phút",
+  "stack": {
+    "language": "Java",
+    "framework": "Spring Boot",
+    "kafka_library": "Spring for Apache Kafka",
+    "build": "Maven",
+    "tests": "Java, JUnit và Spring Boot Test",
+    "producer": "KafkaTemplate",
+    "consumer": "@KafkaListener và listener container",
+    "configuration": "application.yml và cấu hình Spring; giải thích riêng thuộc tính Kafka client, listener container, broker và topic",
+    "database": "Spring Data JPA khi tới phần database; phân biệt transaction database với transaction Kafka",
+    "version_policy": "Chốt và ghim JDK, Spring Boot, Spring Kafka, kafka-clients và Kafka broker sau khi xác minh tương thích và chạy lab. Ưu tiên bộ dependency do Spring Boot quản lý; không suy ra phiên bản client từ phiên bản broker.",
+    "scope": "Toàn bộ source ứng dụng, test, công cụ tạo tải và gây lỗi minh họa cho bài dài dùng Java/Spring. Không dùng ngôn ngữ lập trình khác trong source bài học mới.",
+    "user_statement": "Source code sử dụng spring nhé. Đừng dùng ngôn ngữ khác"
+  },
   "format": {
     "target_seconds": 900,
     "range_seconds": [720, 1080],
@@ -12,6 +26,7 @@
   },
   "principles": [
     "24 bài là đề xuất gộp 45 chủ đề cũ, khoảng 6 giờ học ở mức 15 phút mỗi bài. Số bài và khung hình ngang đang chờ bạn duyệt cùng lộ trình.",
+    "Source bài dài dùng Java, Spring Boot và Spring for Apache Kafka theo yêu cầu của bạn. Các lab cũ chỉ làm tư liệu thiết kế; cần viết và chạy lại bản Spring để lấy log, số đo và kiểm tra tương ứng.",
     "Người học thấy đủ lệnh, cấu hình cần sửa và cách đọc kết quả để làm lại thí nghiệm. Giữ thao tác có ý nghĩa; cắt thời gian chờ và ghi rõ đoạn đã rút gọn.",
     "Mỗi bài có mục tiêu, kiến thức cần biết, phần giải thích, thí nghiệm chính, một lỗi hoặc biến thể và bài tự làm có tiêu chí kiểm tra.",
     "Sơ đồ giải thích luồng và trạng thái; terminal, code và biểu đồ chiếm phần chính khi thực hành. Có chương để tìm lại từng phần, phụ đề và liên kết source đúng phiên bản.",
@@ -34,7 +49,7 @@
       "number": 1, "chapter": 1, "title": "Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối",
       "legacy_episodes": [1, 2, 3], "prerequisites": [],
       "objective": "Tự bật Kafka local, gửi và nhận một đơn; gọi đúng tên producer, broker, consumer và giải thích điều quan sát được khi consumer tắt.",
-      "experiment": "Dựng môi trường, chạy bên nhận và bên gửi, đối chiếu mã đơn; tắt bên nhận trước khi gửi thêm đơn rồi mở lại. Có một lượt gửi khi broker dừng để phân biệt hai loại lỗi.",
+      "experiment": "Dựng môi trường và hai ứng dụng Spring Boot: bên gửi dùng KafkaTemplate, bên nhận dùng @KafkaListener. Đối chiếu mã đơn; tắt bên nhận trước khi gửi thêm đơn rồi mở lại. Có một lượt gửi khi broker dừng để phân biệt hai loại lỗi.",
       "limit": "Một broker local; thí nghiệm consumer tắt không chứng minh chịu lỗi broker hoặc bảo đảm không mất dữ liệu trong mọi tình huống."
     },
     {
@@ -62,35 +77,35 @@
       "number": 5, "chapter": 2, "title": "Đọc cấu hình Kafka: đặt ở đâu và giá trị nào có hiệu lực?",
       "legacy_episodes": [12], "prerequisites": [1, 2, 4],
       "objective": "Tách cấu hình broker, topic, producer, consumer; tìm đúng nguồn giá trị và kiểm tra giá trị có hiệu lực.",
-      "experiment": "Sửa một cấu hình tại đúng và sai nơi, đối chiếu công cụ mô tả và log; theo dấu địa chỉ client nhận lại khi kết nối từ host và container.",
-      "limit": "Dùng đúng client và phiên bản đã ghim; không chép mặc định Java sang Python/librdkafka."
+      "experiment": "Theo dấu cấu hình application.yml qua Spring Boot tới Kafka client hoặc listener container; sửa một giá trị tại đúng và sai nơi, đối chiếu giá trị có hiệu lực. Tách cấu hình broker/topic và địa chỉ host/container.",
+      "limit": "Dùng đúng phiên bản Spring Boot, Spring Kafka và Kafka Java client đã ghim; tách mặc định client với giá trị Spring thiết lập, kiểm tra trên lab trước khi kết luận."
     },
     {
       "number": 6, "chapter": 2, "title": "Consumer đọc tiếp từ đâu? Commit offset, auto commit và reset",
       "legacy_episodes": [13, 14, 15], "prerequisites": [4, 5],
       "objective": "Phân biệt vị trí đang đọc, vị trí đã lưu và trường hợp dùng auto.offset.reset.",
-      "experiment": "Đọc một dãy record, lưu offset rồi khởi động lại; so nhóm mới và nhóm đã có offset; đổi auto commit và auto offset store với điểm dừng xác định.",
-      "limit": "Không đồng nhất commit với xử lý nghiệp vụ thành công; trình bày theo hành vi thực tế của client đã chọn."
+      "experiment": "Dùng @KafkaListener đọc một dãy record, khởi động lại và so nhóm mới với nhóm đã có offset; đối chiếu enable.auto.commit của Kafka client với AckMode và acknowledgment của Spring container ở các điểm dừng xác định.",
+      "limit": "Không đồng nhất commit với xử lý nghiệp vụ thành công; không đem cơ chế auto offset store của client cũ sang Spring. Ghi rõ AckMode, loại listener, error handler và cấu hình có hiệu lực."
     },
     {
       "number": 7, "chapter": 2, "title": "Consumer đổi người: rebalance và xử lý quá lâu",
       "legacy_episodes": [16, 17], "prerequisites": [4, 5, 6],
       "objective": "Đọc được timeline phân công partition và liên hệ thời gian xử lý với vòng poll.",
-      "experiment": "Thêm, rút consumer rồi làm một lượt xử lý lâu hơn giới hạn đã đặt; ghi callback, khoảng dừng và ai nhận partition.",
+      "experiment": "Thêm, rút instance Spring Boot, rồi đổi concurrency của listener container; làm một lượt xử lý lâu hơn giới hạn đã đặt, ghi sự kiện rebalance, khoảng dừng và phân công partition.",
       "limit": "Ghi rõ group protocol và assignor; không suy rộng số đo gián đoạn sang cụm khác."
     },
     {
       "number": 8, "chapter": 2, "title": "Consumer crash và backlog: chỗ nào mất, chỗ nào lặp?",
       "legacy_episodes": [18, 19], "prerequisites": [6, 7],
       "objective": "Chỉ ra cửa sổ lỗi giữa đọc, xử lý, commit; dùng lag để mô tả tồn đọng và thử cách khôi phục.",
-      "experiment": "Kill tại các mốc trước và sau xử lý, đối chiếu đầu ra; tạo backlog có kiểm soát rồi tăng consumer và thử nút thắt xử lý chậm.",
+      "experiment": "Dùng điểm gây lỗi trong listener Java để kill trước và sau xử lý, đối chiếu đầu ra; tạo backlog bằng ứng dụng Spring rồi tăng consumer và thử nút thắt xử lý chậm.",
       "limit": "Lag không phải độ trễ nghiệp vụ đầy đủ; thêm consumer không mặc nhiên giải quyết mọi nút thắt."
     },
     {
       "number": 9, "chapter": 3, "title": "Gửi dữ liệu khi mạng lỗi: retry, timeout và xác nhận gửi",
       "legacy_episodes": [20], "prerequisites": [5, 6],
-      "objective": "Phân biệt ứng dụng gọi gửi, dữ liệu vào hàng đợi và kết quả delivery callback.",
-      "experiment": "Ngắt kết nối ngắn và dài hơn giới hạn đã đặt, theo dõi từng mã record, lỗi hàng đợi và kết quả cuối cùng.",
+      "objective": "Phân biệt lời gọi KafkaTemplate.send với kết quả hoàn tất CompletableFuture thành công hoặc lỗi.",
+      "experiment": "Ngắt kết nối ngắn và dài hơn giới hạn đã đặt; theo dõi từng mã record và kết quả future của KafkaTemplate, phân biệt lỗi ném tại lời gọi với lỗi hoàn tất bất đồng bộ.",
       "limit": "Không coi gọi send thành công là broker đã lưu; kết luận phải gắn với acks và cấu hình của lần chạy."
     },
     {
@@ -125,7 +140,7 @@
       "number": 14, "chapter": 4, "title": "Khi nào được báo gửi thành công? acks và min ISR",
       "legacy_episodes": [27, 28], "prerequisites": [9, 13],
       "objective": "Giải thích điều kiện xác nhận và từ chối ghi theo cấu hình cùng trạng thái replica.",
-      "experiment": "Lập ma trận acks, min.insync.replicas và số replica khả dụng; dừng từng bên, ghi delivery callback và metadata cùng thời điểm.",
+      "experiment": "Lập ma trận acks, min.insync.replicas và số replica khả dụng; dừng từng bên, ghi kết quả future của KafkaTemplate và metadata cùng thời điểm.",
       "limit": "Không diễn giải acks=all thành luôn chờ tất cả broker trong cụm; không hứa mất hoặc không mất nếu chưa có bằng chứng phù hợp."
     },
     {
@@ -139,7 +154,7 @@
       "number": 16, "chapter": 5, "title": "Vì sao trừ tiền hai lần? Sửa bằng khóa nghiệp vụ và DB transaction",
       "legacy_episodes": [31, 32], "prerequisites": [6, 8, 15],
       "objective": "Tái hiện tác động nghiệp vụ lặp và kiểm chứng cách chống lặp trong cùng transaction database.",
-      "experiment": "Chạy lại POC ví điện tử trên baseline được xác minh; kill sau ghi DB trước commit offset, rồi so bản sửa; thử gửi cùng khóa ở offset khác.",
+      "experiment": "Viết lại POC ví điện tử bằng Spring Boot, Spring Data JPA và listener Kafka; kill sau ghi DB trước commit offset, rồi so bản sửa có khóa nghiệp vụ trong DB transaction. Thử gửi cùng khóa ở offset khác.",
       "limit": "Khóa Kafka và khóa nghiệp vụ có vai trò khác nhau; các kết luận về cạnh tranh cần test đồng thời thật."
     },
     {
@@ -153,28 +168,28 @@
       "number": 18, "chapter": 5, "title": "Kafka transaction giải quyết tới đâu?",
       "legacy_episodes": [34], "prerequisites": [6, 8, 15, 17],
       "objective": "Phân biệt phạm vi read-process-write trong Kafka với thao tác bên ngoài Kafka.",
-      "experiment": "Ghi nhiều đầu ra và offset trong transaction rồi commit hoặc abort; so hai isolation level, thêm ghi DB để đối chiếu phạm vi.",
+      "experiment": "Cấu hình transaction trong Spring Kafka, chỉ rõ transaction manager đang dùng; ghi nhiều đầu ra và offset rồi commit hoặc abort. So hai isolation level và thêm ghi DB để đối chiếu phạm vi.",
       "limit": "Không hứa exactly-once cho email, HTTP hoặc database chỉ vì bật Kafka transaction."
     },
     {
       "number": 19, "chapter": 5, "title": "Transactional outbox: làm đúng cả lúc relay chết",
       "legacy_episodes": [35, 36], "prerequisites": [16, 17, 18],
       "objective": "Lưu nghiệp vụ và ý định phát cùng DB transaction, nhận ra cửa sổ gửi lặp ở relay.",
-      "experiment": "Crash trước và sau commit DB; crash relay sau gửi nhưng trước đánh dấu; đối chiếu outbox, topic và consumer chống lặp.",
+      "experiment": "Ứng dụng Spring ghi nghiệp vụ và outbox trong một DB transaction; relay Spring dùng KafkaTemplate. Crash trước/sau commit DB và sau gửi nhưng trước đánh dấu; đối chiếu outbox, topic và consumer chống lặp.",
       "limit": "Outbox không tự loại bỏ mọi sự kiện lặp; chỉ kết luận về bản relay đã triển khai và kiểm chứng."
     },
     {
       "number": 20, "chapter": 5, "title": "Đổi schema khi consumer cũ vẫn đang chạy",
       "legacy_episodes": [37], "prerequisites": [2, 8, 19],
       "objective": "Lập ma trận producer mới/cũ và consumer mới/cũ, chọn thứ tự triển khai có kiểm chứng.",
-      "experiment": "Thêm, bỏ, đổi trường trong dữ liệu mẫu; cho hai bản consumer đọc đồng thời và phát lại dữ liệu lịch sử.",
+      "experiment": "Thêm, bỏ, đổi trường trong DTO Java và cấu hình serialization/deserialization; cho hai bản ứng dụng Spring đọc đồng thời và phát lại dữ liệu lịch sử.",
       "limit": "Phân biệt tương thích cấu trúc với tương thích ý nghĩa nghiệp vụ; không suy một ví dụ JSON ra mọi hệ thống schema."
     },
     {
       "number": 21, "chapter": 5, "title": "Xử lý record lỗi: retry, dead-letter và đưa trở lại luồng",
       "legacy_episodes": [38, 39, 40], "prerequisites": [3, 7, 8, 16, 20],
       "objective": "Theo dấu một record qua thử lại, cách ly, sửa nguyên nhân và phát lại có giới hạn.",
-      "experiment": "Gây lỗi tạm thời và lỗi dữ liệu, giới hạn lượt retry; lưu ngữ cảnh DLT, sửa lỗi rồi replay một lô nhỏ có chống lặp và điều kiện dừng.",
+      "experiment": "Gây lỗi trong listener Spring; cấu hình DefaultErrorHandler và DeadLetterPublishingRecoverer cho luồng không transaction, giới hạn retry và lưu ngữ cảnh DLT. Sửa lỗi rồi dùng ứng dụng Java/Spring replay một lô nhỏ có chống lặp và điều kiện dừng.",
       "limit": "Nêu tác động của retry tới thứ tự; DLT không tự làm nghiệp vụ thành công và replay có thể tạo tác động lặp."
     },
     {
@@ -202,15 +217,20 @@
   "episode_one": {
     "title": "Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối",
     "status": "Đề cương để duyệt hướng làm; chưa phải kịch bản lời đọc",
-    "requirements": "Biết chạy lệnh terminal và đọc Python cơ bản; cần Docker, Git và môi trường Python theo hướng dẫn repo. Kiểm tra phiên bản và khả năng chạy lại trước khi chốt kịch bản.",
+    "requirements": "Biết Java cơ bản và cách chạy ứng dụng Spring Boot; cần JDK, Maven Wrapper, Docker và Git. Mã nguồn bài học chỉ dùng Java/Spring. Kiểm tra, ghim phiên bản và chạy lại lab trước khi chốt kịch bản.",
     "sections": [
       {"start": 0, "end": 60, "title": "Bài toán và kết quả sẽ tự làm được", "content": "Đặt câu hỏi: bên bếp tắt thì đơn đi đâu? Cho xem luồng mẫu và nói rõ sản phẩm cuối bài.", "visual": "Demo ngắn từ lần chạy thật, rồi sơ đồ ba bên."},
       {"start": 60, "end": 210, "title": "Mô hình producer, Kafka và consumer", "content": "Đi theo một mã đơn; phân biệt chương trình đặt món, nơi nhận/lưu và chương trình bếp. Giới thiệu đủ thuật ngữ cần dùng trong bài.", "visual": "Sơ đồ ngang, nhấn từng thành phần theo lời giải thích."},
-      {"start": 210, "end": 390, "title": "Dựng môi trường local và kiểm tra đã sẵn sàng", "content": "Mở đúng thư mục lab, giải thích phần cần biết trong compose, chạy lệnh bật và kiểm tra trạng thái. Chỉ ra địa chỉ host/container ở mức cần cho bài.", "visual": "Terminal và cấu hình thật, phóng phần đang thao tác; ghi rõ thời gian chờ đã cắt."},
-      {"start": 390, "end": 570, "title": "Gửi và nhận đơn đầu tiên", "content": "Đọc phần code gửi/nhận liên quan, chạy hai phía, giải thích từng đầu ra và đối chiếu đúng mã đơn.", "visual": "Hai terminal có nhãn; code xuất hiện khi giải thích thao tác tương ứng."},
+      {"start": 210, "end": 390, "title": "Dựng môi trường local và kiểm tra đã sẵn sàng", "content": "Mở đúng thư mục lab Spring Boot, kiểm tra JDK/Maven, giải thích phần cần biết trong compose và application.yml, bật Kafka và kiểm tra trạng thái. Chỉ ra địa chỉ host/container ở mức cần cho bài.", "visual": "Terminal, cấu trúc project Maven và cấu hình thật; phóng phần đang thao tác, ghi rõ thời gian chờ đã cắt."},
+      {"start": 390, "end": 570, "title": "Gửi và nhận đơn đầu tiên bằng Spring", "content": "Đọc phần Java dùng KafkaTemplate và @KafkaListener; chạy hai ứng dụng Spring Boot, giải thích kết quả future khi gửi, đầu ra listener và đối chiếu đúng mã đơn.", "visual": "Hai terminal có nhãn; code Java và cấu hình Spring xuất hiện khi giải thích thao tác tương ứng."},
       {"start": 570, "end": 750, "title": "Thí nghiệm: tắt bên nhận và tắt Kafka", "content": "Cho người học dự đoán; tắt consumer, gửi đơn, bật lại và đối chiếu. Thử một lượt khi Kafka dừng, quan sát kết quả gửi và giải thích sự khác biệt.", "visual": "Timeline dựng từ log thật; trạng thái ba bên bám theo lần chạy."},
       {"start": 750, "end": 840, "title": "Giải thích kết quả, giới hạn và lỗi thường gặp", "content": "Tách điều đã chứng minh khỏi điều chưa thử; hướng dẫn đọc lỗi kết nối, nhắc một broker local và dữ liệu không được giữ vô hạn.", "visual": "Bảng điều kiện, quan sát, kết luận; chỉ dùng lỗi đã tái hiện."},
       {"start": 840, "end": 900, "title": "Bài tự làm, tổng kết và dọn môi trường", "content": "Yêu cầu gửi một mã đơn mới khi consumer tắt rồi kiểm tra sau khi mở; tiêu chí là đối chiếu đủ mã và thứ tự thao tác. Chạy make down, nhắc ba vai trò và dẫn sang cấu trúc dữ liệu ở bài 02.", "visual": "Đề bài và tiêu chí kiểm tra, lệnh dọn môi trường, liên kết source."}
     ]
-  }
+  },
+  "references": [
+    {"title": "Spring Kafka: gửi dữ liệu với KafkaTemplate", "url": "https://docs.spring.io/spring-kafka/reference/kafka/sending-messages.html"},
+    {"title": "Spring Kafka: listener container và commit offset", "url": "https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/message-listener-container.html"},
+    {"title": "Spring Kafka: error handler và dead-letter", "url": "https://docs.spring.io/spring-kafka/reference/kafka/annotation-error-handling.html"}
+  ]
 }

@@ -20,6 +20,12 @@ class LongformReview(unittest.TestCase):
         self.assertIn("15 phút", html)
         self.assertIn("14:00–15:00", html)
         self.assertIn('id="tap-24"', html)
+        self.assertIn('id="source"', html)
+        self.assertIn("KafkaTemplate", html)
+        self.assertIn("@KafkaListener", html)
+        self.assertIn("Spring Boot", html)
+        self.assertNotIn("Python", html)
+        self.assertEqual(proposal["stack"]["language"], "Java")
         mapped = [old for ep in proposal["episodes"] for old in ep["legacy_episodes"]]
         self.assertEqual(sorted(mapped), list(range(1, 46)))
 
