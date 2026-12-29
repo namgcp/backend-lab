@@ -7,7 +7,7 @@ LONG = HERE.parents[3]
 VIDEO, LAB = LONG / "videos/01-spring-orders", LONG / "labs/01-spring-orders"
 text = (HERE / "FINAL.md").read_text()
 COVER = {"goi-lai": .7, "duoi-kip": .4, "mot-cau": .5, "tre-chu-khong-mat": 1, "van-vao": .97, "tat-kafka": 1}
-scenes = []
+scenes, ends = [], {}
 for block in re.split(r"\n## ", text)[1:]:
     head, picture, *lines = [l for l in block.strip().splitlines() if l.strip()]
     number, name, label, layout = [x.strip() for x in head.split(" · ")]
@@ -27,6 +27,7 @@ for block in re.split(r"\n## ", text)[1:]:
             else:
                 beats.append(s)
             first = False
+        ends.setdefault(name, []).append(len(beats) - 1)
     words = sum(len(b.split()) for b in beats)
     scenes.append(dict(id=name, type="explain", duration=round(words / 3.4 + 4), title=[label], takeaway=label,
                        beats=[{"text": b} for b in beats], visual=visual, direction=picture.removeprefix("Hình: ")))
@@ -55,6 +56,6 @@ story = dict(format="longform-16:9", visual_style="diner-v1", episode="01", titl
                                motion="Mỗi khung là hàm của tiến độ cảnh; đơn xanh, đỏ, chờ lấy từ lượt chạy thật"),
              timing_note="Thời lượng dự kiến tính từ số từ; chưa tạo giọng hoặc video",
              selection="B được 2/4 phiếu; A và C mỗi bản 1 phiếu. Bản chốt mượn ý của A và C.", scenes=scenes)
-for name, value in (("story.json", story), ("evidence.json", evidence)):
+for name, value in (("story.json", story), ("evidence.json", evidence), ("pacing.json", dict(paragraph_ends=ends))):
     (VIDEO / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 print(len(scenes), "cảnh", sum(len(b["text"].split()) for s in scenes for b in s["beats"]), "từ", sum(s["duration"] for s in scenes), "giây dự kiến")

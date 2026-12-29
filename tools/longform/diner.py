@@ -211,6 +211,13 @@ class Page:
         self.line([(x, y), (x + (r - 26) * math.cos(a), y + (r - 26) * math.sin(a))], INK, 8)
         self.disc(x, y, 10, INK)
 
+    def dip(self, q, cuts, width=.08):
+        """Mờ nhanh về màu giấy quanh mỗi lần đổi hình trong cùng một cảnh."""
+        k = min(abs(q - c) for c in cuts) / width
+        if k < 1:
+            self.im = Image.blend(Image.new("RGB", self.im.size, PAPER), self.im, k)
+            self.d = ImageDraw.Draw(self.im)
+
     def finish(self):
         if len(self.words) > MAX_WORDS:
             raise ValueError(f"{len(self.words)} từ trên hình, vượt {MAX_WORDS}: {' '.join(self.words)}")
@@ -238,31 +245,41 @@ def fly(p, u, a, b, y, n, color=WHITE, lift=70, s=1.0):
 # ---- Từng loại cảnh -------------------------------------------------------
 
 def scene_boss(p, v, u, L):
-    """Hai giờ chiều: 60 đơn còn úp mặt."""
-    a = math.radians
+    """Hai giờ chiều: sếp hỏi, 60 đơn còn úp mặt."""
+    a, q = math.radians, p.q
     p.disc(200, 330, 100, WHITE, INK, 8)
     p.line([(200, 330), (200 + 48 * math.cos(a(-30)), 330 + 48 * math.sin(a(-30)))], INK, 10)
     p.line([(200, 330), (200, 258)], RED, 6)
     p.text(200, 470, "14:00", 44)
-    # Sếp đứng hỏi.
-    p.box(255, 760, 230, 200, BLUE, 60, INK, 6)
-    p.disc(370, 670, 82, "#F0C9A0", INK, 6)
-    p.d.pieslice([v_ * S for v_ in (288, 586, 452, 740)], 180, 360, INK)
-    p.disc(342, 682, 7, INK)
-    p.disc(398, 682, 7, INK)
-    p.line([(350, 716), (370, 722), (390, 716)], INK, 5)
-    if u > .12:
+    # Sếp đi ngang, dừng lại hỏi.
+    dx = -620 * (1 - part(q, 1.3, 1.6))
+    if dx > -600:
+        p.box(255 + dx, 760, 230, 200, BLUE, 60, INK, 6)
+        p.disc(370 + dx, 670, 82, "#F0C9A0", INK, 6)
+        p.d.pieslice([v_ * S for v_ in (288 + dx, 586, 452 + dx, 740)], 180, 360, INK)
+        p.disc(342 + dx, 682, 7, INK)
+        p.disc(398 + dx, 682, 7, INK)
+        p.line([(350 + dx, 716), (370 + dx, 722), (390 + dx, 716)], INK, 5)
+    if q > 1.68:
         p.box(400, 420, 210, 130, WHITE, 40, INK, 6)
         p.poly([(440, 542), (490, 542), (425, 592)], WHITE)
         p.line([(440, 548), (425, 592), (488, 548)], INK, 5)
         p.bowl(480, 478, .6)
         p.text(565, 484, "?", 70, RED, count=False)
-    lit = u * 60 * 1.6
+    if q < 3:  # Quán chỉ có hai ứng dụng: đặt món và bếp.
+        away = 1300 * part(q, 2.85, 3)
+        p.kitchen(1160 + 340 * part(q, 2.1, 2.35) + away, 600, True, p.t * .5, 1.1)
+        p.phone(900 + 1400 * (1 - part(q, 2.3, 2.5)) + away, 600, "ok" if q > 2.6 else None)
+        return
+    lit = part(q, 3, 4.9) * 60
+    lost = part(q, 6, 6.4) * (1 - part(q, 7, 7.4)) * .75  # "coi như bỏ", rồi lại không bỏ.
     for n in range(60):
         x, y = 690 + n % 10 * 108, 290 + n // 10 * 104
-        p.box(x, y, 92, 84, mix(WOOD, INK, .12) if n < lit else mix(PAPER, INK, .06), 12, mix(PAPER, INK, .35) if n < lit else None, 3)
-        if n < lit:
-            p.text(x + 46, y + 42, "?", 40, mix(WOOD, INK, .5), count=False)
+        on = n < lit
+        soft = lambda c: mix(c, PAPER, lost)
+        p.box(x, y, 92, 84, soft(mix(WOOD, INK, .12) if on else mix(PAPER, INK, .06)), 12, soft(mix(PAPER, INK, .35)) if on else None, 3)
+        if on:
+            p.text(x + 46, y + 42, "?", 40, soft(mix(WOOD, INK, .5)), count=False)
 
 
 def scene_grid(p, v, u, L):
@@ -276,19 +293,37 @@ def scene_grid(p, v, u, L):
 
 
 def scene_call(p, v, u, L):
-    k = u * 3 % 1
-    p.phone(380, 560, "ok" if k > .72 else None)
-    p.kitchen(1500, 570, True, u * 8)
-    p.arrow(540, 1280, 690)
-    if k < .42:
-        fly(p, k / .42, 560, 1270, 540, min(3, int(u * 3) + 1))
-    elif k < .72:
-        p.tick(1270 - (1270 - 560) * ease((k - .42) / .3), 600, 34)
+    q = p.q
+    dark = q > 9.78
+    if q > 6.9:  # 60 đơn, mỗi giây năm đơn: 12 cột, mỗi cột một giây.
+        now = L.runs["direct"]["stop"] * clamp((q - 9) / .7) + (.01 if q > 9.7 else 0)
+        for n in range(1, 61):
+            x, y = 405 + (n - 1) // 5 * 94, 830 + (n - 1) % 5 * 42
+            if (n - 1) / 60 > (q - 6.9) / .9:
+                break
+            done = q > 9 and L.status("direct", n, now) == "ok"
+            p.box(x, y, 78, 32, GREEN if done else mix(PAPER, INK, .14), 8)
+    y = 560 - 60 * part(q, 6.6, 6.9)
+    p.phone(380 - 700 * (1 - part(q, 0, .5)), y, "ok" if 3.8 < q < 4 or (q >= 4 and p.t * .8 % 1 > .8) else None)
+    p.kitchen(1500 + 800 * (1 - part(q, 1.45, 1.75)), y + 10, not dark, p.t * .5)
+    if q > 2:
+        p.arrow(540, 1280, y + 130, not dark)
+    if q < 4:
+        go, back = (q - 2.25) / .6, (q - 3.2) / .55
+    else:
+        k = p.t * .8 % 1
+        go, back = k / .42, (k - .46) / .34
+    if dark:
+        return
+    if 0 < go < 1:
+        fly(p, go, 560, 1270, y - 20, None)
+    if 0 < back < 1:
+        p.tick(1270 - 710 * ease(back), y + 40, 34)
 
 
 def scene_crash(p, v, u, L):
     dead = u > .12
-    p.kitchen(1500, 570, not dead, u * 8)
+    p.kitchen(1500, 570, not dead, p.t * .5)
     p.phone(380, 560, "fail" if u > .3 else None)
     p.arrow(540, 1280, 690, not dead)
     shown = clamp((u - .15) / .75) * 9
@@ -334,12 +369,12 @@ def scene_book(p, v, u, L):
     rows = [DISH[i] if i < shown else None for i in range(9)]
     seen = 3 * part(u, .2, .4) + 5 * part(u, .72, 1)  # bếp tắt thì dải đánh dấu đứng yên
     p.book(680, 220, 560, rows, 0, [(seen, GREEN, None)] if u > .2 else [], shown - 1 if shown <= 8 else None)
-    p.kitchen(1630, 590, not .4 < u < .7, u * 8, .82)
+    p.kitchen(1630, 590, not .4 < u < .7, p.t * .5, .82)
 
 
 def scene_names(p, v, u, L):
     p.phone(300, 520, "ok")
-    p.kitchen(1610, 520, True, u * 8, .9)
+    p.kitchen(1610, 520, True, p.t * .5, .9)
     p.arrow(440, 700, 540)
     p.arrow(1220, 1410, 540)
     p.kafka(960, 520, h=560, w=480)
@@ -364,7 +399,7 @@ def scene_live(p, v, u, L):
     done = sum(L.status("kafka", n, t) == "ok" for n in range(1, 61))
     p.phone(250, 450, "ok")
     p.kafka(960, 450, w=760, h=410)
-    p.kitchen(1650, 470, on, u * 8, .9)
+    p.kitchen(1650, 470, on, p.t * .5, .9)
     p.arrow(375, 560, 450)
     p.arrow(1360, 1470, 450, on)
     for i, n in enumerate(q[:21]):
@@ -386,7 +421,7 @@ def scene_wait(p, v, u, L):
     p.ticket(430, 500, 16, 2.6, AMBER if u < .6 else GREEN)
     p.clock(960, 500, 190, s)
     p.text(960, 780, f"{s:.1f} giây".replace(".", ","), 66)
-    p.kitchen(1500, 520, u > .55, u * 8)
+    p.kitchen(1500, 520, u > .55, p.t * .5)
     if u > .7:
         p.text(430, 780, "đã nhận", 46, BLUE)
         p.text(1500, 780, "đã làm", 46, GREEN)
@@ -397,14 +432,51 @@ def scene_offset(p, v, u, L):
     rows = [DISH[(top + i) % 10] for i in range(8)]
     mark = 2 + (1 if u > .15 else 0) + 3 * part(u, .7, 1)
     p.book(420, 250, 660, rows, top, [(mark, GREEN, "bếp")])
-    p.kitchen(1580, 560, not .25 < u < .6, u * 8, .9)
+    p.kitchen(1580, 560, not .25 < u < .6, p.t * .5, .9)
     if u > .1:
         p.text(468, 205, "offset", 46, BLUE)
 
 
 def scene_stats(p, v, u, L):
-    k = part(u, .3, .75)
-    bars(p, k, sorted(L.dishes.items(), key=lambda x: -x[1]))
+    q, data = p.q, sorted(L.dishes.items(), key=lambda x: -x[1])
+    if q < 8.08:  # Ứng dụng mới: bật lên, đọc sổ, bốn cột mọc theo lời đọc.
+        on = part(q, 1.2, 1.5)
+        p.box(836, 220, 1020, 740, mix(mix(PAPER, INK, .3), WHITE, on), 26, INK, 6)
+        p.box(836, 220, 1020, 46, mix(NIGHT, BLUE, on), 20, INK, 6)
+        bars(p, part(q, 2, 2.5), data, .88, [part(q, s, s + .4) for s in (3, 4, 5, 5.55)] if on else [None] * 4)
+        if q > 6.3:
+            p.text(1590, 330, f"{sum(L.dishes.values())} đơn", 64, GREEN)
+    elif q < 13.08:  # Đơn có trước, ứng dụng sinh sau: ai kể cho nó?
+        p.line([(230, 640), (1700, 640)], INK, 7)
+        p.text(520, 850, "12:00", 56)
+        p.text(1500, 850, "14:00", 56)
+        for n in range(int(60 * part(q, 8.1, 8.9))):
+            p.box(300 + n % 12 * 38, 670 + n // 12 * 26, 30, 18, AMBER, 5)
+        if q > 9:
+            drop = 500 * (1 - part(q, 9, 9.35))
+            p.box(1380, 390 - drop, 240, 220, WHITE, 20, INK, 6)
+            for i, h in enumerate((130, 98, 65, 33)):
+                p.box(1408 + i * 48, 580 - h - drop, 36, h, [RED, AMBER, GREEN, BLUE][i], 5)
+        if 10 < q < 12:
+            p.arrow(800, 1340, 500, False)
+            if q > 10.4:
+                p.tick(1060, 500, 52, False)
+        if q > 12:
+            p.text(1060, 480 + 14 * math.sin(p.t * 3), "?", 260, RED, count=False)
+    elif q < 15.08:  # Quay ngược về mười hai giờ.
+        back = 120 * part(q, 13.1, 14)
+        p.disc(960, 540, 270, WHITE, INK, 14)
+        for i in range(12):
+            c, s = math.cos(math.radians(i * 30)), math.sin(math.radians(i * 30))
+            p.line([(960 + 226 * c, 540 + 226 * s), (960 + 246 * c, 540 + 246 * s)], INK, 8)
+        for deg, r, color, w in ((60 - back / 2 - 90, 130, INK, 20), (-back * 6 - 90, 200, RED, 12)):
+            p.line([(960, 540), (960 + r * math.cos(math.radians(deg)), 540 + r * math.sin(math.radians(deg)))], color, w)
+        p.disc(960, 540, 18, INK)
+        minute = round(120 - back)
+        p.text(960, 910, f"{12 + minute // 60}:{minute % 60:02}", 72)
+    else:  # Buổi trưa gọi thẳng, phát lại từ lượt chạy thật.
+        grid(p, L, "direct", L.runs["direct"]["end"] * clamp((q - 15.15) / 1.6) + (.2 if q > 16.75 else 0))
+    p.dip(q, (8.08, 13.08, 15.08))
 
 
 def scene_replay(p, v, u, L):
@@ -422,13 +494,17 @@ def scene_replay(p, v, u, L):
             p.tick(1650, 300, 40)
 
 
-def bars(p, k, data, scale=1.0):
+def bars(p, k, data, scale=1.0, each=None):
+    """k là tiến độ đọc sổ; each là tiến độ riêng từng cột, None là chưa hiện tên."""
     p.book(150, 230, 520, [DISH[i] for i in range(9)], 0, [(9 * k, BLUE, None)])
     for i, (name, value) in enumerate(data):
-        x, h = 960 + i * 230, value * 22 * k * scale
+        g = each[i] if each else k
+        if g is None:
+            continue
+        x, h = 960 + i * 230, value * 22 * g * scale
         p.box(x - 74, 850 - h, 148, max(h, 6), [RED, AMBER, GREEN, BLUE][i], 10)
         p.text(x, 900, name, 36)
-        if k > .98:
+        if g > .98:
             p.text(x, 850 - h - 40, value, 50, count=False)
 
 
@@ -462,7 +538,7 @@ def scene_kafka_down(p, v, u, L):
         dead = u > .08
         p.phone(330, 520, "fail" if u > .25 else None)
         p.kafka(1010, 520, not dead)
-        p.kitchen(1610, 540, True, u * 8, .9)
+        p.kitchen(1610, 540, True, p.t * .5, .9)
         p.arrow(480, 790, 640, not dead)
         k = part(u, .12, .24)
         f = part(u, .24, .4)
@@ -485,7 +561,7 @@ def scene_choose(p, v, u, L):
     p.line([(960, 230), (960, 900)], mix(PAPER, INK, .2), 4)
     p.phone(240, 540, "ok" if u > .25 else None)
     p.arrow(385, 600, 540)
-    p.kitchen(760, 560, True, u * 8, .7)
+    p.kitchen(760, 560, True, p.t * .5, .7)
     p.text(490, 860, "Còn phở không?", 44)
     if u > .4:
         p.ticket(1080, 540, 1, 1.1)
@@ -513,10 +589,17 @@ def scene_finale(p, v, u, L):
 SCENES = {name[6:]: f for name, f in list(globals().items()) if name.startswith("scene_")}
 
 
-def draw(scene, u, lunch):
+# Khung đại diện khi story không chỉ định.
+COVER = {"stats": .4, "call": .28}
+
+
+def draw(scene, u, lunch, q=None, t=None):
+    """u: tiến độ cảnh; q: vị trí theo câu đọc (3.5 = giữa câu thứ tư); t: giây trong cảnh."""
     p = Page()
+    p.q = clamp(u) * len(scene["beats"]) if q is None else q
+    p.t = clamp(u) * scene["duration"] if t is None else t
+    SCENES[scene["visual"]["layout"]](p, scene["visual"], clamp(u), lunch)
     title = scene["visual"].get("short_title")
     if title:
         p.text(960, 108, title, 72)
-    SCENES[scene["visual"]["layout"]](p, scene["visual"], clamp(u), lunch)
     return p.finish()

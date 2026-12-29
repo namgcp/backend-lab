@@ -5,6 +5,7 @@ import importlib.util
 import inspect
 import json
 import math
+import multiprocessing
 import os
 import re
 from pathlib import Path
@@ -15,6 +16,7 @@ import imageio_ffmpeg
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw
+import diner
 import minimal
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -43,14 +45,32 @@ def setup(out):
                       MPLCONFIGDIR=str(out/'cache'), NUMBA_CACHE_DIR=str(out/'cache'))
 
 
-def narration(story, out):
+# Nhịp nghỉ (giây) của kiểu diner-v1: trong đoạn, sau câu hỏi, hết đoạn, hết cảnh.
+PAUSES = dict(sentence=.3, question=.55, paragraph=.75, scene=1.1)
+
+
+def pace(story, root):
+    """Gắn nhịp nghỉ theo đoạn văn của lời gốc và lượt đọc được chọn cho câu khó nghe."""
+    ends = json.loads((root/'pacing.json').read_text())['paragraph_ends']
+    for scene in story['scenes']:
+        for i, beat in enumerate(scene['beats']):
+            beat['pause'] = PAUSES['scene' if i == len(scene['beats'])-1 else 'paragraph' if i in ends[scene['id']]
+                                   else 'question' if beat['text'].endswith('?') else 'sentence']
+    takes = root/'voice-takes.json'
+    chosen = json.loads(takes.read_text()) if takes.exists() else {}
+    return {(k.split('/')[0], int(k.split('/')[1])): v for k, v in chosen.items()}
+
+
+def narration(story, out, takes=None):
     setup(out)
     speech = speech_module()
     runtime = copy.deepcopy(story)
     runtime['voice'] = dict(speech.VOICE, pause=.25, scene_pause=.7)
     runtime['checks'] = dict(duration=[1, 2400], terms=['Kafka'])
     print('Tạo giọng Hải Đăng local; giữ nguyên lời đã duyệt…', flush=True)
-    timeline = speech.voices(runtime, out)
+    timeline = speech.voices(runtime, out, takes)
+    if takes is not None:  # Nhịp nghỉ đã đặt theo đoạn văn, không giãn thêm.
+        return timeline, runtime
     # Give diagrams and instructions breathing room without stretching the voice.
     sr = timeline['sample_rate']
     cursor, clips = 0, []
@@ -188,6 +208,44 @@ def segment(story, scene, number, evidence, directory, duration):
     return output
 
 
+_film = {}
+
+
+def _film_setup(timeline, evidence):
+    _film.update(scenes=timeline['scenes'], lunch=diner.Lunch(evidence['events']))
+
+
+def _film_frame(f):
+    t = f/30
+    scenes = _film['scenes']
+    scene = next((s for s in scenes if t < s['end']), scenes[-1])
+    beats, start, end = scene['beats'], scene['start'], scene['end']
+    i = next((i for i, b in enumerate(beats) if t < b['end']), len(beats)-1)
+    q = i+min(1, (t-beats[i]['start'])/(beats[i]['speech_end']-beats[i]['start']))
+    im = diner.draw(scene, (t-start)/(end-start), _film['lunch'], q, t-start)
+    k = min(1, (t-start)/.25, (end-t)/.25)
+    if k < 1:
+        im = Image.blend(Image.new('RGB', im.size, diner.PAPER), im, max(0, k))
+    return im.tobytes()
+
+
+def film(timeline, evidence, target):
+    """diner-v1: mỗi khung hình bám vị trí câu đang đọc, vẽ song song rồi mã hóa."""
+    frames = round(timeline['duration']*30)
+    cmd = [FF, '-v', 'warning', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', '30', '-i', 'pipe:0',
+           '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
+           '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', str(target)]
+    with multiprocessing.Pool(max(2, (os.cpu_count() or 4)-3), _film_setup, (timeline, evidence)) as pool, \
+            subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
+        for f, data in enumerate(pool.imap(_film_frame, range(frames), chunksize=8)):
+            proc.stdin.write(data)
+            if f % 900 == 0:
+                print(f'  Dựng {f}/{frames} khung', flush=True)
+        proc.stdin.close()
+        if proc.wait():
+            raise RuntimeError('Mã hóa thất bại')
+
+
 def captions(timeline, speech):
     return '\n\n'.join(f"{i}\n{speech.stamp(b['start'])} --> {speech.stamp(b['speech_end'])}\n{b['text']}"
                          for i, b in enumerate((b for s in timeline['scenes'] for b in s['beats']), 1))+'\n'
@@ -230,9 +288,9 @@ def verify(root, timeline, review, out, fingerprint):
 
 def render_manifest(root, out):
     # Verification-only changes need not re-encode a complete, identical render.
-    sources = [narration, Layers, sprite, position_expr, segment]
+    sources = [narration, pace, _film_frame, film, Layers, sprite, position_expr, segment]
     key = hashlib.sha256(''.join(inspect.getsource(f) for f in sources).encode()
-                         + Path(minimal.__file__).read_bytes()).hexdigest()
+                         + Path(minimal.__file__).read_bytes()+Path(diner.__file__).read_bytes()).hexdigest()
     files = ['story.json', 'evidence.json']
     hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files}
     for name in ('video.mp4', 'timeline.json', 'narration.wav', 'asr-review.json'):
@@ -240,23 +298,7 @@ def render_manifest(root, out):
     return dict(renderer=key, files=hashes)
 
 
-def build(root, story):
-    out = root/'artifacts'
-    setup(out)
-    fingerprint = hashlib.sha256((root/'story.json').read_bytes()+(root/'evidence.json').read_bytes()).hexdigest()
-    (out/'validation.json').unlink(missing_ok=True)
-    manifest = out/'render-complete.json'
-    if manifest.exists() and json.loads(manifest.read_text()) == render_manifest(root, out):
-        print('Kiểm tra lại MP4 đã dựng; nguồn và từng file đều khớp SHA-256…', flush=True)
-        verify(root, json.loads((out/'timeline.json').read_text()),
-               json.loads((out/'asr-review.json').read_text()), out, fingerprint)
-        return
-    timeline, runtime = narration(story, out)
-    if not 720 <= timeline['duration'] <= 1080:
-        raise ValueError(f"Giọng dài {timeline['duration']:.1f}s, ngoài 12–18 phút")
-    speech = speech_module()
-    (out/'subtitles.vi.srt').write_text(captions(timeline, speech))
-    evidence = json.loads((root/'evidence.json').read_text())
+def segments(story, timeline, evidence, out):
     directory = out/'segments'
     directory.mkdir(exist_ok=True)
     paths = []
@@ -267,9 +309,44 @@ def build(root, story):
         paths.append(segment(story, scene, number, evidence, directory/f'{number:02}', duration))
     concat = directory/'list.txt'
     concat.write_text(''.join(f"file '{p.relative_to(directory)}'\n" for p in paths))
+    return ['-f', 'concat', '-safe', '0', '-i', str(concat)]
+
+
+def build(root, story, sample=None):
+    out = root/'artifacts'
+    setup(out)
+    motion = story['visual_style'] == 'diner-v1'
+    if sample:
+        # Bản nghe thử: thư mục riêng, dùng chung giọng đã tạo, không thay video chính.
+        (out/'voice-cache').mkdir(exist_ok=True)
+        out = out/'sample'
+        setup(out)
+        if not (out/'voice-cache').exists():
+            (out/'voice-cache').symlink_to('../voice-cache')
+        story = dict(story, scenes=story['scenes'][:sample])
+    fingerprint = hashlib.sha256((root/'story.json').read_bytes()+(root/'evidence.json').read_bytes()).hexdigest()
+    (out/'validation.json').unlink(missing_ok=True)
+    manifest = out/'render-complete.json'
+    if manifest.exists() and json.loads(manifest.read_text()) == render_manifest(root, out):
+        print('Kiểm tra lại MP4 đã dựng; nguồn và từng file đều khớp SHA-256…', flush=True)
+        verify(root, json.loads((out/'timeline.json').read_text()),
+               json.loads((out/'asr-review.json').read_text()), out, fingerprint)
+        return
+    takes = pace(story, root) if motion else None
+    timeline, runtime = narration(story, out, takes)
+    if not sample and not 720 <= timeline['duration'] <= 1080:
+        raise ValueError(f"Giọng dài {timeline['duration']:.1f}s, ngoài 12–18 phút")
+    speech = speech_module()
+    (out/'subtitles.vi.srt').write_text(captions(timeline, speech))
+    evidence = json.loads((root/'evidence.json').read_text())
     chapters = out/'chapters.txt'
     chapters.write_text(';FFMETADATA1\n'+''.join(f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(s['start']*1000)}\nEND={round(s['end']*1000)}\ntitle={s['visual']['short_title']}\n" for s in timeline['scenes']))
-    subprocess.run([FF, '-v', 'warning', '-y', '-f', 'concat', '-safe', '0', '-i', str(concat),
+    if motion:
+        film(timeline, evidence, out/'film.mp4')
+        picture = ['-i', str(out/'film.mp4')]
+    else:
+        picture = segments(story, timeline, evidence, out)
+    subprocess.run([FF, '-v', 'warning', '-y', *picture,
                     '-i', str(out/'narration.wav'), '-i', str(chapters), '-map', '0:v', '-map', '1:a',
                     '-map_metadata', '2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
                     '-t', str(timeline['duration']), '-movflags', '+faststart', str(out/'video.mp4')], check=True)
