@@ -5,6 +5,7 @@ import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+import explainer
 
 REPO = Path(__file__).resolve().parents[2]
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
@@ -23,6 +24,14 @@ def load(root):
     require(720 <= sum(s["duration"] for s in story["scenes"]) <= 1080, "Thời lượng dự kiến phải trong 12–18 phút")
     require(len({s["id"] for s in story["scenes"]}) == len(story["scenes"]), "ID cảnh phải duy nhất")
     evidence = json.loads((root / "evidence.json").read_text())
+    if story.get("visual_style") == "explainer-v2":
+        require(story.get("presentation", {}).get("show_source_code") is False, "Video chia sẻ không nhúng source")
+        for scene in story["scenes"]:
+            require(scene["visual"]["kind"] == "explainer" and "source" not in scene["visual"], "Không đưa code vào hình giải thích")
+            require(scene.get("takeaway") and scene.get("beats"), "Cảnh thiếu ý chính hoặc lời")
+            for i in scene["visual"].get("refs", []):
+                require(0 <= i < len(evidence["observations"]), "Tham chiếu bằng chứng sai")
+        return story
     for scene in story["scenes"]:
         require(scene["beats"] and all(b["text"].strip() for b in scene["beats"]), "Cảnh thiếu lời đọc")
         visual = scene["visual"]
@@ -85,11 +94,17 @@ def main():
         parser.error("Bộ dựng bài dài hiện chỉ có --preview; chưa tạo giọng hoặc MP4")
     root = args.video_dir.resolve()
     story = load(root)
+    evidence = json.loads((root / "evidence.json").read_text())
     out = root / "artifacts" / "preview"
     out.mkdir(parents=True, exist_ok=True)
     thumbs = []
     for i, scene in enumerate(story["scenes"], 1):
-        im = frame(story, scene, i)
+        if story.get("visual_style") == "explainer-v2":
+            for phase in range(3):
+                explainer.render(story, scene, i, evidence, phase).save(out / f"{i:02}-{scene['id']}-phase-{phase+1}.png")
+            im = explainer.render(story, scene, i, evidence, 1)
+        else:
+            im = frame(story, scene, i)
         im.save(out / f"{i:02}-{scene['id']}.png")
         thumbs.append(im.resize((480, 270)))
     sheet = Image.new("RGB", (1920, ((len(thumbs) + 3) // 4) * 270), "#f6f1e6")
