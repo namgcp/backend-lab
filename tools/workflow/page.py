@@ -98,7 +98,8 @@ def review(n):
     first, last = rounds[0], rounds[-1]
     votes = list(first["votes"].values())
     win = max(sorted(set(votes)), key=votes.count)
-    bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%">{num(last["scores"][k])}</i></td></tr>' for k, name in PEOPLE.items())
+    people = PEOPLE | ({"nguoi_luot": "Người học video dài"} if data.get("format") == "longform-16:9" else {})
+    bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%">{num(last["scores"][k])}</i></td></tr>' for k, name in people.items())
     fixed = "".join(f"<li>{e(x)}</li>" for r in rounds[:-1] for x in r["must_fix"])
     weak = "".join(f"<li>{e(x)}</li>" for x in last.get("open_suggestions", []))
     drafts = "".join(f'<details><summary>Bản {k}: {e(v)} <span>{votes.count(k)}/{len(votes)} phiếu</span></summary><div class="draft">{draft((path.with_suffix("") / f"{k}.md").read_text())}</div></details>' for k, v in first["candidates"].items() if (path.with_suffix("") / f"{k}.md").is_file())
@@ -176,14 +177,22 @@ def longform_content(n):
             Image.open(source).convert("RGB").resize((960, 540)).save(OUT / name, quality=85)
             picture = f'<img src="{name}" width="960" height="540" loading="lazy" alt="Khung hình thử cảnh {i}" style="width:100%;height:auto;border-radius:10px">'
         beats = "".join(f'<p>{e(b["text"])}</p>' for b in scene["beats"])
-        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
+        commands = "\n".join(scene.get("commands", []))
+        command_html = f'<p><strong>Lệnh thực hiện:</strong></p><pre style="white-space:pre-wrap">{e(commands)}</pre>' if commands else ""
+        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
     evidence = story_path.parent / "evidence.json"
     proof = ""
     if evidence.is_file():
         data = json.loads(evidence.read_text())
         rows_ = "".join(f'<tr><td>{e(x["event"])}</td><td>{e(x["orderId"])}</td><td>{e(str(x.get("value", "")))}</td></tr>' for x in data["observations"])
         proof = f'<section><h4>Bằng chứng của lab Spring</h4><p>Mã lần chạy: {e(data["run"])}. Các dòng dưới trích từ lần chạy thật; chỉ mang giá trị trong điều kiện lab.</p><table><thead><tr><th>Sự kiện</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>{rows_}</tbody></table></section>'
-    return f'<section><h4>Kịch bản chi tiết · {len(story["scenes"])} cảnh</h4><p class="note">Mốc thời gian là dự kiến; chưa tạo giọng hoặc dựng video. Mở từng cảnh để đọc lời và xem hình thử.</p>{"".join(sections)}</section>{proof}{review(n)}'
+    chapters = []
+    cursor = 0
+    for i, scene in enumerate(story["scenes"], 1):
+        end = cursor + scene["duration"]
+        chapters.append(f'<li>{cursor//60:02}:{cursor%60:02}–{end//60:02}:{end%60:02} · Cảnh {i}: {e(" ".join(scene["title"]))}</li>')
+        cursor = end
+    return f'<section><h4>Kịch bản chi tiết · {len(story["scenes"])} cảnh</h4><p class="note">Mốc thời gian là dự kiến; chưa tạo giọng hoặc dựng video. Mở từng cảnh để đọc lời và xem hình thử.</p><details><summary>Mục lục và thời lượng từng cảnh</summary><ol>{"".join(chapters)}</ol></details>{"".join(sections)}</section>{proof}{review(n)}'
 
 
 def longform_values(plan, proposal):
@@ -198,8 +207,10 @@ def longform_values(plan, proposal):
     stack_fields = [("Ngôn ngữ", "language"), ("Framework", "framework"), ("Kafka", "kafka_library"), ("Build và test", "build"), ("Gửi dữ liệu", "producer"), ("Nhận dữ liệu", "consumer"), ("Cấu hình", "configuration"), ("Database", "database")]
     stack_facts = "".join(f'<div><dt>{label}</dt><dd>{e(stack[key])}</dd></div>' for label, key in stack_fields if key in stack)
     stack_html = f'<section class="band tint" id="source"><h2>Source code dùng Java và Spring</h2><p class="lead">{e(stack.get("scope", ""))}</p><dl class="plan">{stack_facts}</dl><p class="note">{e(stack.get("version_policy", ""))}</p></section>' if stack else ""
-    road = f'''<section class="band" id="dinh-dang"><h2>Cách làm video dài</h2><ul>{principles}</ul></section>{stack_html}
-<section class="band tint" id="bai-dau"><h2>Bài 01: {e(one['title'])}</h2><p class="lead">{e(one['status'])}. Các mốc là thời lượng dự kiến, chưa phải log hay kết quả đã chạy.</p><p><strong>Chuẩn bị:</strong> {e(one['requirements'])}</p><table class="timeline"><thead><tr><th>Thời gian</th><th>Nội dung và hình ảnh</th></tr></thead><tbody>{timeline}</tbody></table></section>'''
+    outline = f'<section class="band tint" id="bai-dau"><h2>Bài 01: {e(one["title"])}</h2><p class="lead">{e(one["status"])}. Các mốc là thời lượng dự kiến, chưa phải log hay kết quả đã chạy.</p><p><strong>Chuẩn bị:</strong> {e(one["requirements"])}</p><table class="timeline"><thead><tr><th>Thời gian</th><th>Nội dung và hình ảnh</th></tr></thead><tbody>{timeline}</tbody></table></section>'
+    if approved:
+        outline = f'<section class="band tint" id="bai-dau"><h2>Bài 01: {e(one["title"])}</h2><p class="lead">Lộ trình đã duyệt. Kịch bản chi tiết, hình thử và bằng chứng của bài nằm cùng mục bên dưới; nội dung và video từng bài được duyệt riêng.</p><p><a href="#tap-01">Tới nội dung chi tiết bài 01</a></p></section>'
+    road = f'<section class="band" id="dinh-dang"><h2>Cách làm video dài</h2><ul>{principles}</ul></section>{stack_html}{outline}'
     for chapter in proposal["chapters"]:
         road += f'<section class="band" id="chang-{chapter["number"]}"><h2>Chặng {chapter["number"]}. {e(chapter["title"])}</h2>'
         for ep in eps:
@@ -234,7 +245,7 @@ def longform_values(plan, proposal):
         sub += f' Lộ trình 24 bài Java/Spring đã được duyệt: “{plan["master_plan_approval"]["user_statement"]}”.'
     return dict(TITLE=e(title), SUB=e(sub),
         FACTS=f'<div><dd>{len(eps)}</dd><dt>{"bài trong lộ trình đã duyệt" if approved else "bài đề xuất"}</dt></div><div><dd>{lo//60}–{hi//60}′</dd><dt>mỗi bài, mục tiêu 15′</dt></div><div><dd>16:9</dd><dt>khung hình</dt></div>',
-        TIME=datetime.now().strftime("%H:%M ngày %d/%m/%Y"), LINK='<a href="#bai-dau">Xem cấu trúc bài 01</a>',
+        TIME=datetime.now().strftime("%H:%M ngày %d/%m/%Y"), LINK='<a href="#tap-01">Xem nội dung bài 01</a>' if approved else '<a href="#bai-dau">Xem cấu trúc bài 01</a>',
         LINKS='<a href="#dinh-dang">Cách làm</a><a href="#source">Java / Spring</a><a href="#bai-dau">Bài 01</a>' + "".join(f'<a href="#chang-{c["number"]}">Chặng {c["number"]}</a>' for c in proposal["chapters"]) + '<a href="#tu-lieu">Tư liệu cũ</a>',
         INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. " + ("Lộ trình đã duyệt; nội dung chi tiết và video từng bài có cửa duyệt riêng." if approved else "Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt."), ROAD=road)
 
