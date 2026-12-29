@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import importlib.util
+import inspect
 import json
 import math
 import os
@@ -210,7 +211,7 @@ def verify(root, timeline, review, out, fingerprint):
     measured = subprocess.run([FF, '-hide_banner', '-i', str(video), '-vn', '-af',
                                'loudnorm=I=-16:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'],
                               capture_output=True, text=True, check=True)
-    loud = json.loads(measured.stderr[measured.stderr.rfind('{'):])
+    loud, _ = json.JSONDecoder().raw_decode(measured.stderr[measured.stderr.rfind('{'):])
     if not -18 <= float(loud['input_i']) <= -14 or float(loud['input_tp']) >= 0:
         raise ValueError('Âm lượng ngoài giới hạn')
     if fingerprint != hashlib.sha256((root/'story.json').read_bytes()+(root/'evidence.json').read_bytes()).hexdigest():
@@ -227,11 +228,29 @@ def verify(root, timeline, review, out, fingerprint):
         print(f"CẦN NGHE KỸ ở giây {c['at']}: {c['text']} (máy nghe: {c['heard']})", flush=True)
 
 
+def render_manifest(root, out):
+    # Verification-only changes need not re-encode a complete, identical render.
+    sources = [narration, Layers, sprite, position_expr, segment]
+    key = hashlib.sha256(''.join(inspect.getsource(f) for f in sources).encode()
+                         + Path(minimal.__file__).read_bytes()).hexdigest()
+    files = ['story.json', 'evidence.json']
+    hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files}
+    for name in ('video.mp4', 'timeline.json', 'narration.wav', 'asr-review.json'):
+        hashes[name] = hashlib.sha256((out/name).read_bytes()).hexdigest()
+    return dict(renderer=key, files=hashes)
+
+
 def build(root, story):
     out = root/'artifacts'
     setup(out)
     fingerprint = hashlib.sha256((root/'story.json').read_bytes()+(root/'evidence.json').read_bytes()).hexdigest()
     (out/'validation.json').unlink(missing_ok=True)
+    manifest = out/'render-complete.json'
+    if manifest.exists() and json.loads(manifest.read_text()) == render_manifest(root, out):
+        print('Kiểm tra lại MP4 đã dựng; nguồn và từng file đều khớp SHA-256…', flush=True)
+        verify(root, json.loads((out/'timeline.json').read_text()),
+               json.loads((out/'asr-review.json').read_text()), out, fingerprint)
+        return
     timeline, runtime = narration(story, out)
     if not 720 <= timeline['duration'] <= 1080:
         raise ValueError(f"Giọng dài {timeline['duration']:.1f}s, ngoài 12–18 phút")
@@ -262,6 +281,7 @@ def build(root, story):
     else:
         review = speech.asr(runtime, timeline, out)
         review_key.write_text(audio_sha)
+    save(manifest, render_manifest(root, out))
     verify(root, timeline, review, out, fingerprint)
 
 
