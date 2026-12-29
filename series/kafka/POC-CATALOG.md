@@ -1,5 +1,7 @@
 # Danh mục POC
 
+**Tư liệu lộ trình ngắn v3.** Đang đề xuất gộp các chủ đề vào bài học khoảng 15 phút trong `LONGFORM-PLAN.json`. Bảng dưới là nguồn thiết kế thí nghiệm để tái sử dụng; không phải kế hoạch sản xuất bài dài đã được duyệt. Mỗi bài dài phải xác minh lại lab, bằng chứng và cách ghép trước khi chốt nội dung.
+
 Thiết kế thí nghiệm cho 45 tập, thuộc **master plan v3: chặng 1 đã duyệt, chặng 2–6 mới duyệt khung**. Đây là kế hoạch, chưa phải kết quả đã chạy; riêng tập 31–32 có POC làm tư liệu. Thứ tự học và kiến thức cần có nằm trong [ROADMAP.md](ROADMAP.md).
 
 ## Cách đọc

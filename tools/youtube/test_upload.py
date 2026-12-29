@@ -77,6 +77,18 @@ class Publish(unittest.TestCase):
             self.run_publish(send)
         send.assert_not_called()
 
+    def test_format_change_blocks_upload_and_public_record_of_old_video(self):
+        plan = flow.load()
+        plan["format_change"] = {"status": "awaiting_plan_approval"}
+        flow.save(plan)
+        send = MagicMock(return_value="VID")
+        with self.assertRaises(flow.Refuse):
+            self.run_publish(send)
+        with self.assertRaises(flow.Refuse):
+            upload.record(1, "VID", "public")
+        send.assert_not_called()
+        self.assertEqual(flow.load(), plan)
+
 
 if __name__ == "__main__":
     unittest.main()

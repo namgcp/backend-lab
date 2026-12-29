@@ -1,10 +1,10 @@
-# Backend Lab — video ngắn có POC
+# Backend Lab — học qua video và POC chạy thật
 
 Các video nối tiếp thành một chuỗi học công nghệ từ cơ bản tới nâng cao, từ lý thuyết tới thực hành, ứng dụng, kiến trúc và vận hành. Mỗi chuỗi được tổ chức thành một playlist YouTube có thứ tự học rõ ràng.
 
-Chuỗi đầu tiên: [Kafka từ cơ bản đến vận hành — lộ trình 45 tập](series/kafka/ROADMAP.md).
+Chuỗi đầu tiên: Kafka từ cơ bản đến vận hành. Đang chuyển sang video khoảng 15 phút và làm lại từ tập 01. Đề xuất v4 gộp 45 chủ đề thành 24 bài; đang chờ người dùng duyệt trên trang HTML tạo bằng `tools/workflow/page.py`. [Lộ trình v3](series/kafka/ROADMAP.md) được giữ làm tư liệu.
 
-**Master plan v3 đã duyệt chặng 1 (tập 01–11); các chặng sau mới duyệt khung.** [Quy trình mỗi ngày một video](WORKFLOW.md): soạn và chấm nhiều bản → người dùng duyệt nội dung → dựng → người dùng duyệt video → đăng YouTube.
+**Đề xuất master plan v4 đang chờ duyệt.** [Quy trình sản xuất](WORKFLOW.md): duyệt lộ trình mới → soạn và chấm nhiều bản → người dùng duyệt nội dung → dựng → người dùng duyệt video → đăng YouTube riêng tư. Các lời duyệt v3 chỉ thuộc định dạng ngắn cũ.
 
 Source được cập nhật theo từng tập. Mỗi tập đã phát hành gắn với commit/tag cố định; repo có mục lục dẫn tới video, còn metadata video dẫn tới đúng source. Xem [quy trình cập nhật repo và gắn link YouTube](series/kafka/SOURCE-WORKFLOW.md).
 
@@ -20,4 +20,4 @@ Tiêu chuẩn cho mọi video:
 
 Tập sau kế thừa kiến thức và môi trường của tập trước; mở đầu nhắc ngắn kiến thức cần có, kết thúc nối sang một câu hỏi của tập tiếp theo. Video lý thuyết có ví dụ chạy được; video thực hành giải thích cơ chế đằng sau kết quả.
 
-Bản thử đã dựng: [Kafka — một yêu cầu, hai lần trừ tiền](episodes/001-kafka-double-charge/README.md). Nội dung này thuộc phần ứng dụng, làm tư liệu cho tập 31–32 trong lộ trình mới. Đường dẫn cũ được giữ để các link đã gửi vẫn mở được; đây chưa phải tập 01 của playlist.
+Bản thử đã dựng: [Kafka — một yêu cầu, hai lần trừ tiền](episodes/001-kafka-double-charge/README.md). Nội dung này thuộc phần ứng dụng, làm tư liệu cho chủ đề trừ tiền lặp (tập 31–32 của v3, bài 16 trong đề xuất v4). Đường dẫn cũ được giữ để các link đã gửi vẫn mở được; đây chưa phải tập 01 của playlist.

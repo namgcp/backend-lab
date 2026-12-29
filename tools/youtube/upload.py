@@ -100,6 +100,7 @@ def send(request):
 
 def record(n, video_id, privacy):
     plan, config = flow.load(), json.loads(CONFIG.read_text())
+    flow.current_format_only(plan)
     ep = flow.episode(plan, n)
     done = ep.setdefault("youtube", {})
     same = done.get("video_id") == video_id
@@ -119,6 +120,7 @@ def publish(n, dry_run):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     plan, config = flow.load(), json.loads(CONFIG.read_text())
+    flow.current_format_only(plan)
     ep = flow.episode(plan, n)
     done = ep.setdefault("youtube", {})
     if ep["video_status"] != "published":

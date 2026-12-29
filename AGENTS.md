@@ -1,6 +1,6 @@
 # Hướng dẫn cho AI làm việc trong repo này
 
-Repo làm series video ngắn tiếng Việt "Kafka từ cơ bản đến vận hành", 45 tập, mỗi tập có thí nghiệm chạy thật. Trả lời người dùng bằng tiếng Việt.
+Repo làm series tiếng Việt "Kafka từ cơ bản đến vận hành", mỗi tập có thí nghiệm chạy thật. Người dùng đã yêu cầu chuyển sang video khoảng 15 phút và làm lại từ tập 01. Lộ trình v4 đang được đề xuất trong `series/kafka/LONGFORM-PLAN.json`: 24 bài, khoảng 12–18 phút, khung hình 16:9. Số bài, cách gộp và khung hình đang chờ duyệt; 45 chủ đề và các bản ngắn v3 là tư liệu cũ. Trả lời người dùng bằng tiếng Việt.
 
 ## Bắt đầu mỗi phiên
 
@@ -39,6 +39,7 @@ for d in shorts workflow youtube; do .venv/bin/python -B -m unittest discover -s
 
 ## Bàn giao ngày 28/12/2026 (xóa từng dòng khi xong)
 
-- Đang ở nhánh `episode/kafka-02`. Nhánh này còn chứa các sửa đổi công cụ chưa có trên `develop`; chúng vào `develop` khi tập 02 được duyệt và gộp. Đây là ngoại lệ một lần; từ tập 03 sửa công cụ trên `feature/…`.
+- Đang chuyển định dạng trên `feature/kafka-longform`, tách từ `episode/kafka-02` để giữ đủ công cụ đang có. Các sửa đổi công cụ của nhánh tập 02 vẫn chưa vào `develop`; chưa gộp hoặc đẩy trong lúc duyệt lộ trình mới. Các sửa công cụ mới làm trên nhánh `feature/…`.
+- Người dùng chọn “Làm lại từ tập 01”. Đang chờ duyệt lộ trình v4 trên trang HTML; không lấy lời duyệt nội dung/video ngắn cũ làm lời duyệt cho bản dài. `flow.py status` ưu tiên yêu cầu chuyển định dạng; các lệnh sản xuất/đăng bản cũ bị chặn trong lúc chuyển. Giữ nguyên MP4, evidence, lịch sử duyệt và YouTube riêng tư; chưa có video dài. Sau khi duyệt lộ trình phải triển khai vùng sản xuất và bộ dựng bài dài riêng trước khi dựng, không ghi đè thư mục video ngắn cũ.
 - **Tập 01**: đã duyệt, đã lên YouTube ở chế độ riêng tư. Người dùng chưa chọn công khai luôn hay sửa trước. Đề xuất sửa đã nêu với người dùng, **chưa được đồng ý**: cảnh 3 giải thích "Kafka là hệ thống nhận và lưu dữ liệu" ngay đầu cảnh; cảnh 5 bỏ câu "Đọc không có nghĩa là xóa đơn" vì trùng ý; cảnh 7 đổi câu cuối thành "Đọc xong, dữ liệu vẫn còn đó"; hiện địa chỉ `github.com/namgcp/backend-lab` trong hình. Nếu họ đồng ý, sao lưu `artifacts/video.mp4` trước khi dựng bản mới; video mới phải tải lên thành video khác.
 - Kênh YouTube chưa xác minh và chưa kết nối API.

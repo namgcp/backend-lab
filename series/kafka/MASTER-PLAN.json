@@ -1,7 +1,7 @@
 {
   "series": "Kafka từ cơ bản đến vận hành",
   "version": 3,
-  "status": "chapter_1_approved_later_chapters_outline_approved",
+  "status": "format_change_awaiting_plan_approval",
   "master_plan_approval": {
     "version": 3,
     "date": "2026-12-27",
@@ -497,5 +497,15 @@
       "content_approval": null,
       "video_status": "awaiting_content_approval"
     }
-  ]
+  ],
+  "format_change": {
+    "status": "awaiting_plan_approval",
+    "version": 4,
+    "requested_at": "2026-12-29T08:01:16+07:00",
+    "user_statement": "chuyển hướng t muốn làm videos dài khoảng 15p/ videos chứ không làm kiểu short như này",
+    "restart_statement": "Làm lại từ tập 01",
+    "proposal_path": "series/kafka/LONGFORM-PLAN.json",
+    "proposal_sha": "9c8bd57aca876762ea70ce49c48fb2ec04c3b55bbd095e6d913230fcdc4aa68a",
+    "previous_status": "chapter_1_approved_later_chapters_outline_approved"
+  }
 }

@@ -1,4 +1,6 @@
-# Kafka từ cơ bản đến vận hành — lộ trình playlist
+# Kafka từ cơ bản đến vận hành — lộ trình v3 được giữ làm tư liệu
+
+**Đang chuyển định dạng:** người dùng yêu cầu video khoảng 15 phút và làm lại từ tập 01. Lộ trình v4 trong `LONGFORM-PLAN.json` đang chờ duyệt trên trang HTML; đề xuất 24 bài gộp đủ các chủ đề bên dưới. Các trạng thái duyệt v3 trong tài liệu này chỉ áp dụng cho bản ngắn cũ.
 
 Trạng thái hiện tại: **master plan v3 đã được duyệt cho chặng 1 (tập 01–11); chặng 2–6 mới duyệt khung** (ngày 2026-12-27). Chi tiết chặng 2–6 cần duyệt lại trước khi soạn nội dung. Chỉ đi vào nội dung chi tiết từng tập sau khi có duyệt master plan; chỉ tạo giọng/dựng video sau khi người dùng duyệt content tập tương ứng. Xem [quy trình duyệt](APPROVAL-WORKFLOW.md).
 

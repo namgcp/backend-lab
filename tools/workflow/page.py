@@ -161,14 +161,65 @@ def digests():
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir())}
 
 
+def longform_values(plan, proposal):
+    fmt, eps = proposal["format"], proposal["episodes"]
+    one = proposal["episode_one"]
+    clock = lambda seconds: f"{seconds // 60:02}:{seconds % 60:02}"
+    timeline = "".join(f'<tr><th scope="row">{clock(s["start"])}–{clock(s["end"])}</th><td><strong>{e(s["title"])}</strong><p>{e(s["content"])}</p><p class="note">Hình: {e(s["visual"])}</p></td></tr>' for s in one["sections"])
+    principles = "".join(f"<li>{e(x)}</li>" for x in proposal["principles"])
+    road = f'''<section class="band" id="dinh-dang"><h2>Cách làm video dài</h2><ul>{principles}</ul></section>
+<section class="band tint" id="bai-dau"><h2>Bài 01: {e(one['title'])}</h2><p class="lead">{e(one['status'])}. Các mốc là thời lượng dự kiến, chưa phải log hay kết quả đã chạy.</p><p><strong>Chuẩn bị:</strong> {e(one['requirements'])}</p><table class="timeline"><thead><tr><th>Thời gian</th><th>Nội dung và hình ảnh</th></tr></thead><tbody>{timeline}</tbody></table></section>'''
+    for chapter in proposal["chapters"]:
+        road += f'<section class="band" id="chang-{chapter["number"]}"><h2>Chặng {chapter["number"]}. {e(chapter["title"])}</h2>'
+        for ep in eps:
+            if ep["chapter"] != chapter["number"]:
+                continue
+            old = ", ".join(f"{n:02}" for n in ep["legacy_episodes"])
+            pre = ", ".join(f"bài {n:02}" for n in ep["prerequisites"]) or "Chưa cần biết Kafka"
+            road += f'''<details class="ep" id="tap-{ep['number']:02}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip outline">Đề xuất</i></summary><div class="body"><dl class="plan">
+<div><dt>Mục tiêu sau bài</dt><dd>{e(ep['objective'])}</dd></div><div><dt>Thí nghiệm dự kiến</dt><dd>{e(ep['experiment'])}</dd></div><div><dt>Giới hạn cần kiểm chứng</dt><dd>{e(ep['limit'])}</dd></div><div><dt>Cần biết</dt><dd>{e(pre)}</dd></div><div><dt>Gộp các chủ đề cũ</dt><dd>{old}</dd></div></dl></div></details>'''
+        road += "</section>"
+    archive = ""
+    for ep in plan["episodes"]:
+        n = ep["number"]
+        if not ep.get("video_sha"):
+            continue
+        source = flow.video_file(n)
+        if source.is_file():
+            name = f"short-{n:02}.mp4"
+            shutil.copy(source, OUT / name)
+            archive += f'<details><summary>Bản ngắn cũ {n:02}: {e(ep["title"])}</summary><p>Tư liệu của định dạng cũ; lời duyệt cũ không áp dụng cho bài dài mới.</p><video controls playsinline preload="none" src="{name}" width="1080" height="1920"></video></details>'
+    road += f'<section class="band tint" id="tu-lieu"><h2>Tư liệu đã giữ lại</h2><p>Các MP4, source, log và lịch sử duyệt cũ được giữ nguyên. Video tập 01 trên YouTube vẫn riêng tư.</p>{archive}</section>'
+    lo, hi = fmt["range_seconds"]
+    return dict(TITLE=f"Lộ trình v{proposal['version']}: video khoảng 15 phút", SUB="Làm lại từ bài 01 theo yêu cầu của bạn. Đề xuất 24 bài thay cho 45 video ngắn đang chờ duyệt; chưa có kịch bản lời đọc hoặc video dài được duyệt.",
+        FACTS=f'<div><dd>{len(eps)}</dd><dt>bài đề xuất</dt></div><div><dd>{lo//60}–{hi//60}′</dd><dt>mỗi bài, mục tiêu 15′</dt></div><div><dd>16:9</dd><dt>khung hình đề xuất</dt></div>',
+        TIME=datetime.now().strftime("%H:%M ngày %d/%m/%Y"), LINK='<a href="#bai-dau">Xem cấu trúc bài 01</a>',
+        LINKS='<a href="#dinh-dang">Cách làm</a><a href="#bai-dau">Bài 01</a>' + "".join(f'<a href="#chang-{c["number"]}">Chặng {c["number"]}</a>' for c in proposal["chapters"]) + '<a href="#tu-lieu">Tư liệu cũ</a>',
+        INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt.", ROAD=road)
+
+
+def write_page(values):
+    page = Path(__file__).with_name("page.html").read_text()
+    for key, value in values.items():
+        page = page.replace("{{" + key + "}}", value)
+    (OUT / "index.html").write_text(page)
+    old = json.loads(PUBLISHED.read_text()) if PUBLISHED.is_file() else {}
+    new = digests()
+    print(json.dumps({"files": [{"as": k, "path": str(OUT / k)} for k, v in new.items() if old.get(k) != v], "remove": sorted(old.keys() - new.keys())}, ensure_ascii=False))
+
+
 def main():
     if "--published" in sys.argv:
         PUBLISHED.parent.mkdir(exist_ok=True)
         PUBLISHED.write_text(json.dumps(digests()))
         return
     plan = flow.load()
+    proposal = flow.format_proposal(plan) if plan.get("format_change") else None
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
+    if proposal:
+        write_page(longform_values(plan, proposal))
+        return
     eps, need, poc = plan["episodes"], rows(flow.SERIES / "ROADMAP.md"), rows(flow.SERIES / "POC-CATALOG.md")
     active = next((ep for ep in eps if state(plan, ep) in ("ask", "work")), None)
     title, sub = headline(plan, active)
@@ -180,16 +231,10 @@ def main():
         inside = [ep for ep in eps if ep["chapter"] == k]
         approved = "đã duyệt chi tiết" if not flow.outlined_only(plan, c["first_episode"]) else "mới duyệt khung"
         road += f'''<section class="band{" tint" if k % 2 == 0 else ""}" id="chang-{k}"><h2>Chặng {k}. {e(c["title"])}</h2><p class="lead">{e(need[f"chặng {k}"][2])}.</p><p class="note">Tập {c["first_episode"]:02} đến {c["last_episode"]:02}, {approved}.</p>''' + "".join(episode(plan, ep, need[f"{ep['number']:02}"], poc[f"{ep['number']:02}"], ep is active) for ep in inside) + "</section>"
-    page = Path(__file__).with_name("page.html").read_text()
     links = "".join(f'<a href="#chang-{c["number"]}">Chặng {c["number"]}</a>' for c in plan["chapters"])
     link = f'<a href="#tap-{active["number"]:02}">Tới tập {active["number"]:02}</a>' if active else ""
-    for key, value in {"TITLE": e(title), "SUB": e(sub), "FACTS": "".join(f"<div><dd>{a}</dd><dt>{b}</dt></div>" for a, b in facts), "TIME": datetime.now().strftime("%H:%M ngày %d/%m/%Y"),
-                       "LINK": link, "LINKS": links, "ROAD": road}.items():
-        page = page.replace("{{" + key + "}}", value)
-    (OUT / "index.html").write_text(page)
-    old = json.loads(PUBLISHED.read_text()) if PUBLISHED.is_file() else {}
-    new = digests()
-    print(json.dumps({"files": [{"as": k, "path": str(OUT / k)} for k, v in new.items() if old.get(k) != v], "remove": sorted(old.keys() - new.keys())}, ensure_ascii=False))
+    write_page({"TITLE": e(title), "SUB": e(sub), "FACTS": "".join(f"<div><dd>{a}</dd><dt>{b}</dt></div>" for a, b in facts), "TIME": datetime.now().strftime("%H:%M ngày %d/%m/%Y"),
+        "LINK": link, "LINKS": links, "ROAD": road, "INTRO": "45 video ngắn, mỗi video trả lời một câu hỏi về Kafka và có một thí nghiệm chạy thật. Người xem đi từ chỗ chưa biết gì tới lúc vận hành được hệ thống có Kafka."})
 
 
 if __name__ == "__main__":

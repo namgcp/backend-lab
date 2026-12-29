@@ -1,0 +1,216 @@
+{
+  "version": 4,
+  "title": "Kafka từ cơ bản đến vận hành — bài học khoảng 15 phút",
+  "format": {
+    "target_seconds": 900,
+    "range_seconds": [720, 1080],
+    "resolution": [1920, 1080],
+    "aspect_ratio": "16:9",
+    "restart_episode": 1,
+    "voice": "Hải Đăng",
+    "description": "Mỗi bài giải quyết một vấn đề hoàn chỉnh bằng giải thích, thao tác thật, thí nghiệm lỗi, đối chiếu bằng chứng và bài tự làm. Thời lượng là mục tiêu biên tập, không kéo dài bằng cảnh tĩnh hoặc đọc chậm."
+  },
+  "principles": [
+    "24 bài là đề xuất gộp 45 chủ đề cũ, khoảng 6 giờ học ở mức 15 phút mỗi bài. Số bài và khung hình ngang đang chờ bạn duyệt cùng lộ trình.",
+    "Người học thấy đủ lệnh, cấu hình cần sửa và cách đọc kết quả để làm lại thí nghiệm. Giữ thao tác có ý nghĩa; cắt thời gian chờ và ghi rõ đoạn đã rút gọn.",
+    "Mỗi bài có mục tiêu, kiến thức cần biết, phần giải thích, thí nghiệm chính, một lỗi hoặc biến thể và bài tự làm có tiêu chí kiểm tra.",
+    "Sơ đồ giải thích luồng và trạng thái; terminal, code và biểu đồ chiếm phần chính khi thực hành. Có chương để tìm lại từng phần, phụ đề và liên kết source đúng phiên bản.",
+    "Chỉ đưa log, số đo và kết luận từ lần chạy thật vào kịch bản cuối. Các thí nghiệm bên dưới là thiết kế, chưa phải kết quả đã kiểm chứng.",
+    "Lập ít nhất ba kịch bản có góc mở khác nhau, bốn agent chấm độc lập và chấm lại sau sửa. Góc người lướt Shorts đổi thành người học video dài: nhịp học, điểm dễ bỏ dở, khả năng theo thao tác.",
+    "Duyệt lộ trình mới, rồi duyệt riêng lời đọc và nội dung từng bài trước khi tạo giọng; dựng xong phải duyệt video trước khi đăng riêng tư. Lời duyệt bản ngắn cũ chỉ áp dụng cho bản đó.",
+    "Giữ các video ngắn, source, log, lịch sử duyệt và video YouTube riêng tư làm tư liệu. Làm lại bài 01; không ghi đè MP4 cũ hoặc dùng lại mã video YouTube cũ cho bản dài.",
+    "Đây là lộ trình và đề cương mới; chưa có video 15 phút được sản xuất. Mỗi bài dài sẽ có chương và bản duyệt riêng để có thể sửa từng phần, đồng thời giữ lại bản đã gửi trước đó."
+  ],
+  "chapters": [
+    {"number": 1, "title": "Nền tảng và thực hành đầu tiên", "first_episode": 1, "last_episode": 4},
+    {"number": 2, "title": "Consumer, vị trí đọc và lỗi", "first_episode": 5, "last_episode": 8},
+    {"number": 3, "title": "Producer và lưu trữ", "first_episode": 9, "last_episode": 12},
+    {"number": 4, "title": "Cụm Kafka và độ bền", "first_episode": 13, "last_episode": 15},
+    {"number": 5, "title": "Kết hợp database và xử lý nghiệp vụ", "first_episode": 16, "last_episode": 21},
+    {"number": 6, "title": "Kiến trúc và vận hành", "first_episode": 22, "last_episode": 24}
+  ],
+  "episodes": [
+    {
+      "number": 1, "chapter": 1, "title": "Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối",
+      "legacy_episodes": [1, 2, 3], "prerequisites": [],
+      "objective": "Tự bật Kafka local, gửi và nhận một đơn; gọi đúng tên producer, broker, consumer và giải thích điều quan sát được khi consumer tắt.",
+      "experiment": "Dựng môi trường, chạy bên nhận và bên gửi, đối chiếu mã đơn; tắt bên nhận trước khi gửi thêm đơn rồi mở lại. Có một lượt gửi khi broker dừng để phân biệt hai loại lỗi.",
+      "limit": "Một broker local; thí nghiệm consumer tắt không chứng minh chịu lỗi broker hoặc bảo đảm không mất dữ liệu trong mọi tình huống."
+    },
+    {
+      "number": 2, "chapter": 1, "title": "Bên trong Kafka: record, topic, partition và offset",
+      "legacy_episodes": [4, 5, 6], "prerequisites": [1],
+      "objective": "Đọc được các trường của record và tìm đúng một record bằng topic, partition, offset.",
+      "experiment": "Gửi hai loại sự kiện vào hai topic; mở key, value, timestamp, headers; so topic một và ba partition, tìm hai record có cùng offset nhưng khác partition.",
+      "limit": "Phân biệt cách record được lưu với ý nghĩa nghiệp vụ của payload; không dùng offset làm mã định danh chung cho cả topic."
+    },
+    {
+      "number": 3, "chapter": 1, "title": "Chọn key thế nào để giữ đúng thứ tự sự kiện?",
+      "legacy_episodes": [7, 8], "prerequisites": [2],
+      "objective": "Chọn key theo yêu cầu nghiệp vụ, nhận biết phạm vi thứ tự và rủi ro partition nóng.",
+      "experiment": "Gửi chuỗi trạng thái đơn hàng với key khác nhau, đối chiếu partition và thứ tự; tạo một key quá nhiều dữ liệu, sau đó thử tăng số partition.",
+      "limit": "Ghi rõ partitioner, client, cấu hình và cách tạo dữ liệu; không hứa thứ tự toàn topic hoặc cho mọi cấu hình producer."
+    },
+    {
+      "number": 4, "chapter": 1, "title": "Đọc lại dữ liệu, consumer group và cách chia việc",
+      "legacy_episodes": [9, 10, 11], "prerequisites": [2, 3],
+      "objective": "Phân biệt phát lại lịch sử, hai nhóm cùng đọc và nhiều consumer chia việc trong một nhóm.",
+      "experiment": "Phát lại dữ liệu bằng nhóm mới; chạy nhóm bếp và thống kê; với ba partition tăng từ một tới bốn consumer và xem phân công thực tế.",
+      "limit": "Nhắc dữ liệu phải còn trong retention; tăng consumer vượt số partition không tạo thêm partition để chia."
+    },
+    {
+      "number": 5, "chapter": 2, "title": "Đọc cấu hình Kafka: đặt ở đâu và giá trị nào có hiệu lực?",
+      "legacy_episodes": [12], "prerequisites": [1, 2, 4],
+      "objective": "Tách cấu hình broker, topic, producer, consumer; tìm đúng nguồn giá trị và kiểm tra giá trị có hiệu lực.",
+      "experiment": "Sửa một cấu hình tại đúng và sai nơi, đối chiếu công cụ mô tả và log; theo dấu địa chỉ client nhận lại khi kết nối từ host và container.",
+      "limit": "Dùng đúng client và phiên bản đã ghim; không chép mặc định Java sang Python/librdkafka."
+    },
+    {
+      "number": 6, "chapter": 2, "title": "Consumer đọc tiếp từ đâu? Commit offset, auto commit và reset",
+      "legacy_episodes": [13, 14, 15], "prerequisites": [4, 5],
+      "objective": "Phân biệt vị trí đang đọc, vị trí đã lưu và trường hợp dùng auto.offset.reset.",
+      "experiment": "Đọc một dãy record, lưu offset rồi khởi động lại; so nhóm mới và nhóm đã có offset; đổi auto commit và auto offset store với điểm dừng xác định.",
+      "limit": "Không đồng nhất commit với xử lý nghiệp vụ thành công; trình bày theo hành vi thực tế của client đã chọn."
+    },
+    {
+      "number": 7, "chapter": 2, "title": "Consumer đổi người: rebalance và xử lý quá lâu",
+      "legacy_episodes": [16, 17], "prerequisites": [4, 5, 6],
+      "objective": "Đọc được timeline phân công partition và liên hệ thời gian xử lý với vòng poll.",
+      "experiment": "Thêm, rút consumer rồi làm một lượt xử lý lâu hơn giới hạn đã đặt; ghi callback, khoảng dừng và ai nhận partition.",
+      "limit": "Ghi rõ group protocol và assignor; không suy rộng số đo gián đoạn sang cụm khác."
+    },
+    {
+      "number": 8, "chapter": 2, "title": "Consumer crash và backlog: chỗ nào mất, chỗ nào lặp?",
+      "legacy_episodes": [18, 19], "prerequisites": [6, 7],
+      "objective": "Chỉ ra cửa sổ lỗi giữa đọc, xử lý, commit; dùng lag để mô tả tồn đọng và thử cách khôi phục.",
+      "experiment": "Kill tại các mốc trước và sau xử lý, đối chiếu đầu ra; tạo backlog có kiểm soát rồi tăng consumer và thử nút thắt xử lý chậm.",
+      "limit": "Lag không phải độ trễ nghiệp vụ đầy đủ; thêm consumer không mặc nhiên giải quyết mọi nút thắt."
+    },
+    {
+      "number": 9, "chapter": 3, "title": "Gửi dữ liệu khi mạng lỗi: retry, timeout và xác nhận gửi",
+      "legacy_episodes": [20], "prerequisites": [5, 6],
+      "objective": "Phân biệt ứng dụng gọi gửi, dữ liệu vào hàng đợi và kết quả delivery callback.",
+      "experiment": "Ngắt kết nối ngắn và dài hơn giới hạn đã đặt, theo dõi từng mã record, lỗi hàng đợi và kết quả cuối cùng.",
+      "limit": "Không coi gọi send thành công là broker đã lưu; kết luận phải gắn với acks và cấu hình của lần chạy."
+    },
+    {
+      "number": 10, "chapter": 3, "title": "Đo rồi chỉnh producer: batch, linger và compression",
+      "legacy_episodes": [21, 22], "prerequisites": [5, 9],
+      "objective": "Đọc đánh đổi giữa độ trễ, số request, dung lượng và CPU bằng số đo cùng điều kiện.",
+      "experiment": "Chạy tải thấp và tải cao, đổi từng biến; so dữ liệu JSON dễ nén với dữ liệu đã nén. Vẽ biểu đồ từ lần chạy, nêu cách đo và lượt lặp.",
+      "limit": "Không đưa ra bộ config tốt nhất cho mọi hệ thống; chỉ kết luận trong tải và môi trường đã đo."
+    },
+    {
+      "number": 11, "chapter": 3, "title": "Kafka giữ dữ liệu bao lâu? Segment và retention",
+      "legacy_episodes": [23], "prerequisites": [2, 4, 5],
+      "objective": "Phân biệt hết hạn theo chính sách và lúc dữ liệu thực sự được dọn.",
+      "experiment": "Ghi đủ dữ liệu hoặc dùng thời gian roll phù hợp, theo dõi segment đóng và bị xóa; so retention theo thời gian và dung lượng.",
+      "limit": "Không hứa xóa đúng một giây cụ thể; chèn time-lapse có nhãn khi thời gian dọn dài hơn đoạn video."
+    },
+    {
+      "number": 12, "chapter": 3, "title": "Log compaction: dựng lại trạng thái mới nhất theo key",
+      "legacy_episodes": [24], "prerequisites": [3, 11],
+      "objective": "Phân biệt lưu lịch sử và compact, hiểu dữ liệu trước và sau dọn cùng vai trò tombstone.",
+      "experiment": "Gửi nhiều giá trị cho từng key, quan sát topic thường và compact qua thời gian; gửi tombstone rồi dựng lại bảng trạng thái.",
+      "limit": "Compaction không xóa tức thì và không bảo đảm tại mọi thời điểm chỉ có một record cho mỗi key."
+    },
+    {
+      "number": 13, "chapter": 4, "title": "Dựng cụm ba broker: replica, leader, follower và ISR",
+      "legacy_episodes": [25, 26], "prerequisites": [2, 5, 9],
+      "objective": "Đọc được metadata của topic và chỉ ra vị trí bản sao, leader và ISR.",
+      "experiment": "Dựng topology riêng, tạo topic có replica, dừng follower rồi bật lại; đối chiếu metadata và log bắt kịp.",
+      "limit": "Tách vai trò broker và controller; không coi nhiều container trên một máy là nhiều miền lỗi độc lập."
+    },
+    {
+      "number": 14, "chapter": 4, "title": "Khi nào được báo gửi thành công? acks và min ISR",
+      "legacy_episodes": [27, 28], "prerequisites": [9, 13],
+      "objective": "Giải thích điều kiện xác nhận và từ chối ghi theo cấu hình cùng trạng thái replica.",
+      "experiment": "Lập ma trận acks, min.insync.replicas và số replica khả dụng; dừng từng bên, ghi delivery callback và metadata cùng thời điểm.",
+      "limit": "Không diễn giải acks=all thành luôn chờ tất cả broker trong cụm; không hứa mất hoặc không mất nếu chưa có bằng chứng phù hợp."
+    },
+    {
+      "number": 15, "chapter": 4, "title": "Broker chết và producer gửi lại: phục hồi, mất và lặp",
+      "legacy_episodes": [29, 30], "prerequisites": [13, 14],
+      "objective": "Đọc timeline failover, đối chiếu record đã xác nhận và tách retry của producer khỏi gửi lặp từ ứng dụng.",
+      "experiment": "Dừng leader giữa tải có mã record; tạo điều kiện retry có kiểm soát và so idempotence bật/tắt; gọi gửi hai lần từ ứng dụng.",
+      "limit": "Kịch bản không tái hiện được phải ghi là không tái hiện; idempotence của producer không thay thế chống lặp nghiệp vụ."
+    },
+    {
+      "number": 16, "chapter": 5, "title": "Vì sao trừ tiền hai lần? Sửa bằng khóa nghiệp vụ và DB transaction",
+      "legacy_episodes": [31, 32], "prerequisites": [6, 8, 15],
+      "objective": "Tái hiện tác động nghiệp vụ lặp và kiểm chứng cách chống lặp trong cùng transaction database.",
+      "experiment": "Chạy lại POC ví điện tử trên baseline được xác minh; kill sau ghi DB trước commit offset, rồi so bản sửa; thử gửi cùng khóa ở offset khác.",
+      "limit": "Khóa Kafka và khóa nghiệp vụ có vai trò khác nhau; các kết luận về cạnh tranh cần test đồng thời thật."
+    },
+    {
+      "number": 17, "chapter": 5, "title": "Ghi database rồi phát event: hai bước có thể lệch nhau ở đâu?",
+      "legacy_episodes": [33], "prerequisites": [9, 16],
+      "objective": "Vẽ được hai cửa sổ lỗi khi ghi DB và gửi event theo hai thứ tự.",
+      "experiment": "Crash giữa hai bước theo cả hai thứ tự, đối chiếu mã nghiệp vụ trong DB và event; lặp lại các điểm lỗi có seed.",
+      "limit": "Không gọi việc đổi thứ tự hai thao tác là một giao dịch nguyên tử; tách tình huống chưa rõ kết quả gửi."
+    },
+    {
+      "number": 18, "chapter": 5, "title": "Kafka transaction giải quyết tới đâu?",
+      "legacy_episodes": [34], "prerequisites": [6, 8, 15, 17],
+      "objective": "Phân biệt phạm vi read-process-write trong Kafka với thao tác bên ngoài Kafka.",
+      "experiment": "Ghi nhiều đầu ra và offset trong transaction rồi commit hoặc abort; so hai isolation level, thêm ghi DB để đối chiếu phạm vi.",
+      "limit": "Không hứa exactly-once cho email, HTTP hoặc database chỉ vì bật Kafka transaction."
+    },
+    {
+      "number": 19, "chapter": 5, "title": "Transactional outbox: làm đúng cả lúc relay chết",
+      "legacy_episodes": [35, 36], "prerequisites": [16, 17, 18],
+      "objective": "Lưu nghiệp vụ và ý định phát cùng DB transaction, nhận ra cửa sổ gửi lặp ở relay.",
+      "experiment": "Crash trước và sau commit DB; crash relay sau gửi nhưng trước đánh dấu; đối chiếu outbox, topic và consumer chống lặp.",
+      "limit": "Outbox không tự loại bỏ mọi sự kiện lặp; chỉ kết luận về bản relay đã triển khai và kiểm chứng."
+    },
+    {
+      "number": 20, "chapter": 5, "title": "Đổi schema khi consumer cũ vẫn đang chạy",
+      "legacy_episodes": [37], "prerequisites": [2, 8, 19],
+      "objective": "Lập ma trận producer mới/cũ và consumer mới/cũ, chọn thứ tự triển khai có kiểm chứng.",
+      "experiment": "Thêm, bỏ, đổi trường trong dữ liệu mẫu; cho hai bản consumer đọc đồng thời và phát lại dữ liệu lịch sử.",
+      "limit": "Phân biệt tương thích cấu trúc với tương thích ý nghĩa nghiệp vụ; không suy một ví dụ JSON ra mọi hệ thống schema."
+    },
+    {
+      "number": 21, "chapter": 5, "title": "Xử lý record lỗi: retry, dead-letter và đưa trở lại luồng",
+      "legacy_episodes": [38, 39, 40], "prerequisites": [3, 7, 8, 16, 20],
+      "objective": "Theo dấu một record qua thử lại, cách ly, sửa nguyên nhân và phát lại có giới hạn.",
+      "experiment": "Gây lỗi tạm thời và lỗi dữ liệu, giới hạn lượt retry; lưu ngữ cảnh DLT, sửa lỗi rồi replay một lô nhỏ có chống lặp và điều kiện dừng.",
+      "limit": "Nêu tác động của retry tới thứ tự; DLT không tự làm nghiệp vụ thành công và replay có thể tạo tác động lặp."
+    },
+    {
+      "number": 22, "chapter": 6, "title": "Thiết kế hệ thống đơn hàng và chọn năng lực từ số đo",
+      "legacy_episodes": [41, 42], "prerequisites": [4, 8, 10, 13, 19, 21],
+      "objective": "Giải thích chỗ cần Kafka và chọn phương án partition, consumer theo tải cùng yêu cầu nghiệp vụ.",
+      "experiment": "Dựng sơ đồ theo yêu cầu cho trước, đo tải trên mô hình có giới hạn, thay một biến và quan sát nút thắt.",
+      "limit": "Benchmark local không phải cam kết năng lực production; ghi rõ phần suy luận và phần đã đo."
+    },
+    {
+      "number": 23, "chapter": 6, "title": "Bảo mật Kafka: kết nối được chưa có nghĩa được đọc và ghi",
+      "legacy_episodes": [43], "prerequisites": [4, 5, 13],
+      "objective": "Phân biệt mã hóa đường truyền, xác thực danh tính và quyền truy cập.",
+      "experiment": "Dùng môi trường riêng với thông tin giả lập; thử client hợp lệ, sai danh tính và thiếu quyền, đối chiếu kết quả với ACL.",
+      "limit": "Không đưa bí mật thật vào source hoặc hình; cấu hình lab không được coi là cấu hình production hoàn chỉnh."
+    },
+    {
+      "number": 24, "chapter": 6, "title": "Diễn tập vận hành: từ metric tới hành động và bàn giao cho người",
+      "legacy_episodes": [44, 45], "prerequisites": [7, 8, 13, 15, 21, 22, 23],
+      "objective": "Dùng metric và log để chọn hành động, điều kiện dừng, rollback và chuyển sự cố cho người.",
+      "experiment": "Diễn tập một sự cố có tải, dashboard và runbook; ghi quyết định theo mốc thời gian, thử khôi phục rồi đối chiếu dữ liệu nghiệp vụ.",
+      "limit": "Không tự động xóa dữ liệu hoặc đổi offset chỉ để hết cảnh báo; phân biệt hệ thống phục hồi với dữ liệu nghiệp vụ đã được đối soát."
+    }
+  ],
+  "episode_one": {
+    "title": "Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối",
+    "status": "Đề cương để duyệt hướng làm; chưa phải kịch bản lời đọc",
+    "requirements": "Biết chạy lệnh terminal và đọc Python cơ bản; cần Docker, Git và môi trường Python theo hướng dẫn repo. Kiểm tra phiên bản và khả năng chạy lại trước khi chốt kịch bản.",
+    "sections": [
+      {"start": 0, "end": 60, "title": "Bài toán và kết quả sẽ tự làm được", "content": "Đặt câu hỏi: bên bếp tắt thì đơn đi đâu? Cho xem luồng mẫu và nói rõ sản phẩm cuối bài.", "visual": "Demo ngắn từ lần chạy thật, rồi sơ đồ ba bên."},
+      {"start": 60, "end": 210, "title": "Mô hình producer, Kafka và consumer", "content": "Đi theo một mã đơn; phân biệt chương trình đặt món, nơi nhận/lưu và chương trình bếp. Giới thiệu đủ thuật ngữ cần dùng trong bài.", "visual": "Sơ đồ ngang, nhấn từng thành phần theo lời giải thích."},
+      {"start": 210, "end": 390, "title": "Dựng môi trường local và kiểm tra đã sẵn sàng", "content": "Mở đúng thư mục lab, giải thích phần cần biết trong compose, chạy lệnh bật và kiểm tra trạng thái. Chỉ ra địa chỉ host/container ở mức cần cho bài.", "visual": "Terminal và cấu hình thật, phóng phần đang thao tác; ghi rõ thời gian chờ đã cắt."},
+      {"start": 390, "end": 570, "title": "Gửi và nhận đơn đầu tiên", "content": "Đọc phần code gửi/nhận liên quan, chạy hai phía, giải thích từng đầu ra và đối chiếu đúng mã đơn.", "visual": "Hai terminal có nhãn; code xuất hiện khi giải thích thao tác tương ứng."},
+      {"start": 570, "end": 750, "title": "Thí nghiệm: tắt bên nhận và tắt Kafka", "content": "Cho người học dự đoán; tắt consumer, gửi đơn, bật lại và đối chiếu. Thử một lượt khi Kafka dừng, quan sát kết quả gửi và giải thích sự khác biệt.", "visual": "Timeline dựng từ log thật; trạng thái ba bên bám theo lần chạy."},
+      {"start": 750, "end": 840, "title": "Giải thích kết quả, giới hạn và lỗi thường gặp", "content": "Tách điều đã chứng minh khỏi điều chưa thử; hướng dẫn đọc lỗi kết nối, nhắc một broker local và dữ liệu không được giữ vô hạn.", "visual": "Bảng điều kiện, quan sát, kết luận; chỉ dùng lỗi đã tái hiện."},
+      {"start": 840, "end": 900, "title": "Bài tự làm, tổng kết và dọn môi trường", "content": "Yêu cầu gửi một mã đơn mới khi consumer tắt rồi kiểm tra sau khi mở; tiêu chí là đối chiếu đủ mã và thứ tự thao tác. Chạy make down, nhắc ba vai trò và dẫn sang cấu trúc dữ liệu ở bài 02.", "visual": "Đề bài và tiêu chí kiểm tra, lệnh dọn môi trường, liên kết source."}
+    ]
+  }
+}

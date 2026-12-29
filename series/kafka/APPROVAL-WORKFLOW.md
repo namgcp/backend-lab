@@ -1,5 +1,7 @@
 # Duyệt master plan, nội dung và sản xuất
 
+**Ưu tiên hiện tại:** người dùng đã yêu cầu chuyển sang video khoảng 15 phút và chọn làm lại từ tập 01. Đề xuất v4, 24 bài, đang chờ duyệt trên trang HTML. Các lời duyệt v3 và lời duyệt của hai bản ngắn cũ được giữ làm lịch sử, không phải lời duyệt nội dung/video dài. Chưa tạo giọng mới trước khi có kịch bản dài cụ thể đã được người dùng duyệt.
+
 Các bước và lệnh cụ thể mỗi ngày nằm ở [WORKFLOW.md](../../WORKFLOW.md). File này giữ nguyên tắc duyệt.
 
 Quy trình do người dùng yêu cầu: đọc và duyệt master plan trước; sau đó làm chi tiết từng tập; người dùng duyệt content rồi mới sản xuất video.
