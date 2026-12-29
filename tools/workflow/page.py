@@ -232,7 +232,9 @@ def longform_values(plan, proposal):
             pre = ", ".join(f"bài {n:02}" for n in ep["prerequisites"]) or "Chưa cần biết Kafka"
             current = plan["episodes"][ep["number"] - 1] if approved else None
             label = STATES[state(plan, current)] if current else "Đề xuất"
-            content = longform_content(ep["number"]) if approved else ""
+            content = longform_content(ep["number"]) if approved and current.get("content_status") != "changes_requested" else ""
+            if approved and current.get("content_status") == "changes_requested":
+                content = '<section><h4>Đang sửa theo góp ý của bạn</h4><p>Bản trước đã được rút khỏi phần duyệt. Hướng mới tập trung chia sẻ và hướng dẫn bằng hình có diễn biến; source chỉ làm bằng chứng đi kèm. Bản mới sẽ hiện tại đây sau vòng chấm.</p></section>'
             road += f'''<details class="ep" id="tap-{ep['number']:02}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip {'ask' if current and state(plan, current) == 'ask' else 'outline'}">{label}</i></summary><div class="body">{content}<dl class="plan">
 <div><dt>Mục tiêu sau bài</dt><dd>{e(ep['objective'])}</dd></div><div><dt>Thí nghiệm dự kiến</dt><dd>{e(ep['experiment'])}</dd></div><div><dt>Giới hạn cần kiểm chứng</dt><dd>{e(ep['limit'])}</dd></div><div><dt>Cần biết</dt><dd>{e(pre)}</dd></div><div><dt>Gộp các chủ đề cũ</dt><dd>{old}</dd></div></dl></div></details>'''
         road += "</section>"
