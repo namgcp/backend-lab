@@ -230,7 +230,7 @@ def render(story,scene,number,data,phase=1):
         c.d.rounded_rectangle((420,970,1500,1038),radius=24,fill=PANEL)
         c.text((960,1004),command,29,TEAL,True)
     if v.get('show_source') and scene['id'] in ('prepare','recap'):
-        c.text((960,1015),'github.com/namgcp/backend-lab',24,DIM)
+        c.text((960,1015),'github.com/namgcp/backend-lab',28,INK)
     # Mã cảnh để đối chiếu ở trang duyệt; không dùng đoạn mô tả dài trên hình.
     c.text((1845,45),f'{number:02}',25,DIM)
     if len(c.words)>18:
