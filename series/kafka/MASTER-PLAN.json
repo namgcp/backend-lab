@@ -118,10 +118,20 @@
           "at": "2026-12-29T12:28:30+07:00",
           "step": "content_ready",
           "version": 2
+        },
+        {
+          "at": "2026-12-29T12:52:41+07:00",
+          "step": "content_changes",
+          "note": "nhiều chữ quá không hấp dẫn chút nào."
+        },
+        {
+          "at": "2026-12-29T13:09:29+07:00",
+          "step": "content_ready",
+          "version": 3
         }
       ],
-      "content_version": 2,
-      "content_sha": "b8c3df520afcb6b31d5965601e80898b49e8523399f042905f5f454f692968ca"
+      "content_version": 3,
+      "content_sha": "32261f999b6ee6c9ba02d043c6821bf21742e89f19d6c750dd462d5daa62212e"
     },
     {
       "number": 2,

@@ -1,6 +1,6 @@
 # Bài 01 — Kafka là gì? Tự chạy một luồng đơn hàng từ đầu đến cuối
 
-Định dạng: 16:9, mục tiêu khoảng 15 phút. V1 bị người dùng bác phần hình và cách đặt source vào video. V2 được viết lại theo hướng chia sẻ và hướng dẫn bằng tình huống, hình có diễn biến và kết quả. Source Spring chỉ là bằng chứng/tài liệu đi kèm. Chưa tạo giọng hoặc video.
+Định dạng: 16:9, mục tiêu khoảng 15 phút. V1 bị bác phần code, v2 bị bác vì quá nhiều chữ. V3 giữ mạch bản B nhưng hình chuyển sang đối tượng, trạng thái và hành động; mỗi khung chỉ 5–13 từ, không bảng/khung chốt ý. Source Spring chỉ là bằng chứng/tài liệu đi kèm. Chưa tạo giọng hoặc video.
 
 ## Mục tiêu
 
@@ -33,11 +33,13 @@ Java cơ bản, cách khởi động ứng dụng Spring Boot, terminal, Docker 
 - Timestamp dòng nhận DH-004 sớm hơn dòng SENT 2 ms; thứ tự in log ở hai tiến trình không phải thứ tự nhân quả bắt buộc. Không kết luận độ trễ từ hai dòng đó.
 - Lượt phục hồi giữ volume, không thử mất dữ liệu broker. `make down` xóa dữ liệu riêng lab và chỉ chạy sau khi xong lượt thử.
 
-## Kịch bản v2
+## Kịch bản và hình v3
 
 Ba bản v2 đầy đủ ở `content/reviews/01/v2/`: A mở bằng câu hỏi bếp tắt, B mở bằng một lượt gửi/nhận thật rồi tự thử, C mở bằng ý nghĩa chữ thành công. B được chọn 2/4 phiếu; A và C mỗi bản 1 phiếu. Bản sửa có 20 cảnh và ba trạng thái hình cho mỗi cảnh, dự kiến 900 giây. Phần source, cấu hình, constructor và code gửi/nhận không còn xuất hiện trong video. Kết quả chấm và hash của đúng bản v2 nằm ở `content/reviews/01.json`; v1 được giữ riêng làm lịch sử, không dùng điểm v1 để duyệt v2.
 
 Vòng cuối v2: người mới 8,8; kỹ sư 9,3; người học video dài 8,8; biên tập 8,8. Cả bốn không còn lỗi phải sửa. Đây là nhận định agent, chưa phải thử với khán giả hoặc số đo giữ chân/thời lượng video.
+
+V3 được cả bốn agent chấm lại độc lập theo phản hồi ít chữ: người mới 8,9; kỹ sư 9,2; người học video dài 8,5; biên tập 8,9, không còn lỗi phải sửa. Tiêu đề dài, thẻ giải thích và bảng đã bị bỏ khỏi hình. Trang review mở bằng gallery, lời đọc/ghi chú/tài liệu đặt trong mục mở riêng. Điểm không chứng minh video đã hấp dẫn suốt 15 phút; cần đo nhịp cùng giọng và chuyển động sau khi nội dung được duyệt.
 
 Các ghi chú dành cho vòng sản xuất: đo nhịp giọng thật; hình chuyển theo lời; mỗi nhịp hướng dẫn tối đa một lệnh ngắn; kết quả thật chỉ trích ngắn để đối chiếu. Không dựng các khung preview thành video giữ nguyên nhiều giây. Giữ đúng bằng chứng và chốt snapshot source khi phát hành. Không đổi lời hoặc lệnh sau duyệt mà không quay lại cửa nội dung.
 

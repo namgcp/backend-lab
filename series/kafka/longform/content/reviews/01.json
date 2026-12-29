@@ -1,7 +1,7 @@
 {
   "episode": 1,
   "format": "longform-16:9",
-  "revision": 2,
+  "revision": 3,
   "candidate_folder": "01/v2",
   "method": "Ba kịch bản v2 mới; bốn agent chấm độc lập, không thấy ý kiến nhau. V1 lưu riêng và không dùng điểm v1 để duyệt v2. Điểm là nhận định agent, chưa phải thử với khán giả.",
   "user_feedback": "Không nhúng source vào video; video chia sẻ và hướng dẫn. Source Spring chỉ làm bằng chứng và tài liệu đi kèm.",
@@ -83,6 +83,36 @@
         "nguoi_luot": "Các cảnh đã có diễn biến trạng thái thực; không còn lỗi bắt buộc trong mạch video chia sẻ và hướng dẫn.",
         "bien_tap": "Đã kiểm tra trực tiếp hook, lệnh dừng/bật và gửi, phân biệt gửi/nghiệp vụ; lời và hình khớp, không còn lỗi bắt buộc."
       }
+    },
+    {
+      "round": 3,
+      "revision": 3,
+      "script_sha": "32261f999b6ee6c9ba02d043c6821bf21742e89f19d6c750dd462d5daa62212e",
+      "scores": {
+        "nguoi_moi": 8.9,
+        "ky_su": 9.2,
+        "nguoi_luot": 8.5,
+        "bien_tap": 8.9
+      },
+      "agent_tasks": {
+        "nguoi_moi": "/root/review_newcomer_v2",
+        "ky_su": "/root/review_engineer",
+        "nguoi_luot": "/root/review_learner",
+        "bien_tap": "/root/review_editor"
+      },
+      "must_fix": [],
+      "open_suggestions": [
+        "Sau khi duyệt nội dung, kiểm tra nhịp chuyển động cùng giọng; keyframe chưa chứng minh video cuốn hút suốt15phút.",
+        "Có thể dùng cận cảnh thẻ đơn khi quay lại cùng một sơ đồ để tránh lặp bố cục.",
+        "Tăng tương phản repo, không thêm chữ; đã chỉnh trước khi gửi bản hình mới."
+      ],
+      "conclusions": {
+        "nguoi_moi": "Ít chữ vẫn theo được nhờ vật thể, mã đơn và trạng thái; không có lỗi hiểu nhầm bắt buộc.",
+        "ky_su": "Hình ít chữ đúng với bằng chứng và lời; không có lỗi phải sửa.",
+        "nguoi_luot": "Hình đã lấy đối tượng/hành động làm chính, không còn bảng chữ hoặc khung chốt ý dài; cần đánh giá nhịp bằng video thật sau duyệt.",
+        "bien_tap": "Không còn lời gọi tới bảng hoặc khung giải thích đã bị bỏ; hình và lời khớp."
+      }
     }
-  ]
+  ],
+  "user_feedback_v3": "nhiều chữ quá không hấp dẫn chút nào."
 }

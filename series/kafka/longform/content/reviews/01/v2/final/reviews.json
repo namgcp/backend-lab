@@ -1,0 +1,88 @@
+{
+  "episode": 1,
+  "format": "longform-16:9",
+  "revision": 2,
+  "candidate_folder": "01/v2",
+  "method": "Ba kịch bản v2 mới; bốn agent chấm độc lập, không thấy ý kiến nhau. V1 lưu riêng và không dùng điểm v1 để duyệt v2. Điểm là nhận định agent, chưa phải thử với khán giả.",
+  "user_feedback": "Không nhúng source vào video; video chia sẻ và hướng dẫn. Source Spring chỉ làm bằng chứng và tài liệu đi kèm.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Bếp tắt, đơn ở đâu?",
+        "B": "Từ một lượt gửi/nhận thật tới tự thử",
+        "C": "Chữ thành công có nghĩa gì?"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "C",
+        "nguoi_luot": "B",
+        "bien_tap": "B"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8.8,
+          "ky_su": 9.0,
+          "nguoi_luot": 7.9,
+          "bien_tap": 7.6
+        },
+        "B": {
+          "nguoi_moi": 8.4,
+          "ky_su": 8.9,
+          "nguoi_luot": 8.2,
+          "bien_tap": 8.0
+        },
+        "C": {
+          "nguoi_moi": 8.3,
+          "ky_su": 9.2,
+          "nguoi_luot": 7.4,
+          "bien_tap": 7.3
+        }
+      },
+      "selected": "B",
+      "agent_tasks": {
+        "nguoi_moi": "/root/review_newcomer_v2",
+        "ky_su": "/root/review_engineer",
+        "nguoi_luot": "/root/review_learner",
+        "bien_tap": "/root/review_editor"
+      },
+      "must_fix": [
+        "Tách lệnh dừng/bật Kafka khỏi lượt gửi DH-003/DH-004, chỉ hiện kết quả sau lệnh gửi tương ứng.",
+        "Cho cảnh phân biệt gửi và xử lý có ba trạng thái thực, không dùng ba ảnh giống nhau.",
+        "Kiểm tra mở bài luôn có thẻ gửi ngay nhịp đầu, rồi mở thẻ nhận."
+      ],
+      "open_suggestions": [
+        "Thay thêm thẻ chữ bằng trạng thái môi trường và điểm kiểm tra trên sơ đồ.",
+        "Nhắc mã DH-001 trước thao tác gửi và nối rõ sau lượt bình thường sang bài toán bếp dừng."
+      ]
+    },
+    {
+      "round": 2,
+      "script_sha": "b8c3df520afcb6b31d5965601e80898b49e8523399f042905f5f454f692968ca",
+      "scores": {
+        "nguoi_moi": 8.8,
+        "ky_su": 9.3,
+        "nguoi_luot": 8.8,
+        "bien_tap": 8.8
+      },
+      "agent_tasks": {
+        "nguoi_moi": "/root/review_newcomer_v2",
+        "ky_su": "/root/review_engineer",
+        "nguoi_luot": "/root/review_learner",
+        "bien_tap": "/root/review_editor"
+      },
+      "must_fix": [],
+      "open_suggestions": [
+        "Khi dựng thật, đồng bộ các lần xuất hiện với lời; 900 giây vẫn là dự kiến.",
+        "Có thể điều chỉnh vị trí câu nhắc mã đơn để đại từ chỉ consumer liền mạch hơn.",
+        "Source giữ vai trò tài liệu đi kèm; phần chuẩn bị không cần lặp quá nhiều lời về source."
+      ],
+      "conclusions": {
+        "nguoi_moi": "Đã đọc toàn bộ lời và xem preview trọng điểm; không còn lỗi bắt buộc trong phạm vi hiểu/làm theo.",
+        "ky_su": "Không còn lỗi phải sửa; hình/trạng thái/kết luận khớp bằng chứng.",
+        "nguoi_luot": "Các cảnh đã có diễn biến trạng thái thực; không còn lỗi bắt buộc trong mạch video chia sẻ và hướng dẫn.",
+        "bien_tap": "Đã kiểm tra trực tiếp hook, lệnh dừng/bật và gửi, phân biệt gửi/nghiệp vụ; lời và hình khớp, không còn lỗi bắt buộc."
+      }
+    }
+  ]
+}

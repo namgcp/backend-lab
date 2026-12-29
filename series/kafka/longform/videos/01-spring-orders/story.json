@@ -1,18 +1,21 @@
 {
   "format": "longform-16:9",
-  "visual_style": "explainer-v2",
+  "visual_style": "motion-v3",
   "episode": "01",
   "title": "Kafka là gì? Theo một đơn hàng để hiểu gửi, lưu và đọc",
   "candidate": "B",
   "angle": "Bắt đầu từ một lượt thành công rồi thử thay đổi",
-  "revision": "v2-round2",
+  "revision": "v3-visual",
   "lab": "../../labs/01-spring-orders",
   "presentation": {
     "show_source_code": false,
     "source_role": "Bằng chứng và hướng dẫn đi kèm",
     "implementation": "Chỉ nhắc ngắn ứng dụng Java/Spring, không đọc code",
     "commands": "Tối đa một lệnh ngắn mỗi nhịp làm theo",
-    "motion": "Hình thay đổi trạng thái theo lời, không giữ một bảng chữ cả cảnh"
+    "motion": "Hình thay đổi trạng thái theo lời, không giữ một bảng chữ cả cảnh",
+    "max_screen_words": 18,
+    "screen_text": "Chỉ từ khóa và mã đơn; không tiêu đề dài, đoạn chốt ý, bảng hoặc thẻ giải thích.",
+    "review": "Hình là phần chính; lời đọc và bằng chứng mở riêng."
   },
   "timing_note": "900 giây là dự kiến gồm lời, minh họa và thao tác; chưa tạo giọng hoặc video",
   "scenes": [
@@ -48,9 +51,10 @@
           0,
           1
         ],
-        "caption": "Mở đầu bằng bằng chứng thật, chưa gây lỗi"
+        "caption": "Mở đầu bằng bằng chứng thật, chưa gây lỗi",
+        "short_title": "Một đơn. Hai nơi."
       },
-      "direction": "Mở bằng hình và câu hỏi; không hiện code hoặc bảng chữ đặc. Các nhịp minh họa phải có nhãn phù hợp."
+      "direction": "Thẻ gửi xuất hiện trước, rồi thẻ nhận cùng mã. Chỉ mã đơn và dấu kiểm, không metadata hoặc thẻ giải thích."
     },
     {
       "id": "roles",
@@ -110,9 +114,10 @@
         "order": "DH-001",
         "broker_on": true,
         "consumer_on": true,
-        "caption": "Sơ đồ minh họa ba vai trò"
+        "caption": "Sơ đồ minh họa ba vai trò",
+        "short_title": "Gửi · Lưu · Đọc"
       },
-      "direction": "Ba nhịp: làm sáng bên gửi; thẻ đơn chuyển vào Kafka; làm sáng consumer. Mũi tên giải thích quan hệ, không biểu diễn thời gian đo."
+      "direction": "Ba đối tượng sáng lần lượt; thẻ đơn đi qua đường nối. Tên vai trò chỉ xuất hiện ở cảnh giới thiệu này."
     },
     {
       "id": "prepare",
@@ -169,9 +174,10 @@
           }
         ],
         "show_source": true,
-        "caption": "Thư mục: series/kafka/longform/labs/01-spring-orders"
+        "caption": "Thư mục: series/kafka/longform/labs/01-spring-orders",
+        "short_title": "Lab đi kèm"
       },
-      "direction": "Minh họa một máy có Kafka và hai ứng dụng. Không mở IDE, pom.xml hoặc application.yml; chỉ nhắc vai trò của Spring ở mức triển khai."
+      "direction": "Máy tính chuyển lần lượt sang thư mục lab, Kafka trong Docker và ứng dụng bếp. Repo hiển thị nhỏ ở cuối, không danh sách yêu cầu."
     },
     {
       "id": "first-guide",
@@ -244,9 +250,10 @@
           "make consumer",
           "make order ORDER_ID=DH-001"
         ],
-        "show_source": true
+        "show_source": true,
+        "short_title": "Tự chạy thử"
       },
-      "direction": "Môi trường lần lượt bật Kafka, mở consumer rồi gửi thẻ DH-001; mỗi nhịp chỉ một lệnh ngắn. Không hiển thị source hoặc cấu hình."
+      "direction": "Bật Kafka, mở consumer, gửi thẻ DH-001. Mỗi nhịp một lệnh ngắn; không bảng ba bước."
     },
     {
       "id": "baseline",
@@ -298,9 +305,10 @@
           0,
           1
         ],
-        "caption": "Hai kết quả được rút từ cùng lượt chạy thật"
+        "caption": "Hai kết quả được rút từ cùng lượt chạy thật",
+        "short_title": "Cùng một đơn"
       },
-      "direction": "Hiện từng phía một, làm nổi DH-001. Log chỉ là một đoạn bằng chứng ngắn; phần còn lại dùng thẻ kết quả và lời giải thích, không giữ nguyên cửa sổ log dài."
+      "direction": "Hai đối tượng và hai thẻ cùng mã, dấu kiểm theo từng kết quả thật. Không bảng log hay metadata."
     },
     {
       "id": "problem",
@@ -359,9 +367,10 @@
             "detail": "Đọc tiếp bằng cách nào?"
           }
         ],
-        "caption": "Tình huống minh họa, chưa phải kết quả thử"
+        "caption": "Tình huống minh họa, chưa phải kết quả thử",
+        "short_title": "Bếp nghỉ?"
       },
-      "direction": "Lần lượt hiện ba câu hỏi cùng biểu tượng nhận đơn, tạm dừng và quay lại; không dùng cửa sổ code hoặc log dài."
+      "direction": "Bên đặt món còn hoạt động, bếp nghỉ; một thẻ đơn ở khoảng giữa cùng dấu hỏi. Đây là tình huống minh họa."
     },
     {
       "id": "journey",
@@ -406,9 +415,10 @@
         "order": "DH-001",
         "broker_on": true,
         "consumer_on": true,
-        "caption": "Mã đơn dùng xuyên suốt để đối chiếu"
+        "caption": "Mã đơn dùng xuyên suốt để đối chiếu",
+        "short_title": "Đơn đi đâu?"
       },
-      "direction": "Thẻ DH-001 di chuyển qua ba vị trí theo lời; chỉ có một đơn, không vẽ nhiều bản sao ngụ ý phát sinh record mới."
+      "direction": "Chỉ theo một mã đơn qua ba vị trí; không ghi lại lời giải thích thành chữ trên hình."
     },
     {
       "id": "sent-vs-done",
@@ -457,9 +467,10 @@
         "kind": "explainer",
         "layout": "outcome",
         "order": "MÃ ĐƠN",
-        "caption": "Phân biệt ý nghĩa của hai mốc"
+        "caption": "Phân biệt ý nghĩa của hai mốc",
+        "short_title": "Gửi ≠ Xong"
       },
-      "direction": "Một thẻ đơn nối tới mốc nhận dữ liệu; mốc xử lý nghiệp vụ để trạng thái chưa kiểm chứng, không dùng dấu tích thành công giả."
+      "direction": "Đơn tới Kafka, có dấu gửi thành công, rồi mở câu hỏi nghiệp vụ ở phía bếp. Không đoạn định nghĩa."
     },
     {
       "id": "predict",
@@ -507,9 +518,10 @@
         "broker_on": true,
         "consumer_on": false,
         "command": "make consumer-stop",
-        "caption": "Kafka còn chạy; chỉ ứng dụng nhận tạm dừng"
+        "caption": "Kafka còn chạy; chỉ ứng dụng nhận tạm dừng",
+        "short_title": "Nếu bếp tắt?"
       },
-      "direction": "Ứng dụng bếp chuyển xám và có nhãn tạm dừng. Chưa đưa đơn vào Kafka hoặc hiện kết quả gửi trước câu dự đoán."
+      "direction": "Bếp đang chạy chuyển sang tạm dừng; giữ Kafka sáng. Chưa đưa thẻ đơn vào để lộ kết quả dự đoán."
     },
     {
       "id": "send-paused",
@@ -562,9 +574,10 @@
           3
         ],
         "command": "make order ORDER_ID=DH-002",
-        "caption": "SENT DH-002 đã được xác minh trong bằng chứng"
+        "caption": "SENT DH-002 đã được xác minh trong bằng chứng",
+        "short_title": "Vẫn gửi được"
       },
-      "direction": "Thẻ DH-002 đi từ ứng dụng đặt món vào Kafka rồi dừng tại đó; tuyệt đối chưa chuyển sang bếp đang tắt. Dấu thành công gửi căn cứ observation 3."
+      "direction": "Thẻ DH-002 tới Kafka và dừng lại, bếp vẫn nghỉ; không chuyển đơn sang consumer trước lúc mở lại."
     },
     {
       "id": "resume",
@@ -610,9 +623,10 @@
           5
         ],
         "command": "make consumer",
-        "caption": "Thứ tự quan sát, không phải phép đo độ trễ"
+        "caption": "Thứ tự quan sát, không phải phép đo độ trễ",
+        "short_title": "Bếp mở lại"
       },
-      "direction": "Dòng thời gian mở dần theo ba khung; các mốc lấy đúng thứ tự timestamp của evidence, không tự thêm thời gian chờ."
+      "direction": "Một thẻ DH-002 đi theo các mốc dừng, gửi, mở, đọc trên đường thời gian. Không câu giải thích ở từng mốc."
     },
     {
       "id": "retained",
@@ -659,9 +673,10 @@
           3,
           5
         ],
-        "caption": "Minh họa vai trò lưu dữ liệu, không mô tả cấu trúc file"
+        "caption": "Minh họa vai trò lưu dữ liệu, không mô tả cấu trúc file",
+        "short_title": "Đơn còn đây"
       },
-      "direction": "Chỉ vẽ một thẻ DH-002 trong vùng lưu, không nhân thành ba đơn. Nhãn không giữ mãi mãi xuất hiện khi lời nhắc chính sách lưu trữ."
+      "direction": "Một thẻ DH-002 trong hình cuốn sổ và đồng hồ; cuối cảnh gạch biểu tượng vô hạn. Không diễn thành lưu mãi."
     },
     {
       "id": "broker-stop",
@@ -725,9 +740,10 @@
           null
         ],
         "defer_results": true,
-        "starting_state": "broker_off"
+        "starting_state": "broker_off",
+        "short_title": "Kafka dừng"
       },
-      "direction": "Hiện thẻ báo lỗi cạnh broker tắt, giữ đúng ConfigException từ evidence. Thao tác gửi DH-003 được thực hiện ngắn theo hướng dẫn; không chiếu stacktrace hoặc đọc source."
+      "direction": "Dừng Kafka ở nhịp đầu; lượt gửi DH-003 sau đó có dấu lỗi căn cứ evidence. Không stacktrace."
     },
     {
       "id": "recover",
@@ -780,9 +796,10 @@
           null
         ],
         "defer_results": true,
-        "starting_state": "recovering"
+        "starting_state": "recovering",
+        "short_title": "Thử lại"
       },
-      "direction": "Thao tác phục hồi và gửi DH-004 theo README; hai thẻ kết quả hiện lần lượt để đối chiếu, không gán độ trễ giả hoặc đảo timestamp."
+      "direction": "Kafka hoạt động lại; gửi DH-004 rồi mở kết quả nhận đúng mã. Không gán thời gian hoặc thứ tự in log giả."
     },
     {
       "id": "compare",
@@ -821,7 +838,7 @@
           "text": "Ta cần bằng chứng của từng bước, thay vì chỉ một màu xanh hoặc đỏ cho cả hệ thống."
         },
         {
-          "text": "Bảng này không phải khẩu hiệu đơn không bao giờ mất."
+          "text": "Phần đối chiếu này không phải khẩu hiệu đơn không bao giờ mất."
         },
         {
           "text": "Cách đọc đúng là luôn nói kèm điều kiện: bên nào còn chạy, dữ liệu có còn được giữ không, và ứng dụng đã xác nhận việc gì."
@@ -841,9 +858,10 @@
           5,
           6,
           7
-        ]
+        ],
+        "short_title": "Đổi một điều kiện"
       },
-      "direction": "Mở từng hàng sau khi nhắc đúng tình huống. Không thêm số đo, phần trăm thành công hoặc bảo đảm chưa kiểm chứng."
+      "direction": "Mỗi nhịp chỉ một tình huống trên chính ba đối tượng; không bảng đối chiếu đầy chữ."
     },
     {
       "id": "tradeoff",
@@ -896,9 +914,10 @@
             "detail": "Cấu hình, theo dõi, xử lý lỗi"
           }
         ],
-        "caption": "Câu hỏi để cân nhắc, không phải khuyến nghị cho mọi hệ thống"
+        "caption": "Câu hỏi để cân nhắc, không phải khuyến nghị cho mọi hệ thống",
+        "short_title": "Đổi lấy gì?"
       },
-      "direction": "Ba câu hỏi hiện cân bằng, không dùng huy hiệu Kafka luôn tốt hơn. Không so benchmark hoặc giá thành chưa đo."
+      "direction": "Lần lượt đồng hồ, nơi lưu và dụng cụ vận hành; mỗi nhịp một cụm từ, lời nói phần giải thích."
     },
     {
       "id": "investigate",
@@ -957,9 +976,10 @@
             "detail": "Đã gửi, đã đọc hay chỉ mới khởi động?"
           }
         ],
-        "caption": "Lệnh kiểm tra chi tiết ở hướng dẫn lab"
+        "caption": "Lệnh kiểm tra chi tiết ở hướng dẫn lab",
+        "short_title": "Kiểm tra đâu?"
       },
-      "direction": "Soi từng điểm kiểm tra trên sơ đồ đường đi: trạng thái Kafka, mã đơn bên gửi, rồi ứng dụng nhận. Không hiển thị source hoặc chuỗi log dài."
+      "direction": "Kính soi di chuyển qua Kafka, bên gửi và bên nhận; không danh sách kiểm tra."
     },
     {
       "id": "exercise",
@@ -1041,9 +1061,10 @@
           "make order ORDER_ID=DH-TU-LAM",
           "make consumer"
         ],
-        "show_source": true
+        "show_source": true,
+        "short_title": "Đến lượt bạn"
       },
-      "direction": "Trạng thái consumer và thẻ DH-TU-LAM đổi theo ba bước; mỗi nhịp một lệnh ngắn. Đây là minh họa bài tự làm, không dựng thành kết quả đã chạy."
+      "direction": "Bếp dừng, gửi mã DH-TU-LAM rồi mở lại. Minh họa yêu cầu tự làm, không phải kết quả lab đã chạy."
     },
     {
       "id": "cleanup",
@@ -1084,9 +1105,10 @@
           }
         ],
         "command": "make down",
-        "caption": "Thực hiện sau khi xong toàn bộ lượt thử"
+        "caption": "Thực hiện sau khi xong toàn bộ lượt thử",
+        "short_title": "Dọn lab"
       },
-      "direction": "Hình môi trường của bài được đóng lại; gắn nhãn dữ liệu lab bị xóa. Không quay danh sách dự án riêng của người dùng."
+      "direction": "Thư mục lab được đóng và xóa dữ liệu; giữ lệnh make down ngắn, không dựng danh sách container khác."
     },
     {
       "id": "recap",
@@ -1129,9 +1151,10 @@
         "broker_on": true,
         "consumer_on": true,
         "show_source": true,
-        "caption": "Bài 02: record · topic · partition · offset"
+        "caption": "Bài 02: record · topic · partition · offset",
+        "short_title": "Gửi · Lưu · Đọc"
       },
-      "direction": "Khép lại bằng ba vai trò cùng thẻ đơn, không chèn source. Địa chỉ repo hiện rõ, chỉ trỏ snapshot khi snapshot đó đã tồn tại."
+      "direction": "Thẻ đơn qua ba vai trò; cuối cảnh hiện repo nhỏ. Không khung tổng kết gạch đầu dòng."
     }
   ],
   "selection": "B được chọn 2/4 phiếu; A và C mỗi bản 1 phiếu."
