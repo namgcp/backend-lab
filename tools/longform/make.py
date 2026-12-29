@@ -1,4 +1,4 @@
-"""Khung hình thử cho bài Kafka 16:9. Không tạo giọng hoặc video ở bước nội dung."""
+"""Dựng bài Kafka 16:9; --preview chỉ xuất hình, không tạo giọng hoặc MP4."""
 import argparse
 import json
 import textwrap
