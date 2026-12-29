@@ -164,7 +164,7 @@ class Page:
         else:
             self.poly([(x - 10, y + 76), (x - 10, y + 104), (x + 15, y + 90)], WHITE)
 
-    def kitchen(self, x, y, on=True, t=0.0, s=1.0):
+    def kitchen(self, x, y, on=True, t=0.0, s=1.0, busy=True):
         body = WHITE if on else mix(NIGHT, INK, .35)
         self.box(x - 170 * s, y - 100 * s, 340 * s, 270 * s, body, 16, INK, 6)
         for i in range(6):
@@ -178,7 +178,8 @@ class Page:
         self.box(x - 72 * s, y + 22 * s, 144 * s, 90 * s, pot, 14)
         self.box(x - 92 * s, y + 38 * s, 184 * s, 14 * s, pot, 7)
         if on:
-            self.steam(x, y + 4 * s, t)
+            if busy:
+                self.steam(x, y + 4 * s, t)
         else:
             self.line([(x - 30, y - 38), (x + 30, y - 38), (x - 30, y + 2), (x + 30, y + 2)], mix(PAPER, NIGHT, .3), 6)
 

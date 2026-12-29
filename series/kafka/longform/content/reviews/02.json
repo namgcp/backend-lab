@@ -1,0 +1,115 @@
+{
+  "episode": 2,
+  "format": "longform-16:9",
+  "revision": 4,
+  "candidate_folder": "02/v4",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả. Vòng 5 do chính bốn agent của vòng 4 kiểm lại phần đã đổi.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Trả thêm hai suất lương mà giờ trưa vẫn chậm: hai bếp mới ngồi không",
+        "B": "Bếp nấu đủ 240 đơn, màn hình chỉ hiện 95: đi tìm thủ phạm",
+        "C": "Đồng nghiệp hỏi đơn ở dòng 15, mở sổ ra thấy ba dòng 15"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "C",
+        "nguoi_luot": "B",
+        "bien_tap": "A"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 7.5,
+          "ky_su": 8,
+          "nguoi_luot": 7,
+          "bien_tap": 7.5
+        },
+        "B": {
+          "nguoi_moi": 7,
+          "ky_su": 7.5,
+          "nguoi_luot": 7.5,
+          "bien_tap": 7
+        },
+        "C": {
+          "nguoi_moi": 6.5,
+          "ky_su": 8.5,
+          "nguoi_luot": 6.5,
+          "bien_tap": 6.5
+        }
+      },
+      "selected": "A",
+      "must_fix": [
+        "Nói rõ Kafka có kiểu nhóm khác chia từng dòng, đừng để hiểu là Kafka không làm được",
+        "Buổi hai là một bếp nào đó làm hết, không phải bếp thứ nhất",
+        "Bỏ câu nói số quyển là chuyện của Kafka, vì bên gửi chọn quyển",
+        "“Quyển không làm” nghe thành phủ định: gọi quyển đầu, giữa, cuối",
+        "Cảnh 8 và cảnh đặt/hủy chỏi nhau về mã đơn",
+        "Loại giả thuyết màn hình đọc sót hai quyển",
+        "Gộp hai cảnh tả một dòng"
+      ]
+    },
+    {
+      "round": 2,
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8
+      },
+      "must_fix": [
+        "Cảnh 13: quyển giữa là quyển số một, vì quyển cũng đếm từ không",
+        "Cảnh 6: “một đơn” chỏi với cảnh 15, đổi thành “mỗi dòng”",
+        "Cảnh 14: câu “cái giá của buổi trưa sáu giây” tối nghĩa, hình một hàng lại ghi 6,1 giây",
+        "Cảnh 16: ba thanh thời gian dài bằng nhau",
+        "Bốn câu văn viết hoặc quá dài ở cảnh 5, 7, 16"
+      ]
+    },
+    {
+      "round": 3,
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9.3,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 5: “dòng mười, một nồi bún” nghe thành dòng mười một; câu hỏi đầu cảnh bị rẽ ngang",
+        "Cảnh 11, 13: “từ không” cuối câu nghe như câu hỏi",
+        "Hình cảnh 4: ba bếp chung tên mà cùng bốc khói",
+        "Hình cảnh 16: đơn xanh lên đều nhau, trái với câu gọi sau ăn trước"
+      ]
+    },
+    {
+      "round": 4,
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9.3,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 4: “Hết ngồi không thật” cụt",
+        "Cảnh 8: “bếp giữ” và “bếp giữa” nghe lẫn",
+        "Cảnh 15: “mỗi đơn mới chỉ có” dễ ngắt sai"
+      ]
+    },
+    {
+      "round": 5,
+      "script_sha": "5f51ece4fa6af8e06b541e3193cafb79e2c89286974bdce12080c18a4608ee2e",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9.5,
+        "nguoi_luot": 8,
+        "bien_tap": 8.7
+      },
+      "must_fix": [],
+      "open_suggestions": [
+        "Cảnh 13 vẫn là chỗ dễ tua nhất vì liệt kê value, key, giờ, header; có thể gọn phần giờ và header",
+        "Cảnh 9 nhiều ý rẽ; có thể bỏ đoạn một máy, nhiều máy",
+        "Cảnh 5 là đoạn khó nhất với người mới",
+        "Chưa nghe giọng đọc thử; hình mới xem ở dạng khung tĩnh"
+      ]
+    }
+  ]
+}

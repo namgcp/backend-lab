@@ -208,11 +208,19 @@
       "objective": "Đọc được các trường của record và tìm đúng một record bằng topic, partition, offset.",
       "experiment": "Gửi hai loại sự kiện vào hai topic; mở key, value, timestamp, headers; so topic một và ba partition, tìm hai record có cùng offset nhưng khác partition.",
       "limit": "Phân biệt cách record được lưu với ý nghĩa nghiệp vụ của payload; không dùng offset làm mã định danh chung cho cả topic.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-29T16:15:41+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "5f51ece4fa6af8e06b541e3193cafb79e2c89286974bdce12080c18a4608ee2e"
     },
     {
       "number": 3,

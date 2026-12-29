@@ -17,6 +17,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw
 import diner
+import party
 import minimal
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -212,7 +213,7 @@ _film = {}
 
 
 def _film_setup(timeline, evidence):
-    _film.update(scenes=timeline['scenes'], lunch=diner.Lunch(evidence['events']))
+    _film.update(scenes=timeline['scenes'], lunch=party.load(evidence['events']))
 
 
 def _film_frame(f):
@@ -290,7 +291,7 @@ def render_manifest(root, out):
     # Verification-only changes need not re-encode a complete, identical render.
     sources = [narration, pace, _film_frame, film, Layers, sprite, position_expr, segment]
     key = hashlib.sha256(''.join(inspect.getsource(f) for f in sources).encode()
-                         + Path(minimal.__file__).read_bytes()+Path(diner.__file__).read_bytes()).hexdigest()
+                         + Path(minimal.__file__).read_bytes()+Path(diner.__file__).read_bytes()+Path(party.__file__).read_bytes()).hexdigest()
     files = ['story.json', 'evidence.json']
     hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files}
     for name in ('video.mp4', 'timeline.json', 'narration.wav', 'asr-review.json'):

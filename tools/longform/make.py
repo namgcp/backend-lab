@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 import diner
 import explainer
 import minimal
+import party
 
 REPO = Path(__file__).resolve().parents[2]
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
@@ -105,7 +106,7 @@ def main():
     thumbs = []
     for old in out.glob("*.png"):
         old.unlink()
-    lunch = diner.Lunch(evidence["events"]) if story.get("visual_style") == "diner-v1" else None
+    lunch = party.load(evidence["events"]) if story.get("visual_style") == "diner-v1" else None
     for i, scene in enumerate(story["scenes"], 1):
         if story.get("visual_style") == "diner-v1":
             for phase, u in enumerate((.2, .55, 1)):

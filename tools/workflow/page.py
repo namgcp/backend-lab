@@ -327,12 +327,18 @@ def longform_values(plan, proposal):
         INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. " + ("Lộ trình đã duyệt; nội dung chi tiết và video từng bài có cửa duyệt riêng." if approved else "Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt."), ROAD=road)
     if focus:
         gallery = longform_content(active['number'])
-        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK='<a href="#tap-01">Đọc kịch bản</a>',LINKS='<a href="#tap-01">Kịch bản</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
+        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK=f'<a href="#tap-{active["number"]:02}">Đọc kịch bản</a>',LINKS=f'<a href="#tap-{active["number"]:02}">Kịch bản</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
+        asking = state(plan, active) == "ask"
+        if asking:
+            values.update(TITLE=f"Kafka {active['number']:02} chờ bạn duyệt nội dung", SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video. Đọc xong nhắn “duyệt nội dung”, hoặc góp ý theo số cảnh.")
         if has_current_video(active):
             values.update(TITLE=f"Kafka {active['number']:02} · Video thử v{active['video_version']}", SUB="Xem video và góp ý theo mốc phút:giây. Chờ bạn duyệt video.", LINK='<a href="#video-review">Xem video</a>', LINKS='<a href="#video-review">Video thử</a><a href="#plan-all">Lộ trình</a>')
     waiting = next((ep for ep in plan["episodes"] if ep.get("video_status") == "approved" and ep.get("youtube", {}).get("url")), None) if approved else None
     if waiting:
         number, url = waiting["number"], e(waiting["youtube"]["url"])
+        if focus and asking:  # Bài đang chờ duyệt đứng đầu trang; video đã tải lên chỉ còn một đường dẫn.
+            values["LINK"] += f' · <a href="{url}">Video bài {number:02} (riêng tư)</a>'
+            return values
         values.update(TITLE=f"Kafka {number:02} đã lên YouTube", SUB="Video đang riêng tư, chỉ bạn xem được. Xem hết rồi báo công khai, hoặc góp ý theo mốc phút:giây.", LINK=f'<a href="{url}">Xem trên YouTube</a>')
     return values
 
