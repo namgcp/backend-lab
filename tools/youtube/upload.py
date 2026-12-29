@@ -3,6 +3,7 @@
   login            Người dùng tự đăng nhập Google một lần, rồi ghi nhận kênh sẽ đăng.
   publish N        Đăng tập N, chỉ khi video đã được duyệt và file không đổi. Chạy lại an toàn.
   publish N --dry-run   Chỉ in thông tin sẽ đăng.
+  record N ID CHẾ_ĐỘ   Ghi lại video đã đưa lên hoặc đổi chế độ bằng YouTube Studio.
 """
 import argparse
 import json
@@ -25,7 +26,8 @@ def metadata(n, config):
     data = json.loads((folder / "youtube.json").read_text())
     text = data["description"]
     if config["source_url"]:
-        text += f"\n\nSource của tập này: {config['source_url']}/tree/kafka-{n:02}/series/kafka/{data['lab']}"
+        first, _, rest = text.partition("\n\n")
+        text = f"{first}\n\nCode chạy thật trong video: {config['source_url']}/tree/kafka-{n:02}/series/kafka/{data['lab']}\n\n{rest}"
     flow.need(0 < len(data["title"]) <= 100, "Tiêu đề YouTube phải từ 1 đến 100 ký tự")
     flow.need(len(text.encode()) <= 5000 and not set("<>") & set(data["title"] + text), "Mô tả quá dài hoặc có ký tự < >")
     return {"snippet": {"title": data["title"], "description": text, "tags": data["tags"], "categoryId": config["category_id"], "defaultLanguage": "vi", "defaultAudioLanguage": "vi"},
@@ -69,7 +71,9 @@ def login():
     creds = InstalledAppFlow.from_client_secrets_file(secret, SCOPES).run_local_server(port=0)
     write_private(SECRETS / "token.json", creds.to_json())
     config = json.loads(CONFIG.read_text())
-    config["channel_id"], config["channel_title"] = my_channel(client())
+    channel, title = my_channel(client())
+    flow.need(config["channel_id"] in (None, channel), f"CHẶN: vừa đăng nhập kênh {title}, khác kênh đã ghi nhận {config['channel_title']}")
+    config["channel_id"], config["channel_title"] = channel, title
     save_config(config)
     print(f"Đã kết nối kênh: {config['channel_title']} ({config['channel_id']})")
 
@@ -94,10 +98,29 @@ def send(request):
     return response["id"]
 
 
+def record(n, video_id, privacy):
+    plan, config = flow.load(), json.loads(CONFIG.read_text())
+    flow.current_format_only(plan)
+    ep = flow.episode(plan, n)
+    done = ep.setdefault("youtube", {})
+    same = done.get("video_id") == video_id
+    if not (same and ep["video_status"] == "published"):
+        flow.check_publishable(ep, n)
+    if not same:
+        done.clear()
+    done.pop("uploading", None)
+    done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=privacy, playlist=bool(config["playlist_id"]), video_sha=ep["video_approval"]["video_sha"])
+    ep["video_status"] = "published" if privacy == "public" else "approved"
+    flow.record(ep, "youtube_" + privacy, url=done["url"])
+    flow.save(plan)
+    print(f"Đã ghi tập {n:02}: {done['url']} ({privacy})")
+
+
 def publish(n, dry_run):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     plan, config = flow.load(), json.loads(CONFIG.read_text())
+    flow.current_format_only(plan)
     ep = flow.episode(plan, n)
     done = ep.setdefault("youtube", {})
     if ep["video_status"] != "published":
@@ -109,9 +132,11 @@ def publish(n, dry_run):
     flow.need(config["channel_id"], "Chưa kết nối kênh YouTube. Người dùng cần làm theo tools/youtube/README.md")
     api = client()
     flow.need(my_channel(api)[0] == config["channel_id"], "CHẶN: tài khoản đang kết nối không phải kênh đã ghi nhận")
-    if ep["video_status"] != "published":
+    # Đúng file này đã ở trên YouTube thì chỉ làm nốt danh sách phát và phụ đề.
+    if not (done.get("video_id") and done.get("video_sha") == ep["video_approval"]["video_sha"]):
         # Đánh dấu trước khi gửi: nếu chết giữa chừng thì không tự đăng lần hai.
         flow.need(not done.get("uploading"), "CHẶN: lần đăng trước dừng giữa chừng. Kiểm tra kênh xem video đã có chưa rồi mới sửa trạng thái")
+        done.clear()
         done["uploading"] = flow.now()
         flow.save(plan)
         media = MediaFileUpload(str(flow.video_file(n)), mimetype="video/mp4", chunksize=1024 * 1024, resumable=True)
@@ -123,9 +148,9 @@ def publish(n, dry_run):
                 flow.save(plan)
             raise
         done.pop("uploading")
-        done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=config["privacy"])
-        ep["video_status"] = "published"
-        flow.record(ep, "published", url=done["url"])
+        done.update(video_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}", at=flow.now(), privacy=config["privacy"], video_sha=ep["video_approval"]["video_sha"])
+        ep["video_status"] = "published" if config["privacy"] == "public" else "approved"
+        flow.record(ep, "youtube_" + config["privacy"], url=done["url"])
         flow.save(plan)
     if not done.get("playlist"):
         if not config["playlist_id"]:
@@ -140,7 +165,7 @@ def publish(n, dry_run):
         api.captions().insert(part="snippet", body={"snippet": {"videoId": done["video_id"], "language": "vi", "name": "Tiếng Việt"}}, media_body=srt).execute()
         done["captions"] = True
         flow.save(plan)
-    print(f"Đã đăng tập {n:02}: {done['url']}")
+    print(f"Tập {n:02} đã ở trên YouTube ({done['privacy']}): {done['url']}")
 
 
 def main():
@@ -150,9 +175,18 @@ def main():
     p = sub.add_parser("publish")
     p.add_argument("episode", type=int)
     p.add_argument("--dry-run", action="store_true")
+    r = sub.add_parser("record")
+    r.add_argument("episode", type=int)
+    r.add_argument("video_id")
+    r.add_argument("privacy", choices=["private", "unlisted", "public"])
     args = parser.parse_args()
     try:
-        login() if args.command == "login" else publish(args.episode, args.dry_run)
+        if args.command == "login":
+            login()
+        elif args.command == "record":
+            record(args.episode, args.video_id, args.privacy)
+        else:
+            publish(args.episode, args.dry_run)
     except flow.Refuse as e:
         print(e, file=sys.stderr)
         return 1

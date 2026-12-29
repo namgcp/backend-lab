@@ -1,0 +1,511 @@
+{
+  "series": "Kafka từ cơ bản đến vận hành",
+  "version": 3,
+  "status": "format_change_awaiting_plan_approval",
+  "master_plan_approval": {
+    "version": 3,
+    "date": "2026-12-27",
+    "approved_episodes": [
+      1,
+      11
+    ],
+    "outline_only_episodes": [
+      12,
+      45
+    ],
+    "user_statement": "Duyệt chặng 1. Duyệt tập 01–11 và khung các chặng sau"
+  },
+  "workflow": [
+    "master_plan_review",
+    "episode_content_draft",
+    "episode_content_approval",
+    "video_production"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Nền tảng",
+      "first_episode": 1,
+      "last_episode": 11
+    },
+    {
+      "number": 2,
+      "title": "Consumer: vị trí đọc và lỗi",
+      "first_episode": 12,
+      "last_episode": 19
+    },
+    {
+      "number": 3,
+      "title": "Producer và lưu trữ",
+      "first_episode": 20,
+      "last_episode": 24
+    },
+    {
+      "number": 4,
+      "title": "Cụm Kafka và độ bền",
+      "first_episode": 25,
+      "last_episode": 30
+    },
+    {
+      "number": 5,
+      "title": "Kết hợp hệ thống",
+      "first_episode": 31,
+      "last_episode": 40
+    },
+    {
+      "number": 6,
+      "title": "Kiến trúc, vận hành và con người",
+      "first_episode": 41,
+      "last_episode": 45
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Kafka là gì? Dữ liệu đi từ nơi gửi đến nơi nhận như thế nào?",
+      "chapter": 1,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "1db4f5152fed3ae73f6244af5cf602fc85cbb8baa9298c646aa9beef8ff06c52",
+        "at": "2026-12-27T18:40:06+07:00",
+        "user_statement": "Duyệt bản 2. Dùng kịch bản và video này cho tập 01"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 2,
+        "video_sha": "b8b4f575e4794b788475d7b94fce881075169a37dc744642c8aeef7b0ed71513",
+        "at": "2026-12-27T18:40:06+07:00",
+        "user_statement": "Duyệt bản 2. Dùng kịch bản và video này cho tập 01"
+      },
+      "content_version": 1,
+      "content_sha": "1db4f5152fed3ae73f6244af5cf602fc85cbb8baa9298c646aa9beef8ff06c52",
+      "history": [
+        {
+          "at": "2026-12-27T18:40:06+07:00",
+          "step": "content_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-27T18:40:06+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-27T18:40:06+07:00",
+          "step": "video_build",
+          "version": 2
+        },
+        {
+          "at": "2026-12-27T18:40:06+07:00",
+          "step": "video_approve",
+          "version": 2
+        },
+        {
+          "at": "2026-12-27T23:13:58+07:00",
+          "step": "youtube_private",
+          "url": "https://www.youtube.com/watch?v=r-x0IqhA-AM"
+        }
+      ],
+      "video_version": 2,
+      "video_sha": "b8b4f575e4794b788475d7b94fce881075169a37dc744642c8aeef7b0ed71513",
+      "youtube": {
+        "video_id": "r-x0IqhA-AM",
+        "url": "https://www.youtube.com/watch?v=r-x0IqhA-AM",
+        "at": "2026-12-27T23:13:58+07:00",
+        "privacy": "private",
+        "playlist": true,
+        "video_sha": "b8b4f575e4794b788475d7b94fce881075169a37dc744642c8aeef7b0ed71513"
+      }
+    },
+    {
+      "number": 2,
+      "title": "Tự chạy Kafka local và đọc cấu hình tối thiểu",
+      "chapter": 1,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "3cbfdb64e4700b1956e1995e6074dfd5ce9c85b04c874395c5895118cebdd608",
+        "at": "2026-12-28T11:42:10+07:00",
+        "user_statement": "Duyệt nội dung v1 tập 02, tiếp tục tạo giọng và dựng video."
+      },
+      "video_status": "awaiting_approval",
+      "video_approval": null,
+      "content_version": 1,
+      "content_sha": "3cbfdb64e4700b1956e1995e6074dfd5ce9c85b04c874395c5895118cebdd608",
+      "history": [
+        {
+          "at": "2026-12-27T18:49:23+07:00",
+          "step": "content_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-28T11:42:10+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-28T11:43:50+07:00",
+          "step": "video_build",
+          "version": 1
+        }
+      ],
+      "video_version": 1,
+      "video_sha": "72c3dbf3cb72719838c9d842c426c06b0e44d8d71442751864ac194067f675b2"
+    },
+    {
+      "number": 3,
+      "title": "Producer, broker, consumer: mỗi bên làm việc gì?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 4,
+      "title": "Một record Kafka chứa những gì? Topic là gì?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 5,
+      "title": "Partition là gì?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 6,
+      "title": "Offset là gì?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 7,
+      "title": "Key liên quan thế nào đến partition?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 8,
+      "title": "Kafka giữ thứ tự message đến đâu?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 9,
+      "title": "Kafka lưu dữ liệu để đọc lại như thế nào?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 10,
+      "title": "Consumer group là gì?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 11,
+      "title": "Thêm consumer thì phân công đọc thay đổi thế nào?",
+      "chapter": 1,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 12,
+      "title": "Config Kafka nằm ở đâu? Giá trị nào thực sự được dùng?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 13,
+      "title": "Commit offset là lưu điều gì?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 14,
+      "title": "enable.auto.commit thay đổi việc lưu offset thế nào?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 15,
+      "title": "auto.offset.reset được dùng khi nào?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 16,
+      "title": "Rebalance diễn ra như thế nào?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 17,
+      "title": "max.poll.interval.ms: điều gì xảy ra khi xử lý quá lâu?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 18,
+      "title": "Consumer crash: đọc, xử lý và commit có những cửa sổ lỗi nào?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 19,
+      "title": "Consumer lag là gì? Khi nào nên tăng consumer?",
+      "chapter": 2,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 20,
+      "title": "Producer retry và timeout: gửi không thành công được báo ra sao?",
+      "chapter": 3,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 21,
+      "title": "linger.ms và batch.size: gom message rồi đo",
+      "chapter": 3,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 22,
+      "title": "compression.type: nén dữ liệu để đổi lấy điều gì?",
+      "chapter": 3,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 23,
+      "title": "Segment và retention.ms: dữ liệu cũ bị dọn khi nào?",
+      "chapter": 3,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 24,
+      "title": "Log compaction: khi nào Kafka chỉ giữ giá trị mới nhất của mỗi key?",
+      "chapter": 3,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 25,
+      "title": "Từ một broker đến một cụm ba broker",
+      "chapter": 4,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 26,
+      "title": "Leader, follower và ISR là gì?",
+      "chapter": 4,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 27,
+      "title": "acks: producer đang chờ xác nhận của ai?",
+      "chapter": 4,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 28,
+      "title": "min.insync.replicas thay đổi điều kiện nhận ghi thế nào?",
+      "chapter": 4,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 29,
+      "title": "Một broker chết: dữ liệu và việc đọc/ghi ra sao?",
+      "chapter": 4,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 30,
+      "title": "Producer idempotence giải quyết việc gửi lặp nào?",
+      "chapter": 4,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 31,
+      "title": "Kafka + database: vì sao một yêu cầu có thể trừ tiền hai lần?",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 32,
+      "title": "Chống trừ tiền lặp bằng khóa nghiệp vụ và DB transaction",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 33,
+      "title": "Ghi database và phát event: có thể lệch nhau ở đâu?",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 34,
+      "title": "Kafka transaction bao trùm những thao tác nào?",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 35,
+      "title": "Transactional outbox: lưu nghiệp vụ và ý định phát event",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 36,
+      "title": "Outbox relay: khi phát thành công nhưng chưa đánh dấu đã gửi",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 37,
+      "title": "Đổi cấu trúc message mà không làm hỏng consumer cũ",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 38,
+      "title": "Retry khi xử lý lỗi: thử lại ở đâu, bao nhiêu lần?",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 39,
+      "title": "Dead-letter topic: tách record không thể xử lý",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 40,
+      "title": "Đưa dữ liệu trở lại luồng xử lý một cách có kiểm soát",
+      "chapter": 5,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 41,
+      "title": "Một hệ thống đơn hàng cần Kafka ở chỗ nào?",
+      "chapter": 6,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 42,
+      "title": "Đo tải rồi chọn partition và số consumer",
+      "chapter": 6,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 43,
+      "title": "Bảo mật cơ bản: ai được kết nối, ai được đọc và ghi?",
+      "chapter": 6,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 44,
+      "title": "Theo dõi hệ thống: metric nào dẫn đến hành động nào?",
+      "chapter": 6,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    },
+    {
+      "number": 45,
+      "title": "Khi tự động hóa cần chuyển sang con người",
+      "chapter": 6,
+      "content_status": "not_started",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval"
+    }
+  ],
+  "format_change": {
+    "status": "awaiting_plan_approval",
+    "version": 4,
+    "requested_at": "2026-12-29T09:31:33+07:00",
+    "user_statement": "chuyển hướng t muốn làm videos dài khoảng 15p/ videos chứ không làm kiểu short như này",
+    "restart_statement": "Làm lại từ tập 01",
+    "proposal_path": "series/kafka/LONGFORM-PLAN.json",
+    "proposal_sha": "18dd5dd241e1f30b132fdac30089de398abe79a54fa6595c593ef41fa56c7752",
+    "previous_status": "chapter_1_approved_later_chapters_outline_approved"
+  }
+}

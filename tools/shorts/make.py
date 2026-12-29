@@ -65,7 +65,7 @@ def source_path(root, relative):
 
 def check_actor(data):
     keys(data, ['icon', 'label'], ['screen', 'button', 'off'])
-    require(data['icon'] in ('phone', 'shop'), 'icon chỉ hỗ trợ phone/shop')
+    require(data['icon'] in ('phone', 'shop', 'kafka'), 'icon chỉ hỗ trợ phone/shop/kafka')
     for key in ('label', 'screen', 'button') if data['icon'] == 'phone' else ('label', 'off'):
         nonempty(data.get(key))
 
@@ -158,7 +158,7 @@ def load_story(root):
             require(data['actors'][1].get('icon') == 'shop', 'direct_error: bên nhận dùng icon shop để thể hiện tắt')
         elif kind == 'question':
             keys(data, ['actors', 'question', 'next'])
-            require(data['actors'][0].get('icon') == 'shop', 'question: bên tắt dùng icon shop')
+            require(data['actors'][0].get('icon') in ('shop', 'kafka'), 'question: bên tắt dùng icon shop hoặc kafka')
         elif kind == 'log':
             keys(data, ['indices', 'labels', 'highlight_word', 'source_label', 'run_label'])
             require(evidence is not None, 'Cảnh log cần đường dẫn evidence')

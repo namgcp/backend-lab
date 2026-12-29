@@ -1,0 +1,13 @@
+{
+  "title": "Tắt bếp rồi mới đặt món, đơn có mất không? Tự chạy Kafka trên máy | Kafka 02",
+  "description": "Tắt chương trình bếp trước, rồi mới đặt phở. Đơn có mất không? Tập này chạy thử thật.\n\nBạn sẽ thấy: cách bật Kafka bằng một lệnh, và vì sao mở đúng cổng mà chương trình vẫn không gửi được.\n\nThực nghiệm: Kafka 4.4.0 chạy trên máy bằng Docker, một máy Kafka, bếp được tắt bình thường. Log trong video là log chạy thật. Kafka không giữ dữ liệu mãi mãi; phần này có tập riêng.\nCần biết trước: Kafka 01.\n\nTài liệu: https://kafka.apache.org/44/getting-started/docker/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Docker #Backend",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "kafka docker",
+    "cài kafka",
+    "docker compose kafka",
+    "advertised listeners"
+  ],
+  "lab": "labs/02-run-local"
+}

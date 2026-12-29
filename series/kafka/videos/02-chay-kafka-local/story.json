@@ -1,0 +1,283 @@
+{
+  "brand": "KAFKA",
+  "strapline": "/ HỌC TỪ MỘT ĐƠN ĐỒ ĂN",
+  "evidence": "evidence.json",
+  "voice": {
+    "preset": "Hải Đăng",
+    "engine": "vieneu",
+    "version": "3.9.2",
+    "backend": "onnx",
+    "precision": "fp32",
+    "speed": 1.0,
+    "pause": 0.12,
+    "scene_pause": 0.22,
+    "trim_start": 0.035,
+    "trim_end": 0.055,
+    "seed": 17
+  },
+  "checks": {
+    "duration": [
+      45,
+      90
+    ],
+    "terms": [
+      "Kafka"
+    ]
+  },
+  "title": "Tự chạy Kafka: tắt bếp, đơn có mất không?",
+  "episode": "02",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "question",
+      "label": "THỬ NGAY CÂU HỎI TẬP 01",
+      "title": [
+        "Tắt bếp trước.",
+        "Đặt món sau."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Tắt bếp trước, rồi mới đặt phở. Đơn có mất không?"
+        },
+        {
+          "text": "Bếp ở đây là một chương trình, đọc đơn từ Kafka."
+        },
+        {
+          "text": "Còn Kafka là nơi nhận và lưu đơn."
+        }
+      ],
+      "visual": {
+        "actors": [
+          {
+            "icon": "shop",
+            "label": "TẮT TRƯỚC",
+            "off": "ĐÃ TẮT"
+          },
+          {
+            "icon": "phone",
+            "label": "ĐẶT SAU",
+            "screen": "Phở bò",
+            "button": "ĐẶT MÓN"
+          }
+        ],
+        "question": "Đơn có mất không?",
+        "next": "Chạy thử để biết"
+      }
+    },
+    {
+      "id": "proof",
+      "type": "log",
+      "label": "CHẠY THẬT",
+      "title": [
+        "Bếp tắt,",
+        "đơn vẫn gửi được."
+      ],
+      "tag": "TRÍCH LOG CHẠY THẬT",
+      "beats": [
+        {
+          "text": "Bếp đang tắt, mà đơn một không một vẫn gửi được.",
+          "subtitle": "Bếp đang tắt, mà đơn 101 vẫn gửi được."
+        },
+        {
+          "text": "Hơn năm giây sau, mình mở lại bếp."
+        },
+        {
+          "text": "Bếp nhận đúng đơn đó. Lần thử này, đơn không mất."
+        }
+      ],
+      "visual": {
+        "indices": [
+          2,
+          4
+        ],
+        "labels": [
+          "ĐẶT MÓN, LÚC BẾP TẮT",
+          "BẾP, SAU KHI MỞ LẠI"
+        ],
+        "highlight_word": 2,
+        "source_label": "Nguồn: evidence.json",
+        "run_label": "Lần chạy"
+      }
+    },
+    {
+      "id": "why",
+      "type": "flow",
+      "label": "VÌ SAO ĐƠN CÒN?",
+      "title": [
+        "Bếp tắt.",
+        "Kafka vẫn chạy."
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Lúc bếp tắt, Kafka vẫn chạy."
+        },
+        {
+          "text": "Kafka đã lưu đơn, nên bếp mở lại vẫn đọc được."
+        }
+      ],
+      "visual": {
+        "mode": "store",
+        "label": "KAFKA",
+        "sub": "NHẬN & LƯU DỮ LIỆU",
+        "payload": "ĐƠN PHỞ BÒ",
+        "note": "Bếp tắt, đơn vẫn được lưu"
+      }
+    },
+    {
+      "id": "run",
+      "type": "code",
+      "label": "TỰ CHẠY / 01 BẬT KAFKA",
+      "title": [
+        "Bật Kafka",
+        "bằng một lệnh."
+      ],
+      "tag": "SOURCE CỦA TẬP NÀY",
+      "beats": [
+        {
+          "text": "Muốn tự thử, bạn cần Docker và mã nguồn của tập này."
+        },
+        {
+          "text": "Lệnh này bật Kafka ngay trên máy bạn."
+        },
+        {
+          "text": "Để đặt món và mở bếp, hãy làm theo file hướng dẫn đi kèm."
+        }
+      ],
+      "visual": {
+        "source": "../../labs/02-run-local/Makefile",
+        "start_line": 7,
+        "end_line": 7,
+        "source_label": "Makefile · github.com/namgcp/backend-lab",
+        "focus": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "config",
+      "type": "code",
+      "label": "TỰ CHẠY / 02 CHỖ DỄ SAI",
+      "title": [
+        "Đúng cổng,",
+        "vẫn có thể lỗi."
+      ],
+      "tag": "SOURCE CỦA TẬP NÀY",
+      "beats": [
+        {
+          "text": "Trong cấu hình, dòng này mở cổng ra máy bạn."
+        },
+        {
+          "text": "Nhưng mở đúng cổng, vẫn có thể không gửi được."
+        },
+        {
+          "text": "Vì kết nối xong, Kafka báo lại: hãy gửi đơn tới địa chỉ này."
+        },
+        {
+          "text": "Địa chỉ này phải là nơi máy bạn kết nối được."
+        }
+      ],
+      "visual": {
+        "source": "../../labs/02-run-local/compose.yaml",
+        "start_line": 5,
+        "end_line": 12,
+        "source_label": "compose.yaml",
+        "focus": [
+          2,
+          2,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "label": "CHỈ CẦN NHỚ",
+      "title": [
+        "Bếp tắt,",
+        "đơn vẫn được lưu."
+      ],
+      "tag": "MỘT KAFKA, BẾP TẮT BÌNH THƯỜNG",
+      "beats": [
+        {
+          "text": "Bếp tắt, bên đặt món vẫn gửi được."
+        },
+        {
+          "text": "Kafka lưu đơn, nhưng không giữ mãi mãi."
+        },
+        {
+          "text": "Bếp mở lại thì đọc đơn đã lưu."
+        }
+      ],
+      "visual": {
+        "mode": "send",
+        "nodes": [
+          {
+            "label": "ĐẶT MÓN",
+            "sub": "Chương trình gửi"
+          },
+          {
+            "label": "KAFKA",
+            "sub": "Nhận và lưu dữ liệu"
+          },
+          {
+            "label": "BẾP",
+            "sub": "Chương trình đọc"
+          }
+        ],
+        "steps": [
+          "GỬI",
+          "LƯU",
+          "ĐỌC"
+        ],
+        "focus": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "type": "question",
+      "label": "TẬP 03 / MỖI BÊN LÀM GÌ?",
+      "title": [
+        "Tắt chính Kafka",
+        "thì sao?"
+      ],
+      "tag": "SƠ ĐỒ MINH HỌA",
+      "beats": [
+        {
+          "text": "Lần thử này, tắt bếp thì đơn còn."
+        },
+        {
+          "text": "Vậy tắt chính Kafka thì sao?"
+        },
+        {
+          "text": "Tập ba, mình tắt từng bên để xem ai làm việc gì."
+        }
+      ],
+      "visual": {
+        "actors": [
+          {
+            "icon": "kafka",
+            "label": "TẮT KAFKA",
+            "off": "ĐÃ TẮT"
+          },
+          {
+            "icon": "phone",
+            "label": "ĐẶT MÓN",
+            "screen": "Phở bò",
+            "button": "ĐẶT MÓN"
+          }
+        ],
+        "question": "Còn gửi được không?",
+        "next": "Tập 03 · Tắt thử từng bên"
+      }
+    }
+  ]
+}

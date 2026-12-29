@@ -2,6 +2,8 @@
 
 ## Nguyên tắc
 
+Source cho định dạng bài dài mới chỉ dùng Java với Spring Boot và Spring for Apache Kafka, Maven và test Java. Cả công cụ tạo tải/gây lỗi minh họa cũng dùng Java/Spring. Không chuyển nguyên log hoặc kết luận phụ thuộc client từ lab cũ sang; phải triển khai và chạy lại bản Spring. Ghi đủ JDK, Spring Boot, Spring Kafka, kafka-clients và broker, cùng giá trị cấu hình có hiệu lực. Chốt phiên bản tương thích trước khi lấy bằng chứng.
+
 Một repo cho chuỗi Kafka. Làm tới tập nào thì bổ sung source, cấu hình, giải thích và kết quả của tập đó. Các tập được phát hành dần theo playlist; không chờ hoàn thành cả khóa mới đưa source lên.
 
 `main` chứa các tập đã duyệt, `develop` chứa tiến độ mới nhất. Mỗi video đã phát hành dẫn tới đúng commit của tập đó; có thêm tag dễ nhớ `kafka-01`, `kafka-02`, ... để người xem tìm và chạy lại. Tag đã công bố được giữ nguyên, cùng SHA commit đầy đủ trong hồ sơ phát hành.

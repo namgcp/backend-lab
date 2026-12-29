@@ -1,0 +1,35 @@
+name: kafka-series-ep02
+services:
+  kafka:
+    # Phiên bản Kafka
+    image: apache/kafka:4.4.0
+    # Cổng mở ra máy bạn
+    ports: ["127.0.0.1:29092:29092"]
+    environment:
+      # Địa chỉ Kafka đưa lại
+      KAFKA_ADVERTISED_LISTENERS: >-
+        TRONG_DOCKER://kafka:9092,
+        MAY_BAN://127.0.0.1:29092
+      KAFKA_LISTENERS: "TRONG_DOCKER://:9092,MAY_BAN://:29092,DIEU_PHOI://:9093"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "TRONG_DOCKER:PLAINTEXT,MAY_BAN:PLAINTEXT,DIEU_PHOI:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: TRONG_DOCKER
+      # Một tiến trình làm cả hai vai trò; tập 25 tách ra.
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_LISTENER_NAMES: DIEU_PHOI
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      # Chỉ có một máy Kafka nên chỉ giữ được một bản.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    healthcheck:
+      test: [CMD-SHELL, "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 3s
+      timeout: 10s
+      retries: 30
+  # Máy khách chạy trong Docker, chỉ dùng cho phần Thử thêm.
+  khach:
+    image: apache/kafka:4.4.0
+    profiles: [thu-them]
+    entrypoint: [/opt/kafka/bin/kafka-topics.sh, --command-config, /khach.properties]
+    volumes: ["./khach.properties:/khach.properties:ro"]

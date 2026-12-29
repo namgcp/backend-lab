@@ -1,0 +1,93 @@
+{
+  "episode": 2,
+  "note": "Người chấm là bốn agent độc lập, không phải khán giả thật.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Mở bằng thí nghiệm tắt bếp",
+        "B": "Hướng dẫn từng bước",
+        "C": "Mở bằng lỗi sai địa chỉ"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "A",
+        "nguoi_luot": "A",
+        "bien_tap": "A"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8,
+          "ky_su": 8,
+          "nguoi_luot": 8,
+          "bien_tap": 8
+        },
+        "B": {
+          "nguoi_moi": 6,
+          "ky_su": 6,
+          "nguoi_luot": 4,
+          "bien_tap": 6.5
+        },
+        "C": {
+          "nguoi_moi": 6.5,
+          "ky_su": 6.5,
+          "nguoi_luot": 6.5,
+          "bien_tap": 6
+        }
+      },
+      "must_fix": [
+        "'Đơn không mất' phải nói rõ là lần thử này",
+        "'Docker và một lệnh này' chưa đủ để tự thử",
+        "Mở cổng thôi chưa đủ, thiếu địa chỉ Kafka báo lại"
+      ],
+      "borrowed": [
+        "B: giới hạn 'lần thử này'",
+        "C: chỗ dễ sai về địa chỉ"
+      ]
+    },
+    {
+      "round": 2,
+      "scores": {
+        "nguoi_moi": 7.5,
+        "ky_su": 8.5,
+        "nguoi_luot": 7.5,
+        "bien_tap": 7.5
+      },
+      "must_fix": [
+        "Cảnh cuối dùng hình bếp cho Kafka",
+        "Chữ code quá nhỏ",
+        "Chưa rõ Kafka báo lại địa chỉ để làm gì",
+        "Câu gượng ở cảnh ghi nhớ",
+        "Chưa rõ hướng dẫn nằm ở đâu"
+      ]
+    },
+    {
+      "round": 3,
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Số trên cảnh log phải lấy từ lần chạy cuối"
+      ]
+    },
+    {
+      "round": 4,
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.5,
+        "nguoi_luot": 8,
+        "bien_tap": 9
+      },
+      "must_fix": [],
+      "open_suggestions": [
+        "Nêu nơi lấy mã nguồn khi đã có link thật"
+      ],
+      "evidence_run": "60f4fd82",
+      "script_sha": "3cbfdb64e4700b1956e1995e6074dfd5ce9c85b04c874395c5895118cebdd608",
+      "note": "Kỹ sư chấm trên lần chạy c28adb10 và đề nghị thay bằng 60f4fd82 (cùng 7/7, cùng kết luận); đã thay."
+    }
+  ]
+}

@@ -1,4 +1,8 @@
-# Kafka từ cơ bản đến vận hành — lộ trình playlist
+# Kafka từ cơ bản đến vận hành — lộ trình v3 được giữ làm tư liệu
+
+**Định dạng mới đã duyệt:** lộ trình v4 trong `LONGFORM-PLAN.json`, 24 bài Java/Spring khoảng 15 phút, 16:9, làm lại từ tập 01. Source/nội dung mới ở `longform/`. Các trạng thái duyệt v3 trong tài liệu này chỉ áp dụng cho bản ngắn cũ.
+
+**Source mới chỉ dùng Java/Spring Boot/Spring for Apache Kafka**, theo yêu cầu người dùng. Phần baseline Python/librdkafka và các ghi chú v3 bên dưới được giữ làm lịch sử, không áp dụng cho lab hoặc kết luận của bài dài mới.
 
 Trạng thái hiện tại: **master plan v3 đã được duyệt cho chặng 1 (tập 01–11); chặng 2–6 mới duyệt khung** (ngày 2026-12-27). Chi tiết chặng 2–6 cần duyệt lại trước khi soạn nội dung. Chỉ đi vào nội dung chi tiết từng tập sau khi có duyệt master plan; chỉ tạo giọng/dựng video sau khi người dùng duyệt content tập tương ứng. Xem [quy trình duyệt](APPROVAL-WORKFLOW.md).
 

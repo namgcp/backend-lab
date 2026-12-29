@@ -1,4 +1,5 @@
 import json
+import copy
 import tempfile
 import unittest
 from pathlib import Path
@@ -96,6 +97,64 @@ class Gates(unittest.TestCase):
     def test_outline_only_chapter_is_blocked(self):
         self.plan["master_plan_approval"]["approved_episodes"] = [2, 11]
         self.refused(flow.content_ready)
+
+    def proposal(self):
+        self.plan.update(version=3, status="old_plan")
+        data = {"version": 4, "format": {"restart_episode": 1, "target_seconds": 900, "range_seconds": [720, 1080]},
+                "episodes": [{"number": 1, "chapter": 1, "legacy_episodes": [1], "prerequisites": []}],
+                "chapters": [{"number": 1, "first_episode": 1, "last_episode": 1}],
+                "episode_one": {"sections": [{"start": 0, "end": 900}]}}
+        path = flow.SERIES / "longform.json"
+        path.write_text(json.dumps(data))
+        return path, data
+
+    def test_format_change_preserves_approved_short_and_blocks_old_cli(self):
+        self.do(flow.content_ready)
+        self.do(flow.content_approve, "duyệt bản ngắn")
+        before = copy.deepcopy(self.ep)
+        path, data = self.proposal()
+        flow.propose_format(self.plan, path, "video khoảng 15 phút", "Làm lại từ tập 01")
+        self.assertEqual(self.ep, before)
+        self.assertEqual(flow.format_proposal(self.plan), data)
+        self.assertIn("lộ trình v4 CHỜ", flow.next_step(self.plan)[0])
+        with patch.object(flow, "load", return_value=self.plan), patch.object(flow.subprocess, "run") as run, patch("sys.argv", ["flow.py", "video-build", "1"]):
+            self.assertEqual(flow.main(), 1)
+            run.assert_not_called()
+
+    def test_format_proposal_cannot_omit_old_topics(self):
+        path, data = self.proposal()
+        data["episodes"][0]["legacy_episodes"] = []
+        path.write_text(json.dumps(data))
+        with self.assertRaises(flow.Refuse):
+            flow.propose_format(self.plan, path, "15 phút", "từ tập 01")
+        self.assertNotIn("format_change", self.plan)
+
+    def test_format_proposal_detects_changes_after_recording(self):
+        path, _ = self.proposal()
+        flow.propose_format(self.plan, path, "15 phút", "từ tập 01")
+        path.write_text(path.read_text() + "\n")
+        with self.assertRaises(flow.Refuse):
+            flow.format_proposal(self.plan)
+
+    def test_approved_new_plan_starts_with_unapproved_content_and_keeps_short_history(self):
+        path, data = self.proposal()
+        self.plan["series"] = "Kafka"
+        data["stack"] = {"language": "Java"}
+        path.write_text(json.dumps(data))
+        flow.propose_format(self.plan, path, "15 phút", "từ tập 01")
+        before = copy.deepcopy(self.plan)
+        with patch.object(flow, "PLAN", flow.SERIES / "MASTER-PLAN.json"):
+            flow.approve_format(self.plan, "Nội dung oke nhé")
+            flow.save(self.plan)
+            self.assertEqual(flow.production_root(), flow.SERIES.resolve() / "longform")
+            with self.assertRaises(flow.Refuse):
+                flow.video_dir(1)
+        self.assertEqual(self.plan["master_plan_approval"]["user_statement"], "Nội dung oke nhé")
+        self.assertIsNone(self.plan["episodes"][0]["content_approval"])
+        self.assertIsNone(self.plan["episodes"][0]["video_approval"])
+        self.assertEqual(json.loads((flow.REPO / self.plan["archived_plan"]).read_text()), before)
+        with self.assertRaises(flow.Refuse):
+            flow.video_build(self.plan, self.plan["episodes"][0], 1, None)
 
 
 if __name__ == "__main__":

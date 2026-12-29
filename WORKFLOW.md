@@ -1,4 +1,16 @@
-# Quy trình mỗi ngày một video
+# Quy trình sản xuất series Kafka
+
+## Bài học khoảng 15 phút — lộ trình đã duyệt
+
+Người dùng đã duyệt lộ trình v4 bằng lời “Nội dung oke nhé”, ghi nguyên văn qua `flow.py format-approve`: 24 bài gộp đủ 45 chủ đề cũ, mục tiêu 15 phút (khoảng 12–18 phút), hình ngang 16:9, Java/Spring, làm lại từ tập 01. Đây là duyệt lộ trình; kịch bản chi tiết và video mới chưa được duyệt. Trang HTML duy nhất hiển thị lộ trình và phần đang làm, kèm tư liệu ngắn cũ.
+
+Source bài học đã được người dùng yêu cầu dùng Spring, không dùng ngôn ngữ lập trình khác: Java, Spring Boot, Spring for Apache Kafka, Maven và test Java. Ứng dụng gửi dùng `KafkaTemplate`, nhận dùng `@KafkaListener`; các bài commit/retry phải làm rõ vai trò của listener container, `AckMode`, error handler và Kafka Java client. Kiểm tra phiên bản thực tế và BOM Spring Boot khi triển khai; không lấy mặc định, số đo hoặc log từ client cũ làm bằng chứng cho Spring.
+
+`format-approve` lưu lịch sử cũ vào `series/kafka/archive/shorts-v3/plan.json` và khởi tạo tất cả bài dài ở trạng thái chưa duyệt nội dung/video. Source, nội dung, kết quả chấm và story mới nằm lần lượt trong `series/kafka/longform/labs/`, `content/`, `content/reviews/` và `videos/`. Các file lab/MP4 cũ giữ nguyên. Không dùng lại lời duyệt hoặc tag của bản ngắn. Nhánh bài dài: `episode/kafka-long-NN` từ `develop`; tag mới sau duyệt video: `kafka-long-NN`.
+
+Bộ dựng `tools/shorts/` hiện chỉ dành cho tư liệu ngắn, không dùng nó để kéo dài thành bài 15 phút. Bộ dựng bài dài cần hỗ trợ code/terminal và sơ đồ ngang, timeline theo chương, mã hóa từng đoạn để có thể dựng lại phần sửa. Giữ giọng Hải Đăng; không tự thêm nhạc. Nội dung mới vẫn qua ít nhất ba kịch bản và bốn agent độc lập. Góc `nguoi_luot` đổi thành người học video dài, xem nhịp học, điểm bỏ dở và khả năng làm theo; các điểm đã chấm cho bản ngắn là lịch sử.
+
+Hai cửa duyệt nội dung và video bên dưới vẫn áp dụng; mọi lời duyệt phải thuộc đúng bản dài mới. Các lệnh `flow.py … N` tự dùng vùng sản xuất đang hoạt động. Preview bài dài dùng `tools/longform/make.py … --preview`; công cụ hiện chỉ dựng hình thử, cần hoàn thiện phần giọng/MP4 khi có nội dung đã duyệt. Các ví dụ đường dẫn/nhánh/tag v3 bên dưới là lịch sử; thay bằng vùng `longform/`, nhánh và tag `kafka-long-NN` khi sản xuất bài dài.
 
 Mỗi ngày làm tiếp một tập. Có hai chỗ dừng chờ người dùng; hai chỗ này lặp lại không giới hạn số lần cho tới khi người dùng nói duyệt.
 
@@ -7,7 +19,7 @@ POC chạy thật → ba bản kịch bản → bốn góc nhìn chấm, bỏ ph
       → [CỬA 1: người dùng duyệt nội dung] ⟲ góp ý thì sửa, chấm lại, gửi lại
       → dựng video
       → [CỬA 2: người dùng duyệt video] ⟲ góp ý thì sửa, dựng lại, gửi lại
-      → gộp vào main, gắn tag → tự đăng YouTube
+      → gộp vào main, gắn tag → tự tải lên YouTube (riêng tư) → người dùng cho phép thì công khai
 ```
 
 Xem việc tiếp theo bất cứ lúc nào:
@@ -17,6 +29,19 @@ Xem việc tiếp theo bất cứ lúc nào:
 ```
 
 Trạng thái nằm trong `series/kafka/MASTER-PLAN.json`. Chỉ đổi bằng `flow.py`, không sửa tay.
+
+## Trang cho người dùng
+
+File `.md` chỉ dành cho AI. Người dùng đọc và theo dõi ở **một trang duy nhất chứa toàn bộ series**, xếp theo thứ tự học: [Kafka mỗi ngày](https://claude.ai/artifact/5bRqph3RUf4p8zTvyaoM3m). Trang lớn dần theo từng tập; không tách trang riêng cho tập hay chặng.
+
+**Mỗi lần trạng thái, nội dung hoặc video thay đổi**, và trước mỗi lần xin duyệt:
+
+1. Có `story.json` mới thì chạy `make.py … --preview` (hoặc dựng video) để có khung hình.
+2. Chạy `.venv/bin/python -B tools/workflow/page.py`. Lệnh tạo `review/` từ `ROADMAP.md`, `POC-CATALOG.md`, `content/`, `story.json`, kết quả chấm và trạng thái, rồi in các file đã đổi (`files`) và file cần gỡ (`remove`).
+3. Cập nhật đúng trang trên bằng `publish_files` của claude-artifacts: slug `253326f0-0b4c-4c9e-8caf-71a1fec643f0`, `base_version` lấy từ `get_artifact`, `mode: patch`, đúng `files` và `remove` vừa in. Không tạo trang mới, không đổi quyền xem. Đăng xong chạy `page.py --published` để lần sau chỉ gửi phần đổi.
+4. Không có công cụ đó (ví dụ Codex) thì mở `review/index.html` trên máy cho người dùng, bỏ bước `--published`, và nói rõ link claude.ai đang là bản cũ.
+
+Khi xin duyệt, đưa link trang này và tóm tắt vài dòng trong chat; không gửi file `.md` hay bắt người dùng đọc bảng dài. Người dùng góp ý trong chat theo số cảnh. Sửa giao diện ở `tools/workflow/page.html`, không sửa trong `review/`.
 
 ## 1. Soạn nội dung
 
@@ -35,7 +60,7 @@ Trạng thái nằm trong `series/kafka/MASTER-PLAN.json`. Chỉ đổi bằng `
 5. Bản nhiều phiếu nhất thắng; hòa thì `ky_su` quyết định. Sửa theo góp ý, mượn ý hay của bản thua. Lỗi `ky_su` nêu về độ đúng luôn phải sửa.
 6. Viết `videos/NN-…/story.json`, xem `make.py … --preview`. **Vòng 2:** bốn góc nhìn chấm lại bản đã sửa. Còn lỗi phải sửa thì sửa rồi chấm tiếp.
 7. Ghi `content/NN-….md` và `content/reviews/NN.json` (mẫu: `reviews/02.json`), rồi chạy `flow.py content-ready N`. Lệnh từ chối nếu thiếu bản, thiếu góc nhìn, còn lỗi phải sửa, hoặc kịch bản đã đổi sau lần chấm cuối.
-8. Gửi người dùng bản thắng kèm kết quả chấm ngắn gọn, rồi **dừng**.
+8. Cập nhật trang cho người dùng, gửi link kèm tóm tắt ngắn, rồi **dừng**.
 
 Người chấm là agent, không phải khán giả thật. Phiếu của họ giúp lọc lỗi, không thay lời duyệt của người dùng.
 
@@ -44,7 +69,7 @@ Người chấm là agent, không phải khán giả thật. Phiếu của họ 
 | Người dùng nói | Lệnh |
 | --- | --- |
 | Góp ý nội dung | `flow.py content-changes N "nguyên văn"` → sửa → chấm lại → `content-ready N` |
-| Duyệt nội dung | `flow.py content-approve N "nguyên văn"` → `flow.py video-build N` → gửi video, dừng |
+| Duyệt nội dung | `flow.py content-approve N "nguyên văn"` → `flow.py video-build N` → cập nhật trang, gửi link và file video, dừng |
 | Góp ý video | `flow.py video-changes N "nguyên văn"` → sửa → `video-build N` |
 | Duyệt video | `flow.py video-approve N "nguyên văn"` → phát hành (mục 3) |
 
@@ -73,8 +98,8 @@ git switch develop
 
 Sau khi đăng, commit trạng thái mới trên `develop`. Video, giọng đọc và log chạy nằm trong `artifacts/`, không đưa vào git.
 
-**Chưa có remote.** Khi người dùng gắn remote và cho phép push, đẩy `main`, `develop` và tag, rồi điền `source_url` trong `tools/youtube/channel.json`. Trước đó không push.
+**Remote công khai:** [namgcp/backend-lab](https://github.com/namgcp/backend-lab). Trước khi đăng YouTube, đẩy `main`, `develop` và tag của tập (`git push origin main develop kafka-NN`), rồi mở thử link source không đăng nhập. Không đẩy nhánh `episode/…` đang chờ duyệt. Mọi thứ đẩy lên đều công khai: không có bí mật, email riêng hay đường dẫn máy cá nhân.
 
 ## 4. YouTube
 
-Cần kết nối kênh một lần: [hướng dẫn](tools/youtube/README.md). Khi chưa kết nối, tập đã duyệt nằm trong hàng chờ và được đăng khi kết nối xong. Đăng sai kênh, sai file hoặc file chưa duyệt đều bị chặn.
+Kênh và danh sách phát đã ghi trong `tools/youtube/channel.json`. Khi chưa kết nối API, tải lên bằng YouTube Studio trong Chrome của người dùng rồi chạy `upload.py record`; xem [hướng dẫn](tools/youtube/README.md). Tập đang riêng tư chỉ chuyển công khai khi người dùng nói rõ. Đăng sai kênh, sai file hoặc file chưa duyệt đều bị chặn.
