@@ -92,7 +92,7 @@ class Canvas:
             self.d.line((x+100, y+105, x+180, y+185), fill=RED, width=11)
             self.d.line((x+180, y+105, x+100, y+185), fill=RED, width=11)
 
-    def kitchen(self, x, y, active=True):
+    def kitchen(self, x, y, active=True, status="TẠM DỪNG"):
         color = TEAL if active else MUTED
         self.d.rounded_rectangle((x, y+54, x+280, y+260), radius=14, fill=WHITE, outline=color, width=6)
         self.d.polygon([(x-20,y+58),(x+35,y),(x+245,y),(x+300,y+58)], fill=color)
@@ -102,7 +102,7 @@ class Canvas:
         self.d.arc((x+82,y+125,x+198,y+195),0,180,fill=ORANGE if active else MUTED,width=7)
         self.d.line((x+82,y+159,x+198,y+159),fill=ORANGE if active else MUTED,width=5)
         if not active:
-            self.pill((x+57,y+116,x+223,y+171),"TẠM DỪNG","#E7E9E4",MUTED,23)
+            self.pill((x+57,y+116,x+223,y+171),status,"#E7E9E4",MUTED,23)
 
     def tick(self, x, y, ok=True):
         color = TEAL if ok else RED
@@ -119,7 +119,7 @@ def journey(c, v, phase):
     consumer_on = v.get("consumer_on", True)
     c.phone(220, 350)
     c.broker(815, 350, broker_on, v.get("order") if phase >= 1 and broker_on else None)
-    c.kitchen(1420, 365, consumer_on)
+    c.kitchen(1420, 365, consumer_on, v.get("consumer_label","TẠM DỪNG"))
     c.arrow(460, 475, 775, 475, TEAL if broker_on else RED, not broker_on)
     c.arrow(1130, 475, 1380, 475, TEAL if consumer_on and broker_on else MUTED, not (consumer_on and broker_on))
     if v.get("order") and phase == 0:
@@ -257,7 +257,7 @@ def render(story, scene, number, data, phase=1):
     elif kind=="receipt": receipt(c,v,phase)
     elif kind=="outcome": outcome(c,v,phase)
     elif scene["id"]=="first-guide":
-        journey(c,{"broker_on":True,"consumer_on":phase>=1,"order":"DH-001" if phase==2 else None},phase)
+        journey(c,{"broker_on":True,"consumer_on":phase>=1,"consumer_label":"CHƯA BẬT","order":"DH-001" if phase==2 else None},phase)
     elif kind=="exercise":
         journey(c,{"broker_on":True,"consumer_on":phase==2,"order":"DH-TU-LAM" if phase>=1 else None},phase)
     elif scene["id"]=="investigate":
