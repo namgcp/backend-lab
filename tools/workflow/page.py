@@ -201,11 +201,19 @@ def longform_content(n):
         chapter_links = ''.join(f'<li><a href="#video-review" onclick="var v=document.getElementById(\'longform-video-{n}\');v.currentTime={s["start"]:.3f};v.play();return false">{int(s["start"])//60:02}:{int(s["start"])%60:02} · {e(s["visual"]["short_title"])}</a></li>' for s in actual['scenes'])
         warnings = ''.join(f'<li>{int(c["at"])//60:02}:{int(c["at"])%60:02} · {e(c["text"])}</li>' for c in validation.get('listen_again', []))
         warning_html = f'<details><summary>Cần nghe kỹ {len(validation["listen_again"])} câu máy nhận dạng chưa rõ</summary><ul>{warnings}</ul></details>' if warnings else ''
-        movie = f'''<section id="video-review"><h3>Video thử · bản {episode['video_version']}</h3>
+        online = episode.get('youtube', {})
+        if online.get('url'):
+            hidden = '' if online.get('privacy') == 'public' else ' (riêng tư, chỉ bạn xem được)'
+            note = f'<a href="{e(online["url"])}">Xem trên YouTube</a>{hidden}. Góp ý theo mốc phút:giây.'
+        elif episode.get('video_status') == 'approved':
+            note = 'Đã duyệt, chờ đăng YouTube.'
+        else:
+            note = 'Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.'
+        movie = f'''<section id="video-review"><h3>Video · bản {episode['video_version']}</h3>
 <video id="longform-video-{n}" controls playsinline preload="metadata" poster="long-{n:02}-01.jpg" src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
 <p>{duration//60:02}:{duration%60:02} · 1920 × 1080 · Giọng Hải Đăng</p>
 <p><a href="{movie_name}" download>Tải MP4</a> · <a href="long-{n:02}.vi.srt" download>Phụ đề rời (tùy chọn)</a></p>
-<p>Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.</p><details><summary>Chuyển tới từng phần</summary><ol>{chapter_links}</ol></details>{warning_html}</section>'''
+<p>{note}</p><details><summary>Chuyển tới từng phần</summary><ol>{chapter_links}</ol></details>{warning_html}</section>'''
     sections = []
     for i, scene in enumerate(story["scenes"], 1):
         source = story_path.parent / "artifacts" / "preview" / f"{i:02}-{scene['id']}.png"
@@ -322,6 +330,10 @@ def longform_values(plan, proposal):
         values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK='<a href="#tap-01">Đọc kịch bản</a>',LINKS='<a href="#tap-01">Kịch bản</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
         if has_current_video(active):
             values.update(TITLE=f"Kafka {active['number']:02} · Video thử v{active['video_version']}", SUB="Xem video và góp ý theo mốc phút:giây. Chờ bạn duyệt video.", LINK='<a href="#video-review">Xem video</a>', LINKS='<a href="#video-review">Video thử</a><a href="#plan-all">Lộ trình</a>')
+    waiting = next((ep for ep in plan["episodes"] if ep.get("video_status") == "approved" and ep.get("youtube", {}).get("url")), None) if approved else None
+    if waiting:
+        number, url = waiting["number"], e(waiting["youtube"]["url"])
+        values.update(TITLE=f"Kafka {number:02} đã lên YouTube", SUB="Video đang riêng tư, chỉ bạn xem được. Xem hết rồi báo công khai, hoặc góp ý theo mốc phút:giây.", LINK=f'<a href="{url}">Xem trên YouTube</a>')
     return values
 
 
