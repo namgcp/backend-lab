@@ -102,7 +102,8 @@ def review(n):
     bars = "".join(f'<tr><th scope="row">{name}</th><td>{num(first["scores"][win][k])}</td><td class="bar"><i style="width:{last["scores"][k]*10}%">{num(last["scores"][k])}</i></td></tr>' for k, name in people.items())
     fixed = "".join(f"<li>{e(x)}</li>" for r in rounds[:-1] for x in r["must_fix"])
     weak = "".join(f"<li>{e(x)}</li>" for x in last.get("open_suggestions", []))
-    drafts = "".join(f'<details><summary>Bản {k}: {e(v)} <span>{votes.count(k)}/{len(votes)} phiếu</span></summary><div class="draft">{draft((path.with_suffix("") / f"{k}.md").read_text())}</div></details>' for k, v in first["candidates"].items() if (path.with_suffix("") / f"{k}.md").is_file())
+    candidate_folder = path.parent / data.get("candidate_folder", path.stem)
+    drafts = "".join(f'<details><summary>Bản {k}: {e(v)} <span>{votes.count(k)}/{len(votes)} phiếu</span></summary><div class="draft">{draft((candidate_folder / f"{k}.md").read_text())}</div></details>' for k, v in first["candidates"].items() if (candidate_folder / f"{k}.md").is_file())
     return f'''<section><h4>Chấm điểm: bản {win} được chọn với {votes.count(win)}/{len(votes)} phiếu</h4>
 <div class="cols"><div><table><thead><tr><th>Góc nhìn</th><th>Bản đầu</th><th>Bản gửi bạn</th></tr></thead><tbody>{bars}</tbody></table>
 <p class="note">Thang 10, sau {len(rounds)} vòng chấm. Người chấm là agent, không phải khán giả thật.</p></div>
