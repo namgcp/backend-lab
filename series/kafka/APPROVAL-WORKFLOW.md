@@ -1,6 +1,6 @@
 # Duyệt master plan, nội dung và sản xuất
 
-**Ưu tiên hiện tại:** người dùng đã yêu cầu chuyển sang video khoảng 15 phút và chọn làm lại từ tập 01. Đề xuất v4, 24 bài, đang chờ duyệt trên trang HTML. Các lời duyệt v3 và lời duyệt của hai bản ngắn cũ được giữ làm lịch sử, không phải lời duyệt nội dung/video dài. Chưa tạo giọng mới trước khi có kịch bản dài cụ thể đã được người dùng duyệt.
+**Ưu tiên hiện tại:** người dùng đã duyệt lộ trình v4 bằng lời “Nội dung oke nhé”: 24 bài Java/Spring, khoảng 15 phút, hình ngang 16:9, làm lại từ tập 01. Vùng sản xuất mới là `longform/`. Đây là duyệt lộ trình; từng kịch bản chi tiết và video mới vẫn cần duyệt riêng. Các lời duyệt v3 được giữ trong lịch sử bản ngắn, không áp dụng cho bài dài. Chưa tạo giọng trước khi có kịch bản dài cụ thể đã được người dùng duyệt.
 
 Các bước và lệnh cụ thể mỗi ngày nằm ở [WORKFLOW.md](../../WORKFLOW.md). File này giữ nguyên tắc duyệt.
 

@@ -46,12 +46,20 @@ def only(folder, pattern, what):
     return found[0]
 
 
+def production_root():
+    path = SERIES / "MASTER-PLAN.json"
+    folder = json.loads(path.read_text()).get("production_root", "") if path.is_file() else ""
+    root = (SERIES / folder).resolve()
+    need(root.is_relative_to(SERIES.resolve()), "Vùng sản xuất phải nằm trong series/kafka")
+    return root
+
+
 def content_file(n):
-    return only(SERIES / "content", f"{n:02}-*.md", "file nội dung")
+    return only(production_root() / "content", f"{n:02}-*.md", "file nội dung")
 
 
 def video_dir(n):
-    return only(SERIES / "videos", f"{n:02}-*/story.json", "story.json").parent
+    return only(production_root() / "videos", f"{n:02}-*/story.json", "story.json").parent
 
 
 def script_sha(n):
@@ -87,10 +95,29 @@ def current_format_only(plan):
 
 
 def format_proposal(plan):
-    change = plan["format_change"]
+    change = plan.get("format_change") or plan["approved_proposal"]
     path = REPO / change["proposal_path"]
     need(file_sha(path) == change["proposal_sha"], "Đề xuất định dạng đã đổi; chạy format-propose lại để ghi nhận đúng bản")
     return json.loads(path.read_text())
+
+
+def approve_format(plan, text):
+    need(plan.get("format_change", {}).get("status") == "awaiting_plan_approval", "Không có lộ trình mới đang chờ duyệt")
+    proposal = format_proposal(plan)
+    change = plan["format_change"]
+    archive = SERIES / "archive" / f"shorts-v{plan['version']}" / "plan.json"
+    need(not archive.exists(), "Đã có lịch sử bản ngắn; không ghi đè")
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n")
+    archive_name = str(archive.resolve().relative_to(REPO.resolve()))
+    approved = dict(proposal_path=change["proposal_path"], proposal_sha=change["proposal_sha"])
+    series_name = plan["series"]
+    plan.clear()
+    plan.update(series=series_name, version=proposal["version"], status="master_plan_approved", production_root="longform",
+        format=proposal["format"], stack=proposal["stack"], chapters=proposal["chapters"], archived_plan=archive_name,
+        approved_proposal=approved, master_plan_approval=dict(version=proposal["version"], at=now(), approved_episodes=[1, len(proposal["episodes"])],
+        proposal_sha=approved["proposal_sha"], user_statement=text), episodes=[dict(ep, content_status="not_started", content_approval=None,
+        video_status="awaiting_content_approval", video_approval=None, history=[]) for ep in proposal["episodes"]])
 
 
 def propose_format(plan, path, text, restart_statement):
@@ -133,8 +160,8 @@ PERSPECTIVES = {"nguoi_moi", "ky_su", "nguoi_luot", "bien_tap"}
 
 def check_review(n):
     """Nội dung phải qua vòng nhiều bản, nhiều góc nhìn trước khi tới tay người dùng."""
-    path = SERIES / "content" / "reviews" / f"{n:02}.json"
-    need(path.is_file(), f"CHẶN: chưa có kết quả chấm nhiều góc nhìn {path.relative_to(REPO)}")
+    path = production_root() / "content" / "reviews" / f"{n:02}.json"
+    need(path.is_file(), f"CHẶN: chưa có kết quả chấm nhiều góc nhìn {path.relative_to(REPO.resolve())}")
     rounds = json.loads(path.read_text())["rounds"]
     first, last = rounds[0], rounds[-1]
     need(len(first["candidates"]) >= 3, "CHẶN: vòng đầu cần ít nhất ba bản khác nhau")
@@ -172,7 +199,8 @@ def video_build(plan, ep, n, _):
     need(ep["content_status"] == "approved", "CHẶN: nội dung chưa được duyệt, không dựng video")
     need(ep["content_approval"]["script_sha"] == script_sha(n), "CHẶN: kịch bản khác bản đã duyệt; gửi duyệt lại nội dung")
     need(ep["video_status"] in ("ready_to_produce", "changes_requested", "awaiting_approval"), f"Video đang ở trạng thái {ep['video_status']}")
-    result = subprocess.run([sys.executable, str(REPO / "tools" / "shorts" / "make.py"), str(video_dir(n))])
+    builder = "longform" if plan.get("production_root") == "longform" else "shorts"
+    result = subprocess.run([sys.executable, str(REPO / "tools" / builder / "make.py"), str(video_dir(n))])
     need(result.returncode == 0, "Dựng video thất bại")
     ep.update(video_status="awaiting_approval", video_approval=None, video_version=ep.get("video_version", 0) + 1, video_sha=file_sha(video_file(n)))
     record(ep, "video_build", version=ep["video_version"])
@@ -237,6 +265,7 @@ def main():
     p.add_argument("proposal", type=Path)
     p.add_argument("text", help="Nguyên văn yêu cầu đổi định dạng")
     p.add_argument("restart_statement", help="Nguyên văn lựa chọn làm lại từ tập 01")
+    sub.add_parser("format-approve", help="Duyệt lộ trình mới, lưu lịch sử cũ và mở lại cửa nội dung cho tất cả bài dài").add_argument("text")
     for name, (_, has_text) in COMMANDS.items():
         p = sub.add_parser(name)
         p.add_argument("episode", type=int)
@@ -248,7 +277,11 @@ def main():
         if args.command == "script-sha":
             print(script_sha(args.episode))
             return 0
-        if args.command == "format-propose":
+        if args.command == "format-approve":
+            need(args.text.strip(), "Thiếu lời của người dùng")
+            approve_format(plan, args.text)
+            save(plan)
+        elif args.command == "format-propose":
             need(args.text.strip() and args.restart_statement.strip(), "Thiếu lời của người dùng")
             propose_format(plan, args.proposal, args.text, args.restart_statement)
             save(plan)

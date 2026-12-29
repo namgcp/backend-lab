@@ -1,16 +1,16 @@
 # Quy trình sản xuất series Kafka
 
-## Đang chuyển sang bài học khoảng 15 phút
+## Bài học khoảng 15 phút — lộ trình đã duyệt
 
-Người dùng yêu cầu bỏ định dạng Shorts và làm lại từ tập 01. `series/kafka/LONGFORM-PLAN.json` là đề xuất lộ trình v4: 24 bài gộp đủ 45 chủ đề cũ, mục tiêu 15 phút (khoảng 12–18 phút), hình ngang 16:9. Chưa có lời duyệt cho số bài, cách gộp, khung hình hoặc nội dung mới. Trang HTML duy nhất hiển thị đề xuất và cấu trúc dự kiến của bài 01, kèm tư liệu ngắn cũ.
+Người dùng đã duyệt lộ trình v4 bằng lời “Nội dung oke nhé”, ghi nguyên văn qua `flow.py format-approve`: 24 bài gộp đủ 45 chủ đề cũ, mục tiêu 15 phút (khoảng 12–18 phút), hình ngang 16:9, Java/Spring, làm lại từ tập 01. Đây là duyệt lộ trình; kịch bản chi tiết và video mới chưa được duyệt. Trang HTML duy nhất hiển thị lộ trình và phần đang làm, kèm tư liệu ngắn cũ.
 
 Source bài học đã được người dùng yêu cầu dùng Spring, không dùng ngôn ngữ lập trình khác: Java, Spring Boot, Spring for Apache Kafka, Maven và test Java. Ứng dụng gửi dùng `KafkaTemplate`, nhận dùng `@KafkaListener`; các bài commit/retry phải làm rõ vai trò của listener container, `AckMode`, error handler và Kafka Java client. Kiểm tra phiên bản thực tế và BOM Spring Boot khi triển khai; không lấy mặc định, số đo hoặc log từ client cũ làm bằng chứng cho Spring.
 
-Yêu cầu đã ghi bằng `flow.py format-propose PROPOSAL "nguyên văn yêu cầu" "nguyên văn lựa chọn làm lại"`. Lệnh chỉ ghi nhận đề xuất, không tự duyệt hay xóa trạng thái cũ. Khi đang chuyển, `status` yêu cầu duyệt lộ trình và chặn sản xuất/đăng theo lời duyệt bản ngắn. Bản v3 và các MP4 cũ được giữ nguyên. Lần sau cần xử lý góp ý hoặc lời duyệt đúng lộ trình v4 trước, rồi mới triển khai vùng sản xuất mới, viết kịch bản và dựng bài 01.
+`format-approve` lưu lịch sử cũ vào `series/kafka/archive/shorts-v3/plan.json` và khởi tạo tất cả bài dài ở trạng thái chưa duyệt nội dung/video. Source, nội dung, kết quả chấm và story mới nằm lần lượt trong `series/kafka/longform/labs/`, `content/`, `content/reviews/` và `videos/`. Các file lab/MP4 cũ giữ nguyên. Không dùng lại lời duyệt hoặc tag của bản ngắn. Nhánh bài dài: `episode/kafka-long-NN` từ `develop`; tag mới sau duyệt video: `kafka-long-NN`.
 
 Bộ dựng `tools/shorts/` hiện chỉ dành cho tư liệu ngắn, không dùng nó để kéo dài thành bài 15 phút. Bộ dựng bài dài cần hỗ trợ code/terminal và sơ đồ ngang, timeline theo chương, mã hóa từng đoạn để có thể dựng lại phần sửa. Giữ giọng Hải Đăng; không tự thêm nhạc. Nội dung mới vẫn qua ít nhất ba kịch bản và bốn agent độc lập. Góc `nguoi_luot` đổi thành người học video dài, xem nhịp học, điểm bỏ dở và khả năng làm theo; các điểm đã chấm cho bản ngắn là lịch sử.
 
-Hai cửa duyệt nội dung và video bên dưới vẫn áp dụng; mọi lời duyệt phải thuộc đúng bản dài mới. Phần lệnh sản xuất v3 bên dưới chỉ tiếp tục áp dụng cho tư liệu cũ, cần được cập nhật sau khi lộ trình mới được duyệt.
+Hai cửa duyệt nội dung và video bên dưới vẫn áp dụng; mọi lời duyệt phải thuộc đúng bản dài mới. Các lệnh `flow.py … N` tự dùng vùng sản xuất đang hoạt động. Preview bài dài dùng `tools/longform/make.py … --preview`; công cụ hiện chỉ dựng hình thử, cần hoàn thiện phần giọng/MP4 khi có nội dung đã duyệt. Các ví dụ đường dẫn/nhánh/tag v3 bên dưới là lịch sử; thay bằng vùng `longform/`, nhánh và tag `kafka-long-NN` khi sản xuất bài dài.
 
 Mỗi ngày làm tiếp một tập. Có hai chỗ dừng chờ người dùng; hai chỗ này lặp lại không giới hạn số lần cho tới khi người dùng nói duyệt.
 

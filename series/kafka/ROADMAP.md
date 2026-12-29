@@ -1,6 +1,6 @@
 # Kafka từ cơ bản đến vận hành — lộ trình v3 được giữ làm tư liệu
 
-**Đang chuyển định dạng:** người dùng yêu cầu video khoảng 15 phút và làm lại từ tập 01. Lộ trình v4 trong `LONGFORM-PLAN.json` đang chờ duyệt trên trang HTML; đề xuất 24 bài gộp đủ các chủ đề bên dưới. Các trạng thái duyệt v3 trong tài liệu này chỉ áp dụng cho bản ngắn cũ.
+**Định dạng mới đã duyệt:** lộ trình v4 trong `LONGFORM-PLAN.json`, 24 bài Java/Spring khoảng 15 phút, 16:9, làm lại từ tập 01. Source/nội dung mới ở `longform/`. Các trạng thái duyệt v3 trong tài liệu này chỉ áp dụng cho bản ngắn cũ.
 
 **Source mới chỉ dùng Java/Spring Boot/Spring for Apache Kafka**, theo yêu cầu người dùng. Phần baseline Python/librdkafka và các ghi chú v3 bên dưới được giữ làm lịch sử, không áp dụng cho lab hoặc kết luận của bài dài mới.
 

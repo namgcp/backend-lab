@@ -90,7 +90,7 @@ def draft(text):
 
 
 def review(n):
-    path = flow.SERIES / "content" / "reviews" / f"{n:02}.json"
+    path = flow.production_root() / "content" / "reviews" / f"{n:02}.json"
     if not path.is_file():
         return ""
     data = json.loads(path.read_text())
@@ -161,12 +161,39 @@ def digests():
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir())}
 
 
+def longform_content(n):
+    found = list((flow.production_root() / "videos").glob(f"{n:02}-*/story.json"))
+    if not found:
+        return ""
+    story_path = found[0]
+    story = json.loads(story_path.read_text())
+    sections = []
+    for i, scene in enumerate(story["scenes"], 1):
+        source = story_path.parent / "artifacts" / "preview" / f"{i:02}-{scene['id']}.png"
+        picture = ""
+        if source.is_file():
+            name = f"long-{n:02}-{i:02}.jpg"
+            Image.open(source).convert("RGB").resize((960, 540)).save(OUT / name, quality=85)
+            picture = f'<img src="{name}" width="960" height="540" loading="lazy" alt="Khung hình thử cảnh {i}" style="width:100%;height:auto;border-radius:10px">'
+        beats = "".join(f'<p>{e(b["text"])}</p>' for b in scene["beats"])
+        sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
+    evidence = story_path.parent / "evidence.json"
+    proof = ""
+    if evidence.is_file():
+        data = json.loads(evidence.read_text())
+        rows_ = "".join(f'<tr><td>{e(x["event"])}</td><td>{e(x["orderId"])}</td><td>{e(str(x.get("value", "")))}</td></tr>' for x in data["observations"])
+        proof = f'<section><h4>Bằng chứng của lab Spring</h4><p>Mã lần chạy: {e(data["run"])}. Các dòng dưới trích từ lần chạy thật; chỉ mang giá trị trong điều kiện lab.</p><table><thead><tr><th>Sự kiện</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>{rows_}</tbody></table></section>'
+    return f'<section><h4>Kịch bản chi tiết · {len(story["scenes"])} cảnh</h4><p class="note">Mốc thời gian là dự kiến; chưa tạo giọng hoặc dựng video. Mở từng cảnh để đọc lời và xem hình thử.</p>{"".join(sections)}</section>{proof}{review(n)}'
+
+
 def longform_values(plan, proposal):
     fmt, eps = proposal["format"], proposal["episodes"]
     one = proposal["episode_one"]
+    approved = plan.get("production_root") == "longform"
+    active = next((ep for ep in plan["episodes"] if ep.get("video_status") not in ("approved", "published")), None) if approved else None
     clock = lambda seconds: f"{seconds // 60:02}:{seconds % 60:02}"
     timeline = "".join(f'<tr><th scope="row">{clock(s["start"])}–{clock(s["end"])}</th><td><strong>{e(s["title"])}</strong><p>{e(s["content"])}</p><p class="note">Hình: {e(s["visual"])}</p></td></tr>' for s in one["sections"])
-    principles = "".join(f"<li>{e(x)}</li>" for x in proposal["principles"])
+    principles = "".join(f"<li>{e(x)}</li>" for x in proposal["principles"] if not (approved and ("đang chờ bạn duyệt" in x or "Đây là lộ trình và đề cương mới" in x)))
     stack = proposal.get("stack", {})
     stack_fields = [("Ngôn ngữ", "language"), ("Framework", "framework"), ("Kafka", "kafka_library"), ("Build và test", "build"), ("Gửi dữ liệu", "producer"), ("Nhận dữ liệu", "consumer"), ("Cấu hình", "configuration"), ("Database", "database")]
     stack_facts = "".join(f'<div><dt>{label}</dt><dd>{e(stack[key])}</dd></div>' for label, key in stack_fields if key in stack)
@@ -180,15 +207,19 @@ def longform_values(plan, proposal):
                 continue
             old = ", ".join(f"{n:02}" for n in ep["legacy_episodes"])
             pre = ", ".join(f"bài {n:02}" for n in ep["prerequisites"]) or "Chưa cần biết Kafka"
-            road += f'''<details class="ep" id="tap-{ep['number']:02}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip outline">Đề xuất</i></summary><div class="body"><dl class="plan">
+            current = plan["episodes"][ep["number"] - 1] if approved else None
+            label = STATES[state(plan, current)] if current else "Đề xuất"
+            content = longform_content(ep["number"]) if approved else ""
+            road += f'''<details class="ep" id="tap-{ep['number']:02}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip {'ask' if current and state(plan, current) == 'ask' else 'outline'}">{label}</i></summary><div class="body">{content}<dl class="plan">
 <div><dt>Mục tiêu sau bài</dt><dd>{e(ep['objective'])}</dd></div><div><dt>Thí nghiệm dự kiến</dt><dd>{e(ep['experiment'])}</dd></div><div><dt>Giới hạn cần kiểm chứng</dt><dd>{e(ep['limit'])}</dd></div><div><dt>Cần biết</dt><dd>{e(pre)}</dd></div><div><dt>Gộp các chủ đề cũ</dt><dd>{old}</dd></div></dl></div></details>'''
         road += "</section>"
     archive = ""
-    for ep in plan["episodes"]:
+    old_plan = json.loads((flow.REPO / plan["archived_plan"]).read_text()) if plan.get("archived_plan") else plan
+    for ep in old_plan["episodes"]:
         n = ep["number"]
         if not ep.get("video_sha"):
             continue
-        source = flow.video_file(n)
+        source = flow.only(flow.SERIES / "videos", f"{n:02}-*/story.json", "story.json").parent / "artifacts" / "video.mp4"
         if source.is_file():
             name = f"short-{n:02}.mp4"
             shutil.copy(source, OUT / name)
@@ -198,11 +229,14 @@ def longform_values(plan, proposal):
     if references:
         road += f'<section class="band"><h2>Tài liệu Spring để đối chiếu</h2><ul>{references}</ul><p class="note">Khi triển khai lab sẽ dùng tài liệu đúng phiên bản dependency đã ghim.</p></section>'
     lo, hi = fmt["range_seconds"]
-    return dict(TITLE=f"Lộ trình v{proposal['version']}: video khoảng 15 phút", SUB="Làm lại từ bài 01; source Java và Spring theo yêu cầu của bạn. Đề xuất 24 bài thay cho 45 video ngắn đang chờ duyệt; chưa có kịch bản lời đọc hoặc video dài được duyệt.",
-        FACTS=f'<div><dd>{len(eps)}</dd><dt>bài đề xuất</dt></div><div><dd>{lo//60}–{hi//60}′</dd><dt>mỗi bài, mục tiêu 15′</dt></div><div><dd>16:9</dd><dt>khung hình đề xuất</dt></div>',
+    title, sub = headline(plan, active) if approved else (f"Lộ trình v{proposal['version']}: video khoảng 15 phút", "Làm lại từ bài 01; source Java và Spring theo yêu cầu của bạn. Đề xuất 24 bài thay cho 45 video ngắn đang chờ duyệt; chưa có kịch bản lời đọc hoặc video dài được duyệt.")
+    if approved:
+        sub += f' Lộ trình 24 bài Java/Spring đã được duyệt: “{plan["master_plan_approval"]["user_statement"]}”.'
+    return dict(TITLE=e(title), SUB=e(sub),
+        FACTS=f'<div><dd>{len(eps)}</dd><dt>{"bài trong lộ trình đã duyệt" if approved else "bài đề xuất"}</dt></div><div><dd>{lo//60}–{hi//60}′</dd><dt>mỗi bài, mục tiêu 15′</dt></div><div><dd>16:9</dd><dt>khung hình</dt></div>',
         TIME=datetime.now().strftime("%H:%M ngày %d/%m/%Y"), LINK='<a href="#bai-dau">Xem cấu trúc bài 01</a>',
         LINKS='<a href="#dinh-dang">Cách làm</a><a href="#source">Java / Spring</a><a href="#bai-dau">Bài 01</a>' + "".join(f'<a href="#chang-{c["number"]}">Chặng {c["number"]}</a>' for c in proposal["chapters"]) + '<a href="#tu-lieu">Tư liệu cũ</a>',
-        INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt.", ROAD=road)
+        INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. " + ("Lộ trình đã duyệt; nội dung chi tiết và video từng bài có cửa duyệt riêng." if approved else "Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt."), ROAD=road)
 
 
 def write_page(values):
@@ -221,7 +255,7 @@ def main():
         PUBLISHED.write_text(json.dumps(digests()))
         return
     plan = flow.load()
-    proposal = flow.format_proposal(plan) if plan.get("format_change") else None
+    proposal = flow.format_proposal(plan) if plan.get("format_change") or plan.get("approved_proposal") else None
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     if proposal:

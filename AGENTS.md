@@ -1,6 +1,6 @@
 # Hướng dẫn cho AI làm việc trong repo này
 
-Repo làm series tiếng Việt "Kafka từ cơ bản đến vận hành", mỗi tập có thí nghiệm chạy thật. Người dùng đã yêu cầu chuyển sang video khoảng 15 phút và làm lại từ tập 01. Lộ trình v4 đang được đề xuất trong `series/kafka/LONGFORM-PLAN.json`: 24 bài, khoảng 12–18 phút, khung hình 16:9. Số bài, cách gộp và khung hình đang chờ duyệt; 45 chủ đề và các bản ngắn v3 là tư liệu cũ. Trả lời người dùng bằng tiếng Việt.
+Repo làm series tiếng Việt "Kafka từ cơ bản đến vận hành", mỗi tập có thí nghiệm chạy thật. Lộ trình v4 trong `series/kafka/LONGFORM-PLAN.json` đã được người dùng duyệt bằng lời “Nội dung oke nhé”: 24 bài Java/Spring, khoảng 15 phút (12–18 phút), khung hình 16:9, làm lại từ tập 01. Vùng sản xuất mới là `series/kafka/longform/`; 45 chủ đề và các bản ngắn v3 là tư liệu cũ. Lời duyệt lộ trình không phải lời duyệt kịch bản chi tiết hay video mới. Trả lời người dùng bằng tiếng Việt.
 
 ## Bắt đầu mỗi phiên
 
@@ -40,7 +40,7 @@ for d in shorts workflow youtube; do .venv/bin/python -B -m unittest discover -s
 
 ## Bàn giao ngày 28/12/2026 (xóa từng dòng khi xong)
 
-- Đang chuyển định dạng trên `feature/kafka-longform`, tách từ `episode/kafka-02` để giữ đủ công cụ đang có. Các sửa đổi công cụ của nhánh tập 02 vẫn chưa vào `develop`; chưa gộp hoặc đẩy trong lúc duyệt lộ trình mới. Các sửa công cụ mới làm trên nhánh `feature/…`.
-- Người dùng chọn “Làm lại từ tập 01”. Đang chờ duyệt lộ trình v4 trên trang HTML; không lấy lời duyệt nội dung/video ngắn cũ làm lời duyệt cho bản dài. `flow.py status` ưu tiên yêu cầu chuyển định dạng; các lệnh sản xuất/đăng bản cũ bị chặn trong lúc chuyển. Giữ nguyên MP4, evidence, lịch sử duyệt và YouTube riêng tư; chưa có video dài. Sau khi duyệt lộ trình phải triển khai vùng sản xuất và bộ dựng bài dài riêng trước khi dựng, không ghi đè thư mục video ngắn cũ.
+- Lộ trình bài dài đã duyệt; toàn bộ nội dung/video bài dài bắt đầu với trạng thái chưa duyệt. Lịch sử bản ngắn lưu tại `series/kafka/archive/shorts-v3/plan.json`; các file source, MP4 và log cũ giữ nguyên. Nhánh bài dài dùng `episode/kafka-long-NN` từ `develop`, tag phát hành mới dùng `kafka-long-NN` để không trùng tag cũ. Không đẩy nhánh tập.
+- Bộ dựng `tools/longform/make.py` hiện chỉ có `--preview` cho khung hình 1920×1080, chưa tạo giọng/MP4. Khi nội dung bài dài được duyệt phải hoàn thiện nhánh dựng bài dài trước khi `video-build`; không dùng bộ dựng Shorts để thay thế.
 - **Tập 01**: đã duyệt, đã lên YouTube ở chế độ riêng tư. Người dùng chưa chọn công khai luôn hay sửa trước. Đề xuất sửa đã nêu với người dùng, **chưa được đồng ý**: cảnh 3 giải thích "Kafka là hệ thống nhận và lưu dữ liệu" ngay đầu cảnh; cảnh 5 bỏ câu "Đọc không có nghĩa là xóa đơn" vì trùng ý; cảnh 7 đổi câu cuối thành "Đọc xong, dữ liệu vẫn còn đó"; hiện địa chỉ `github.com/namgcp/backend-lab` trong hình. Nếu họ đồng ý, sao lưu `artifacts/video.mp4` trước khi dựng bản mới; video mới phải tải lên thành video khác.
 - Kênh YouTube chưa xác minh và chưa kết nối API.
