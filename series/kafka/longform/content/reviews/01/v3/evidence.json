@@ -1,0 +1,126 @@
+{
+  "run": "spring-long01-2026-12-29T02-54-39.891684Z",
+  "passed": true,
+  "cleanup": "make down completed",
+  "runtime": "Java=21.0.10 SpringBoot=4.2.1 SpringKafka=4.2.1 KafkaClient=4.4.0",
+  "broker_version": "4.4.0",
+  "broker_image": "[\"apache/kafka@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f\"]",
+  "maven_image": "[\"maven@sha256:c3c9d3ac4ce8431a3995c0318b8d390f448e693dd4fabc16e9b68d2e1f3d7b46\"]",
+  "observations": [
+    {
+      "epoch_ms": 1798512887449,
+      "event": "SENT",
+      "orderId": "DH-001",
+      "value": "topic=don-hang partition=0 offset=0"
+    },
+    {
+      "epoch_ms": 1798512887639,
+      "event": "RECEIVED",
+      "orderId": "DH-001",
+      "value": "Phở bò topic=don-hang partition=0 offset=0"
+    },
+    {
+      "epoch_ms": 1798512889829,
+      "event": "CONSUMER_STOPPED",
+      "orderId": "-",
+      "value": "docker compose xác nhận service đã dừng"
+    },
+    {
+      "epoch_ms": 1798512890688,
+      "event": "SENT",
+      "orderId": "DH-002",
+      "value": "topic=don-hang partition=0 offset=1"
+    },
+    {
+      "epoch_ms": 1798512890983,
+      "event": "CONSUMER_STARTED",
+      "orderId": "-",
+      "value": "docker compose khởi động lại consumer"
+    },
+    {
+      "epoch_ms": 1798512891708,
+      "event": "RECEIVED",
+      "orderId": "DH-002",
+      "value": "Phở bò topic=don-hang partition=0 offset=1"
+    },
+    {
+      "epoch_ms": 1798512893085,
+      "event": "BROKER_STOPPED",
+      "orderId": "-",
+      "value": "docker compose xác nhận service đã dừng"
+    },
+    {
+      "epoch_ms": 1798512893836,
+      "event": "SEND_FAILED",
+      "orderId": "DH-003",
+      "value": "ConfigException"
+    },
+    {
+      "epoch_ms": 1798512897699,
+      "event": "BROKER_STARTED",
+      "orderId": "-",
+      "value": "healthcheck Kafka đạt sau khởi động lại"
+    },
+    {
+      "epoch_ms": 1798512898789,
+      "event": "SENT",
+      "orderId": "DH-004",
+      "value": "topic=don-hang partition=0 offset=2"
+    },
+    {
+      "epoch_ms": 1798512898789,
+      "event": "RECEIVED",
+      "orderId": "DH-004",
+      "value": "Phở bò topic=don-hang partition=0 offset=2"
+    }
+  ],
+  "commands": [
+    "[make, down]",
+    "[make, up]",
+    "[docker, compose, exec, -T, kafka, /opt/kafka/bin/kafka-topics.sh, --version]",
+    "[docker, image, inspect, apache/kafka:4.4.0, --format, {{json .RepoDigests}}]",
+    "[docker, image, inspect, maven:3.9.12-eclipse-temurin-21, --format, {{json .RepoDigests}}]",
+    "[make, consumer]",
+    "[make, order, ORDER_ID=DH-001]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[make, group]",
+    "[docker, compose, stop, consumer]",
+    "[docker, compose, ps, --status, running, --services]",
+    "[make, order, ORDER_ID=DH-002]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[make, consumer]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[docker, compose, stop, kafka]",
+    "[docker, compose, ps, --status, running, --services]",
+    "[make, order, ORDER_ID=DH-003]",
+    "[make, kafka-start]",
+    "[make, order, ORDER_ID=DH-004]",
+    "[docker, compose, logs, --no-color, consumer]",
+    "[docker, compose, logs, --no-color, kafka, consumer]",
+    "[docker, compose, logs, --no-color]",
+    "[make, down]"
+  ],
+  "source_sha256": {
+    "Makefile": "096a6a3735684fd99bbc52a57f324865f93d31628f0f344eb981e879b8b941bd",
+    "compose.yaml": "23c3c45a567c098454c1ef63aad811be0e6bceb1600343ccbae1a4ef545c2d5e",
+    "pom.xml": "1324bcf4cfe484dd900a4e8602ebe9ed576cd528fd4fe2f1b00a4060ff435e1f",
+    "src/main/java/vn/backendlab/kafka/EventLog.java": "da66455153836478a758189c9262cd5d6d366c84f4230a2ca5cc09ceb45bcc6c",
+    "src/main/java/vn/backendlab/kafka/EvidenceRunner.java": "ffb398b7158c24d0c7b35a392b168d1500d8d8e0e1f1814df35954c1b13236e6",
+    "src/main/java/vn/backendlab/kafka/LabApplication.java": "3d183c4bb7f406de99e9f650cb825dd2e2ca0f5220ae0ff82ad99d7fb3c212c5",
+    "src/main/java/vn/backendlab/kafka/OrderConsumer.java": "a79f9f1eefd8b48d77e7926fe886521bbb8aadf8c5560da138eb801fbbda8e33",
+    "src/main/java/vn/backendlab/kafka/OrderProducer.java": "2a8be927218b1ee46b1ae3054b4ea1a03f04be87019b746e07d63f05f3133332",
+    "src/main/resources/application.yml": "2c5b93a9f9492c3c6bb56af08ad0bd70aeb2e7fb78d68e960d6f0ee613434302",
+    "src/test/java/vn/backendlab/kafka/ApplicationContextTest.java": "1ca4705db66b99f1ad4ffbb3faab9eb8e5f6ca1d3c0773ae49c9a791152e688b",
+    "src/test/java/vn/backendlab/kafka/OrderProducerTest.java": "0e2d32c113ee41559f520cd3227e5f192f6dfa12b6a568aa90eed60cf58b6759"
+  },
+  "diagnostics": [
+    {
+      "source": "artifacts/21-command.log",
+      "source_sha256": "5140017fcc5cf4163df35165bbe67385e218c561d387f97b09a1f57cc0342868",
+      "line": "2026-12-29T02:54:53.833Z  WARN 1 --- [           main] org.apache.kafka.clients.ClientUtils     : Couldn't resolve server kafka:9092 from bootstrap.servers as DNS resolution failed for kafka"
+    }
+  ]
+}

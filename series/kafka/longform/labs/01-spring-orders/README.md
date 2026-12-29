@@ -47,7 +47,17 @@ make down
 
 `make down` chỉ dọn project Compose `kafka-series-long01`, đồng thời xóa volume dữ liệu của lab này. Không dùng nó giữa bước gửi khi consumer tắt và bước mở lại consumer. Thực hiện ở cuối thí nghiệm hoặc khi chủ động bắt đầu lại dữ liệu sạch.
 
-## Chạy cả thí nghiệm và lưu bằng chứng
+## Giờ trưa 60 đơn (thí nghiệm chính của video)
+
+```sh
+make lunch
+```
+
+Chỉ cần Docker và Make, mất khoảng nửa phút. Cùng một giờ trưa chạy hai cách: ứng dụng khách gọi HTTP thẳng tới bếp, và gửi qua Kafka. Mỗi cách 60 đơn, 0,2 giây một đơn, không thử lại; bếp làm mỗi đơn 0,05 giây, bị tắt sau đơn 15 và được bật lại sau đơn 30. Sau đó một ứng dụng thống kê mới bật lên đọc lại từ đầu. Kết quả ghi vào `artifacts/lunch.json`; lượt dùng trong video nằm ở `videos/01-spring-orders/lunch.json` (gọi thẳng hỏng 19 đơn; lượt đối chiếu hỏng 18; qua Kafka đều 0).
+
+Muốn hàng chờ dài hơn, tăng `START_AFTER` trong `LunchDemo.java`. Giới hạn: bếp được tắt bình thường, một broker, một partition; hai nhánh chạy chồng thời gian trên cùng máy nên không dùng số này để so tốc độ REST với Kafka. Nhóm đọc mới đọc được từ đầu là nhờ `auto-offset-reset: earliest`, không phải mặc định của Kafka.
+
+## Chạy cả thí nghiệm nhỏ và lưu bằng chứng
 
 ```sh
 make demo

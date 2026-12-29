@@ -163,18 +163,35 @@ def digests():
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir())}
 
 
+def paragraphs(beats):
+    """Gom các câu thành đoạn vừa mắt đọc; không đổi chữ nào."""
+    groups, words = [[]], 0
+    for beat in beats:
+        if words > 45:
+            groups.append([])
+            words = 0
+        groups[-1].append(beat["text"])
+        words += len(beat["text"].split())
+    return "".join(f"<p>{e(' '.join(g))}</p>" for g in groups)
+
+
+def has_current_video(ep):
+    """Video dựng từ kịch bản cũ không hiện khi đang duyệt kịch bản mới."""
+    return bool(ep.get("video_sha")) and ep.get("video_status") != "awaiting_content_approval"
+
+
 def longform_content(n):
     found = list((flow.production_root() / "videos").glob(f"{n:02}-*/story.json"))
     if not found:
         return ""
     story_path = found[0]
     story = json.loads(story_path.read_text())
-    minimal_view = story.get("visual_style") == "motion-v3"
+    minimal_view = story.get("visual_style") in ("motion-v3", "diner-v1")
     artifacts = story_path.parent / "artifacts"
     plan = flow.load()
     episode = plan['episodes'][n-1]
     movie = ""
-    if episode.get('video_sha') and (artifacts/'video.mp4').is_file():
+    if has_current_video(episode) and (artifacts/'video.mp4').is_file():
         movie_name = f'long-{n:02}.mp4'
         shutil.copy(artifacts/'video.mp4', OUT/movie_name)
         shutil.copy(artifacts/'subtitles.vi.srt', OUT/f'long-{n:02}.vi.srt')
@@ -208,7 +225,9 @@ def longform_content(n):
         beats = "".join(f'<p>{e(b["text"])}</p>' for b in scene["beats"])
         commands = "\n".join(scene.get("commands", []))
         command_html = f'<p><strong>Lệnh thực hiện:</strong></p><pre style="white-space:pre-wrap">{e(commands)}</pre>' if commands else ""
-        if minimal_view:
+        if story.get("visual_style") == "diner-v1":
+            sections.append(f'<article><h4>{i:02} · {e(scene["visual"]["short_title"])}</h4>{picture}{phase_html}{paragraphs(scene["beats"])}</article>')
+        elif minimal_view:
             sections.append(f'<article><h4>{i:02} · {e(scene["visual"]["short_title"])}</h4>{picture}{phase_html}<details><summary>Lời đọc</summary>{beats}</details><details><summary>Ghi chú hình</summary><p>{e(scene.get("direction", ""))}</p></details></article>')
         else:
             sections.append(f'<details><summary>Cảnh {i}. {e(" ".join(scene["title"]))} · dự kiến {scene["duration"]} giây</summary>{picture}{phase_html}{command_html}<p class="note">Hình thử, chưa có giọng đọc. {e(scene.get("direction", ""))}</p>{beats}</details>')
@@ -242,7 +261,7 @@ def longform_values(plan, proposal):
         stories = list((flow.production_root()/"videos").glob(f'{active["number"]:02}-*/story.json'))
         if stories:
             active_story = json.loads(stories[0].read_text())
-    focus = bool(active_story and active_story.get("visual_style")=="motion-v3")
+    focus = bool(active_story and active_story.get("visual_style") in ("motion-v3", "diner-v1"))
     clock = lambda seconds: f"{seconds // 60:02}:{seconds % 60:02}"
     timeline = "".join(f'<tr><th scope="row">{clock(s["start"])}–{clock(s["end"])}</th><td><strong>{e(s["title"])}</strong><p>{e(s["content"])}</p><p class="note">Hình: {e(s["visual"])}</p></td></tr>' for s in one["sections"])
     principles = "".join(f"<li>{e(x)}</li>" for x in proposal["principles"] if not (approved and ("đang chờ bạn duyệt" in x or "Đây là lộ trình và đề cương mới" in x)))
@@ -300,8 +319,8 @@ def longform_values(plan, proposal):
         INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. " + ("Lộ trình đã duyệt; nội dung chi tiết và video từng bài có cửa duyệt riêng." if approved else "Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt."), ROAD=road)
     if focus:
         gallery = longform_content(active['number'])
-        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Xem hình trước. Lời đọc mở riêng. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK='<a href="#tap-01">Xem hình</a>',LINKS='<a href="#tap-01">Hình mới</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
-        if active.get('video_sha'):
+        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK='<a href="#tap-01">Đọc kịch bản</a>',LINKS='<a href="#tap-01">Kịch bản</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
+        if has_current_video(active):
             values.update(TITLE=f"Kafka {active['number']:02} · Video thử v{active['video_version']}", SUB="Xem video và góp ý theo mốc phút:giây. Chờ bạn duyệt video.", LINK='<a href="#video-review">Xem video</a>', LINKS='<a href="#video-review">Video thử</a><a href="#plan-all">Lộ trình</a>')
     return values
 

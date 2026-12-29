@@ -1,17 +1,17 @@
 {
   "episode": 1,
   "format": "longform-16:9",
-  "revision": 3,
-  "candidate_folder": "01/v2",
-  "method": "Ba kịch bản v2 mới; bốn agent chấm độc lập, không thấy ý kiến nhau. V1 lưu riêng và không dùng điểm v1 để duyệt v2. Điểm là nhận định agent, chưa phải thử với khán giả.",
-  "user_feedback": "Không nhúng source vào video; video chia sẻ và hướng dẫn. Source Spring chỉ làm bằng chứng và tài liệu đi kèm.",
+  "revision": 5,
+  "candidate_folder": "01/v5",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "user_feedback": "nội dung nó làm dở quá bạn thử làm giúp tôi; nói không tự nhiên cứ dính tới source code",
   "rounds": [
     {
       "round": 1,
       "candidates": {
-        "A": "Bếp tắt, đơn ở đâu?",
-        "B": "Từ một lượt gửi/nhận thật tới tự thử",
-        "C": "Chữ thành công có nghĩa gì?"
+        "A": "19 đơn biến mất, tự chế cuốn sổ rồi nhận ra đó là Kafka",
+        "B": "Ứng dụng viết buổi chiều vẫn biết chuyện buổi trưa",
+        "C": "Người hoài nghi: gọi API là xong, cần gì Kafka?"
       },
       "votes": {
         "nguoi_moi": "A",
@@ -21,98 +21,77 @@
       },
       "scores": {
         "A": {
-          "nguoi_moi": 8.8,
-          "ky_su": 9.0,
-          "nguoi_luot": 7.9,
-          "bien_tap": 7.6
+          "nguoi_moi": 7.8,
+          "ky_su": 7.5,
+          "nguoi_luot": 7.6,
+          "bien_tap": 7.0
         },
         "B": {
-          "nguoi_moi": 8.4,
-          "ky_su": 8.9,
-          "nguoi_luot": 8.2,
-          "bien_tap": 8.0
+          "nguoi_moi": 7.3,
+          "ky_su": 8.5,
+          "nguoi_luot": 8.1,
+          "bien_tap": 7.5
         },
         "C": {
-          "nguoi_moi": 8.3,
-          "ky_su": 9.2,
-          "nguoi_luot": 7.4,
-          "bien_tap": 7.3
+          "nguoi_moi": 6.6,
+          "ky_su": 9,
+          "nguoi_luot": 6.4,
+          "bien_tap": 6.5
         }
       },
       "selected": "B",
-      "agent_tasks": {
-        "nguoi_moi": "/root/review_newcomer_v2",
-        "ky_su": "/root/review_engineer",
-        "nguoi_luot": "/root/review_learner",
-        "bien_tap": "/root/review_editor"
-      },
       "must_fix": [
-        "Tách lệnh dừng/bật Kafka khỏi lượt gửi DH-003/DH-004, chỉ hiện kết quả sau lệnh gửi tương ứng.",
-        "Cho cảnh phân biệt gửi và xử lý có ba trạng thái thực, không dùng ba ảnh giống nhau.",
-        "Kiểm tra mở bài luôn có thẻ gửi ngay nhịp đầu, rồi mở thẻ nhận."
-      ],
-      "open_suggestions": [
-        "Thay thêm thẻ chữ bằng trạng thái môi trường và điểm kiểm tra trên sơ đồ.",
-        "Nhắc mã DH-001 trước thao tác gửi và nối rõ sau lượt bình thường sang bài toán bếp dừng."
+        "Nói rõ có hai buổi trưa: buổi gọi thẳng và buổi có Kafka",
+        "Bỏ câu “lỗi ngay” khi tắt Kafka, vì thí nghiệm không chứng minh điều đó",
+        "Sửa mốc đo của ứng dụng thống kê: dưới một phần mười giây là thời gian đọc, không tính khởi động",
+        "Gọi tên consumer sớm, không dồn thuật ngữ",
+        "Đổi các câu dịch, ẩn dụ lẫn lộn (cả làng, tiếng gió, lỗ thủng)"
       ]
     },
     {
       "round": 2,
-      "script_sha": "b8c3df520afcb6b31d5965601e80898b49e8523399f042905f5f454f692968ca",
       "scores": {
-        "nguoi_moi": 8.8,
-        "ky_su": 9.3,
-        "nguoi_luot": 8.8,
-        "bien_tap": 8.8
+        "nguoi_moi": 8.2,
+        "ky_su": 9,
+        "nguoi_luot": 8.5,
+        "bien_tap": 8.4
       },
-      "agent_tasks": {
-        "nguoi_moi": "/root/review_newcomer_v2",
-        "ky_su": "/root/review_engineer",
-        "nguoi_luot": "/root/review_learner",
-        "bien_tap": "/root/review_editor"
-      },
-      "must_fix": [],
-      "open_suggestions": [
-        "Khi dựng thật, đồng bộ các lần xuất hiện với lời; 900 giây vẫn là dự kiến.",
-        "Có thể điều chỉnh vị trí câu nhắc mã đơn để đại từ chỉ consumer liền mạch hơn.",
-        "Source giữ vai trò tài liệu đi kèm; phần chuẩn bị không cần lặp quá nhiều lời về source."
-      ],
-      "conclusions": {
-        "nguoi_moi": "Đã đọc toàn bộ lời và xem preview trọng điểm; không còn lỗi bắt buộc trong phạm vi hiểu/làm theo.",
-        "ky_su": "Không còn lỗi phải sửa; hình/trạng thái/kết luận khớp bằng chứng.",
-        "nguoi_luot": "Các cảnh đã có diễn biến trạng thái thực; không còn lỗi bắt buộc trong mạch video chia sẻ và hướng dẫn.",
-        "bien_tap": "Đã kiểm tra trực tiếp hook, lệnh dừng/bật và gửi, phân biệt gửi/nghiệp vụ; lời và hình khớp, không còn lỗi bắt buộc."
-      }
+      "must_fix": [
+        "Cảnh 14 nhồi năm ý: tách chuyện đếm sai thành cảnh riêng",
+        "Hình cảnh 11 ghi “trống” làm người xem tưởng Kafka xóa đơn sau khi đọc",
+        "Hình cảnh 7: dải đánh dấu chạy trong lúc bếp tắt",
+        "Hình cảnh 16: các máy chép từ bản chính, không chép nối đuôi",
+        "Bảy câu nghe gượng hoặc dễ hiểu nhầm"
+      ]
     },
     {
       "round": 3,
-      "revision": 3,
-      "script_sha": "32261f999b6ee6c9ba02d043c6821bf21742e89f19d6c750dd462d5daa62212e",
       "scores": {
-        "nguoi_moi": 8.9,
-        "ky_su": 9.2,
-        "nguoi_luot": 8.5,
-        "bien_tap": 8.9
+        "nguoi_moi": 8.7,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.8,
+        "bien_tap": 8.8
       },
-      "agent_tasks": {
-        "nguoi_moi": "/root/review_newcomer_v2",
-        "ky_su": "/root/review_engineer",
-        "nguoi_luot": "/root/review_learner",
-        "bien_tap": "/root/review_editor"
+      "must_fix": [
+        "Cảnh 9: bỏ câu giải thích chen ngang đoạn hồi hộp",
+        "Cảnh 13: trả lời câu đố xong mới đặt tên topic"
+      ]
+    },
+    {
+      "round": 4,
+      "script_sha": "f21ca11a7bede06c9e98f0490320758b9a3f63ddd3903b4a0228c6bbed33e824",
+      "scores": {
+        "nguoi_moi": 8.8,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.9,
+        "bien_tap": 9.0
       },
       "must_fix": [],
       "open_suggestions": [
-        "Sau khi duyệt nội dung, kiểm tra nhịp chuyển động cùng giọng; keyframe chưa chứng minh video cuốn hút suốt15phút.",
-        "Có thể dùng cận cảnh thẻ đơn khi quay lại cùng một sơ đồ để tránh lặp bố cục.",
-        "Tăng tương phản repo, không thêm chữ; đã chỉnh trước khi gửi bản hình mới."
-      ],
-      "conclusions": {
-        "nguoi_moi": "Ít chữ vẫn theo được nhờ vật thể, mã đơn và trạng thái; không có lỗi hiểu nhầm bắt buộc.",
-        "ky_su": "Hình ít chữ đúng với bằng chứng và lời; không có lỗi phải sửa.",
-        "nguoi_luot": "Hình đã lấy đối tượng/hành động làm chính, không còn bảng chữ hoặc khung chốt ý dài; cần đánh giá nhịp bằng video thật sau duyệt.",
-        "bien_tap": "Không còn lời gọi tới bảng hoặc khung giải thích đã bị bỏ; hình và lời khớp."
-      }
+        "Chưa nghe giọng đọc thử: producer, consumer, broker, offset, topic là các từ cần nghe kỹ khi dựng",
+        "Cảnh 12 có hai lời dặn liền nhau, nhịp chùng nhẹ",
+        "Hình mới là khung tĩnh trích từ chuyển động, chưa xem được cả đoạn"
+      ]
     }
-  ],
-  "user_feedback_v3": "nhiều chữ quá không hấp dẫn chút nào."
+  ]
 }

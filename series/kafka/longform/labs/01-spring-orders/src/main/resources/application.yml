@@ -28,6 +28,8 @@ lab:
   role: producer
   topic: don-hang
   order-id: DH-001
+  lunch-topic: don-trua
+  kitchen-url: http://localhost:8080
 logging:
   level:
     root: WARN

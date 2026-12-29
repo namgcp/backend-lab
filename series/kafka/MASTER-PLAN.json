@@ -99,14 +99,9 @@
       "objective": "Tự bật Kafka local, gửi và nhận một đơn; gọi đúng tên producer, broker, consumer và giải thích điều quan sát được khi consumer tắt.",
       "experiment": "Dựng môi trường và hai ứng dụng Spring Boot: bên gửi dùng KafkaTemplate, bên nhận dùng @KafkaListener. Đối chiếu mã đơn; tắt bên nhận trước khi gửi thêm đơn rồi mở lại. Có một lượt gửi khi broker dừng để phân biệt hai loại lỗi.",
       "limit": "Một broker local; thí nghiệm consumer tắt không chứng minh chịu lỗi broker hoặc bảo đảm không mất dữ liệu trong mọi tình huống.",
-      "content_status": "approved",
-      "content_approval": {
-        "version": 3,
-        "script_sha": "32261f999b6ee6c9ba02d043c6821bf21742e89f19d6c750dd462d5daa62212e",
-        "at": "2026-12-29T13:29:20+07:00",
-        "user_statement": "thử tạo videos đi"
-      },
-      "video_status": "awaiting_approval",
+      "content_status": "awaiting_approval",
+      "content_approval": null,
+      "video_status": "awaiting_content_approval",
       "video_approval": null,
       "history": [
         {
@@ -143,10 +138,20 @@
           "at": "2026-12-29T13:44:23+07:00",
           "step": "video_build",
           "version": 1
+        },
+        {
+          "at": "2026-12-29T13:46:19+07:00",
+          "step": "video_changes",
+          "note": "Review lại content trong videos nó nói không tự nhiên cứ dính tới source code thôi"
+        },
+        {
+          "at": "2026-12-29T14:47:49+07:00",
+          "step": "content_ready",
+          "version": 4
         }
       ],
-      "content_version": 3,
-      "content_sha": "32261f999b6ee6c9ba02d043c6821bf21742e89f19d6c750dd462d5daa62212e",
+      "content_version": 4,
+      "content_sha": "f21ca11a7bede06c9e98f0490320758b9a3f63ddd3903b4a0228c6bbed33e824",
       "video_version": 1,
       "video_sha": "69f3f15d37d62b866164a0d4cc2003e7b023aab3556e518ac1f759f2eed9aa75"
     },

@@ -19,7 +19,12 @@ public class LabApplication {
             + " SpringBoot=" + SpringBootVersion.getVersion()
             + " SpringKafka=" + KafkaTemplate.class.getPackage().getImplementationVersion()
             + " KafkaClient=" + clientVersion.getProperty("version"));
-        if (context.getEnvironment().getProperty("lab.role", "producer").equals("producer")) {
+        String role = context.getEnvironment().getProperty("lab.role", "producer");
+        if (role.startsWith("rush-")) {
+            int result = context.getBean(LunchRush.class).run();
+            System.exit(SpringApplication.exit(context, () -> result));
+        }
+        if (role.equals("producer")) {
             int result = context.getBean(OrderProducer.class).send();
             System.exit(SpringApplication.exit(context, () -> result));
         }

@@ -1,8 +1,8 @@
 {
-  "style": "motion-v3",
+  "style": "diner-v1",
   "show_source_code": false,
   "max_screen_words": 18,
-  "latest_feedback": "nhiều chữ quá không hấp dẫn chút nào.",
+  "latest_feedback": "nói không tự nhiên cứ dính tới source code thôi; content nó làm dở quá",
   "user_statement": "Hình ảnh không chấp nhận. không cần nhúng source code vào trong video. videos chia sẻ và hướng dẫn. source code chỉ để chứng minh thôi không nhất thiết phải đẩy vào trong videos. nếu có đẩy thì nhắc qua cách triển khai trong code như nào thôi.",
   "principles": [
     "Video tập trung chia sẻ, giải thích và hướng dẫn bằng tình huống, sơ đồ có chuyển trạng thái, thao tác và kết quả quan sát được.",
@@ -12,6 +12,8 @@
     "Mỗi khung chỉ giữ từ khóa, mã đơn và lệnh ngắn thật sự cần thiết. Bộ dựng giới hạn 18 từ; bản hiện tại chỉ có 5–13 từ mỗi khung. Lời đọc đảm nhiệm giải thích.",
     "Lệnh thao tác có thể hiện ngắn khi hướng dẫn tự thử, tối đa một lệnh mỗi nhịp. Phần chuẩn bị và chi tiết triển khai nằm ở tài liệu đi kèm.",
     "Mỗi cảnh có diễn biến hình theo lời. Khung hình thử là các trạng thái để duyệt, chưa phải video chuyển động hoặc giọng đọc đã sản xuất.",
-    "Trang duyệt mở bằng hình. Lời đọc, ghi chú, kết quả chấm, lộ trình và bằng chứng đặt trong mục mở riêng."
+    "Trang duyệt để lời đọc ngay dưới từng hình; ghi chú, kết quả chấm, lộ trình và bằng chứng đặt trong mục mở riêng.",
+    "Lời đọc là câu chuyện kể tự nhiên, có vấn đề, có hồi hộp, có kết. Không nhắc source, repo, lab, lệnh hay chuyện làm video; rào đón tối đa ba câu cả bài; thuật ngữ chỉ xuất hiện khi người nghe vừa cần.",
+    "Thí nghiệm phải đủ lớn để có chuyện mà kể (có mất mát, có con số), không gửi một đơn rồi kết luận."
   ]
 }
