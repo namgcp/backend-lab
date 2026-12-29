@@ -253,11 +253,19 @@
       "objective": "Chọn key theo yêu cầu nghiệp vụ, nhận biết phạm vi thứ tự và rủi ro partition nóng.",
       "experiment": "Gửi chuỗi trạng thái đơn hàng với key khác nhau, đối chiếu partition và thứ tự; tạo một key quá nhiều dữ liệu, sau đó thử tăng số partition.",
       "limit": "Ghi rõ partitioner, client, cấu hình và cách tạo dữ liệu; không hứa thứ tự toàn topic hoặc cho mọi cấu hình producer.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-29T23:39:09+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "bfa9e754a95a0b313be57b4e1c481e2a58dd6d2c94237c6e1cd9b5b3346a31f0"
     },
     {
       "number": 4,

@@ -275,7 +275,7 @@ class Page:
     def finish(self):
         if len(self.words) > MAX_WORDS:
             raise ValueError(f"{len(self.words)} từ trên hình, vượt {MAX_WORDS}: {' '.join(self.words)}")
-        return self.im.resize((1920, 1080), Image.LANCZOS)
+        return self.im.reduce(S)  # Trung bình ô S×S: nhanh hơn LANCZOS khoảng mười lần, mắt thường không phân biệt được.
 
 
 COLORS = {"none": mix(PAPER, INK, .09), "ok": GREEN, "fail": RED, "wait": AMBER}

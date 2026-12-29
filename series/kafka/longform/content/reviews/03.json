@@ -1,0 +1,96 @@
+{
+  "episode": 3,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "03/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Khách đã hủy từ sáng mà bếp vẫn nấu, dù dòng hủy có trong sổ",
+        "B": "Hai khách bấm cùng lúc, một người có đồ ăn ngay, người kia đợi gần ba giây",
+        "C": "Thêm một quyển sổ giữa giờ trưa, tám đơn đã hủy bỗng vẫn được nấu"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "B",
+        "nguoi_luot": "A",
+        "bien_tap": "A"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8.5,
+          "ky_su": 7.5,
+          "nguoi_luot": 8.5,
+          "bien_tap": 8.3
+        },
+        "B": {
+          "nguoi_moi": 7.5,
+          "ky_su": 8.7,
+          "nguoi_luot": 7.5,
+          "bien_tap": 7.6
+        },
+        "C": {
+          "nguoi_moi": 7,
+          "ky_su": 8.6,
+          "nguoi_luot": 7,
+          "bien_tap": 7
+        }
+      },
+      "selected": "A",
+      "must_fix": [
+        "Cảnh 6: giải thích sai vì sao gần trăm đơn bị xé mà vẫn đúng",
+        "Cảnh 5 nhồi nhiều cơ chế; cảnh 9 và 10 nhiều số, chưa có người để thương",
+        "Cảnh 13 tổng kết quá sớm, lẫn vai mình, em, bạn",
+        "Cảnh 15 lặp cách kể cảnh 4; chưa nói phép tính chọn quyển",
+        "Cảnh 17 dò đơn lạc quyển như thể lạc là sai"
+      ]
+    },
+    {
+      "round": 2,
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 6: 22 đơn sai là hủy vượt dòng thêm, không phải dòng đặt",
+        "Cảnh 12 kết sớm: gài quyển thứ tư từ cuối cảnh 7",
+        "Cảnh 16: dải đánh dấu chưa được nhắc trong bài",
+        "Cảnh 13: so hai lượt nghe không ra",
+        "Cảnh 15: đoạn hai giây, năm phút là văn tài liệu"
+      ]
+    },
+    {
+      "round": 3,
+      "note": "Chấm cả lời v2 lẫn hình",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 14: hình 3 ≠ 4 mà hai thẻ vẫn vào một quyển",
+        "Cảnh 12: không rõ ai nói câu mở",
+        "Cảnh 7: bốn câu cuối hình đứng yên",
+        "Cảnh 16: mốc thời gian đá với cảnh 11",
+        "Cảnh 7, 11, 14, 15: mỗi cảnh một câu gượng hoặc nghe ngược"
+      ]
+    },
+    {
+      "round": 4,
+      "note": "Chính bốn agent của vòng 3 kiểm lại phần đã đổi. Biên tập còn một câu lặp chữ “mà” ở cảnh 5; đã thay đúng câu họ đề nghị sau khi chấm.",
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.5,
+        "bien_tap": 9
+      },
+      "must_fix": [],
+      "script_sha": "bfa9e754a95a0b313be57b4e1c481e2a58dd6d2c94237c6e1cd9b5b3346a31f0"
+    }
+  ]
+}

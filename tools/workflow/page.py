@@ -3,10 +3,13 @@
 Một trang duy nhất chứa toàn bộ series theo thứ tự học. Trang nằm ở review/ (không đưa vào git).
 Lệnh in các file đã đổi từ lần đăng trước; đăng xong chạy lại với --published để ghi nhớ.
 """
+import base64
 import hashlib
+import io
 import json
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 from html import escape as e
@@ -180,6 +183,21 @@ def has_current_video(ep):
     return bool(ep.get("video_sha")) and ep.get("video_status") != "awaiting_content_approval"
 
 
+def light(movie, limit=32_000_000):
+    """Trang chỉ nhận tệp dưới 32 MiB: video nặng hơn thì trang dùng bản nén nhẹ, bản gốc giữ nguyên."""
+    if movie.stat().st_size < limit:
+        return movie
+    copy = movie.with_name("page.mp4")
+    if not copy.is_file() or copy.stat().st_mtime < movie.stat().st_mtime:
+        sys.path.insert(0, str(flow.REPO / "tools/longform"))
+        import produce
+        subprocess.run([produce.FF, "-v", "error", "-y", "-i", str(movie), "-c:v", "libx264", "-preset", "fast", "-crf", "24",
+                        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(copy)], check=True)
+    if copy.stat().st_size >= limit:
+        raise ValueError(f"{copy} vẫn nặng quá mức trang cho phép")
+    return copy
+
+
 def draft_video(folder):
     """Video nháp dựng thẳng bằng make.py, đúng kịch bản đang có; chưa qua cửa duyệt nào."""
     out, files = folder / "artifacts", [folder / "story.json", folder / "evidence.json"]
@@ -203,7 +221,7 @@ def longform_content(n):
     official = has_current_video(episode) and (artifacts/'video.mp4').is_file()
     if official or draft_video(story_path.parent):
         movie_name = f'long-{n:02}.mp4'
-        shutil.copy(artifacts/'video.mp4', OUT/movie_name)
+        shutil.copy(light(artifacts/'video.mp4'), OUT/movie_name)
         shutil.copy(artifacts/'subtitles.vi.srt', OUT/f'long-{n:02}.vi.srt')
         validation = json.loads((artifacts/'validation.json').read_text())
         duration = round(validation['duration'])
@@ -222,7 +240,7 @@ def longform_content(n):
         else:
             note = 'Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.'
         movie = f'''<section id="video-{n:02}"><h3>Bài {n:02} · {'Video bản ' + str(episode['video_version']) if official else 'Video nháp'}</h3>
-<video id="longform-video-{n}" controls playsinline preload="metadata" poster="long-{n:02}-01.jpg" src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
+<video id="longform-video-{n}" controls playsinline preload="{'metadata' if n <= 2 else 'none'}" {f'poster="long-{n:02}-01.jpg" ' if n <= 2 else ''}src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
 <p>{duration//60:02}:{duration%60:02} · 1920 × 1080 · Giọng Hải Đăng</p>
 <p><a href="{movie_name}" download>Tải MP4</a> · <a href="long-{n:02}.vi.srt" download>Phụ đề rời (tùy chọn)</a></p>
 <p>{note}</p><details><summary>Chuyển tới từng phần</summary><ol>{chapter_links}</ol></details>{warning_html}</section>'''
@@ -232,12 +250,18 @@ def longform_content(n):
         picture = ""
         if source.is_file():
             name = f"long-{n:02}-{i:02}.jpg"
-            Image.open(source).convert("RGB").resize((960, 540)).save(OUT / name, quality=85)
+            small = Image.open(source).convert("RGB").resize((960, 540))
+            if n > 2:  # Nhiều bài nháp cùng lúc: nhúng ảnh vào trang thay vì mỗi bài 64 tệp rời.
+                data = io.BytesIO()
+                small.save(data, "JPEG", quality=78, optimize=True)
+                name = "data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode()
+            else:
+                small.save(OUT / name, quality=85)
             picture = f'<img src="{name}" width="960" height="540" loading="lazy" alt="Khung hình thử cảnh {i}" style="width:100%;height:auto;border-radius:10px">'
         phases = []
         for phase in range(1,4):
             phase_source = source.with_name(f"{i:02}-{scene['id']}-phase-{phase}.png")
-            if phase_source.is_file():
+            if n <= 2 and phase_source.is_file():
                 phase_name = f"long-{n:02}-{i:02}-phase-{phase}.jpg"
                 Image.open(phase_source).convert("RGB").resize((640,360)).save(OUT/phase_name,quality=85)
                 phases.append(f'<figure style="margin:0"><img src="{phase_name}" width="640" height="360" loading="lazy" alt="Nhịp hình {phase} của cảnh {i}" style="width:100%;height:auto;border-radius:8px"><figcaption>Nhịp {phase}</figcaption></figure>')
