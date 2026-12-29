@@ -106,8 +106,13 @@
         "at": "2026-12-29T14:54:27+07:00",
         "user_statement": "Nghe thử trước\nDuyệt nội dung, nhưng chỉ dựng ba cảnh đầu có giọng cho bạn nghe"
       },
-      "video_status": "ready_to_produce",
-      "video_approval": null,
+      "video_status": "approved",
+      "video_approval": {
+        "version": 2,
+        "video_sha": "d9aebed2dbc8fcd9ad6b6eeaf7db482d58cca969c5f05134968311b090ce6e01",
+        "at": "2026-12-29T15:26:36+07:00",
+        "user_statement": "xong đăng youtube luôn nhé"
+      },
       "history": [
         {
           "at": "2026-12-29T10:04:22+07:00",
@@ -158,12 +163,22 @@
           "at": "2026-12-29T14:54:27+07:00",
           "step": "content_approve",
           "version": 4
+        },
+        {
+          "at": "2026-12-29T15:25:55+07:00",
+          "step": "video_build",
+          "version": 2
+        },
+        {
+          "at": "2026-12-29T15:26:36+07:00",
+          "step": "video_approve",
+          "version": 2
         }
       ],
       "content_version": 4,
       "content_sha": "f21ca11a7bede06c9e98f0490320758b9a3f63ddd3903b4a0228c6bbed33e824",
-      "video_version": 1,
-      "video_sha": "69f3f15d37d62b866164a0d4cc2003e7b023aab3556e518ac1f759f2eed9aa75"
+      "video_version": 2,
+      "video_sha": "d9aebed2dbc8fcd9ad6b6eeaf7db482d58cca969c5f05134968311b090ce6e01"
     },
     {
       "number": 2,

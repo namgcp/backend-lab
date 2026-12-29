@@ -32,4 +32,4 @@ Hàng chờ lúc bếp mở lại: 20 đơn; đuổi kịp ở đơn 43 sau kho�
 
 ## Hình
 
-`tools/longform/diner.py`: mỗi khung là hàm của tiến độ cảnh; lưới đơn, hàng chờ, thanh tiến độ và đồng hồ đọc từ sự kiện thật trong `evidence.json`. Tối đa 18 từ mỗi khung. `produce.py` dựng được kiểu này từ 29/12/2026; cảnh 1–3 đã có hình theo từng câu, cảnh 4–18 chưa.
+`tools/longform/diner.py`: mỗi khung là hàm của tiến độ cảnh; lưới đơn, hàng chờ, thanh tiến độ và đồng hồ đọc từ sự kiện thật trong `evidence.json`. Tối đa 18 từ mỗi khung. `produce.py` dựng được kiểu này từ 29/12/2026; cả 18 cảnh đã có hình theo từng câu; bản đầy đủ dài 12 phút 10 giây.

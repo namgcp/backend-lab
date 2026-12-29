@@ -327,7 +327,8 @@ def build(root, story, sample=None):
     fingerprint = hashlib.sha256((root/'story.json').read_bytes()+(root/'evidence.json').read_bytes()).hexdigest()
     (out/'validation.json').unlink(missing_ok=True)
     manifest = out/'render-complete.json'
-    if manifest.exists() and json.loads(manifest.read_text()) == render_manifest(root, out):
+    done = all((out/name).exists() for name in ('render-complete.json', 'video.mp4', 'timeline.json', 'narration.wav', 'asr-review.json'))
+    if done and json.loads(manifest.read_text()) == render_manifest(root, out):
         print('Kiểm tra lại MP4 đã dựng; nguồn và từng file đều khớp SHA-256…', flush=True)
         verify(root, json.loads((out/'timeline.json').read_text()),
                json.loads((out/'asr-review.json').read_text()), out, fingerprint)

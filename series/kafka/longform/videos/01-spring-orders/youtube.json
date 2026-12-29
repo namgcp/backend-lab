@@ -1,0 +1,17 @@
+{
+  "title": "Kafka là gì? Ứng dụng viết buổi chiều vẫn biết chuyện buổi trưa | Kafka 01",
+  "description": "Hai giờ chiều, sếp hỏi trưa nay món nào bán chạy. Bạn viết một ứng dụng đếm món, vừa bật lên nó đã biết đủ 60 đơn của buổi trưa. Nó lấy đâu ra chuyện xảy ra trước khi nó được viết?\n\nTự chạy lại buổi trưa trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make lunch\nMất khoảng nửa phút, chạy đủ hai cách: gọi thẳng cho bếp và gửi qua Kafka.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker, một partition. Bếp được tắt bình thường, không phải bị sập đột ngột. Chuyện đếm sai bún chả là tình huống giả định.\nCần biết trước: không cần kiến thức Kafka.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "kafka là gì",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình"
+  ],
+  "lab": "labs/01-spring-orders",
+  "chapters": true
+}
