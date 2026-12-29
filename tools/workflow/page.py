@@ -180,13 +180,15 @@ def longform_content(n):
         shutil.copy(artifacts/'subtitles.vi.srt', OUT/f'long-{n:02}.vi.srt')
         validation = json.loads((artifacts/'validation.json').read_text())
         duration = round(validation['duration'])
+        actual = json.loads((artifacts/'timeline.json').read_text())
+        chapter_links = ''.join(f'<li><a href="#video-review" onclick="var v=document.getElementById(\'longform-video-{n}\');v.currentTime={s["start"]:.3f};v.play();return false">{int(s["start"])//60:02}:{int(s["start"])%60:02} · {e(s["visual"]["short_title"])}</a></li>' for s in actual['scenes'])
         warnings = ''.join(f'<li>{int(c["at"])//60:02}:{int(c["at"])%60:02} · {e(c["text"])}</li>' for c in validation.get('listen_again', []))
         warning_html = f'<details><summary>Cần nghe kỹ {len(validation["listen_again"])} câu máy nhận dạng chưa rõ</summary><ul>{warnings}</ul></details>' if warnings else ''
         movie = f'''<section id="video-review"><h3>Video thử · bản {episode['video_version']}</h3>
-<video controls playsinline preload="metadata" src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
+<video id="longform-video-{n}" controls playsinline preload="metadata" poster="long-{n:02}-01.jpg" src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
 <p>{duration//60:02}:{duration%60:02} · 1920 × 1080 · Giọng Hải Đăng</p>
 <p><a href="{movie_name}" download>Tải MP4</a> · <a href="long-{n:02}.vi.srt" download>Phụ đề rời (tùy chọn)</a></p>
-<p>Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.</p>{warning_html}</section>'''
+<p>Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.</p><details><summary>Chuyển tới từng phần</summary><ol>{chapter_links}</ol></details>{warning_html}</section>'''
     sections = []
     for i, scene in enumerate(story["scenes"], 1):
         source = story_path.parent / "artifacts" / "preview" / f"{i:02}-{scene['id']}.png"
