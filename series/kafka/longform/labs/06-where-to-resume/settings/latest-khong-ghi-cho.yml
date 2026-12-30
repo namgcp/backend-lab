@@ -1,0 +1,3 @@
+# Tắt việc Spring lưu vị trí ngay lúc nhận sổ (AssignmentCommitOption, mặc định LATEST_ONLY_NO_TX).
+spring.kafka.consumer.auto-offset-reset: latest
+lab.assignment-commit: NEVER

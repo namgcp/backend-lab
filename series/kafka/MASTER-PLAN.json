@@ -342,11 +342,19 @@
       "objective": "Phân biệt vị trí đang đọc, vị trí đã lưu và trường hợp dùng auto.offset.reset.",
       "experiment": "Dùng @KafkaListener đọc một dãy record, khởi động lại và so nhóm mới với nhóm đã có offset; đối chiếu enable.auto.commit của Kafka client với AckMode và acknowledgment của Spring container ở các điểm dừng xác định.",
       "limit": "Không đồng nhất commit với xử lý nghiệp vụ thành công; không đem cơ chế auto offset store của client cũ sang Spring. Ghi rõ AckMode, loại listener, error handler và cấu hình có hiệu lực.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T04:00:58+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "1b6562598686ef6debdacfea52370f2ee7b714301024ee96a15b6662823ea68b"
     },
     {
       "number": 7,

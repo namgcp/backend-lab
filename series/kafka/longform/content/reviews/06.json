@@ -1,0 +1,99 @@
+{
+  "episode": 6,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "06/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Khoa dở đơn thứ sáu thì cúp điện, năm khách nhận hai tô, cậu nghĩ tại mình",
+        "B": "Hai lần cúp điện: một tô phở dư và một bác xe ôm không có gì",
+        "C": "Cái dải đánh dấu chỉ nhớ một con số, ai nói gì cũng tin"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "C",
+        "nguoi_luot": "B",
+        "bien_tap": "B"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8,
+          "ky_su": 8.4,
+          "nguoi_luot": 7.5,
+          "bien_tap": 8
+        },
+        "B": {
+          "nguoi_moi": 7.5,
+          "ky_su": 8.2,
+          "nguoi_luot": 8,
+          "bien_tap": 8.5
+        },
+        "C": {
+          "nguoi_moi": 7,
+          "ky_su": 8.7,
+          "nguoi_luot": 7.5,
+          "bien_tap": 7.5
+        }
+      },
+      "selected": "B",
+      "must_fix": [
+        "Cảnh 1 “đúng cái đơn ấy” chưa biết đơn nào",
+        "Cảnh 10–11 ngược thời gian",
+        "Cảnh 5 hai câu báo trước, báo sau dễ nghe lẫn",
+        "Cảnh 13–14 giải thích xong rồi kể lại",
+        "Cảnh 15 nói nhẹ chuyện nấu lại hết đơn cũ",
+        "Cảnh 16 phải nói các lần trước đã rút ngắn chỗ chờ"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "06/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Thiếu lời hứa về chuyện sau Tết từ đầu bài",
+        "Cảnh 13 “Còn dải thì” nghe ngược nghĩa",
+        "Cảnh 9 “đóng cửa sau” nghe thành cái cửa sau",
+        "Cảnh 7–8 câu “xong rồi” khó nghe khi không có ngoặc kép",
+        "Cảnh 14 “một lúc nữa” nghe thành lát nữa"
+      ]
+    },
+    {
+      "round": 3,
+      "reviewed": "06/v2/FINAL.md và hình từng câu",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "44 giây chỉ đúng khi tắt rồi bật lại ngay; truyện để quán tối lâu",
+        "Số trong hai sổ cạnh nhau cảnh 11, 14 quá nhỏ",
+        "Hình 16:11 thanh đỏ không hiểu là gì",
+        "Ba câu ở cảnh 1, 9, 12",
+        "Hình 13:7 thanh kem đè số 7"
+      ]
+    },
+    {
+      "round": 4,
+      "reviewed": "06/v3/FINAL.md và hình đã sửa",
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.5,
+        "bien_tap": 9
+      },
+      "must_fix": [],
+      "script_sha": "1b6562598686ef6debdacfea52370f2ee7b714301024ee96a15b6662823ea68b",
+      "note": "Người xem dài nêu một lỗi phải sửa (số 35 nằm trên chữ “lần thử” ở cảnh 16), đã sửa và chính người đó xác nhận hết. Ba người còn lại không có lỗi phải sửa; sau khi họ chấm chỉ còn sửa góp ý nhỏ: tách một câu cảnh 14, đổi một câu cảnh 15, hình cảnh 1, 3, 7, 15, 16."
+    }
+  ]
+}
