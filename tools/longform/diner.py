@@ -101,6 +101,8 @@ class Page:
         self.cuts = []
 
     def box(self, x, y, w, h, fill=None, r=18, line=None, width=0):
+        if w * S < 1 or h * S < 1:  # hình đang thu nhỏ tới mất hẳn
+            return
         self.d.rounded_rectangle([v * S for v in (x, y, x + w, y + h)], r * S, fill, line, width * S)
 
     def disc(self, x, y, r, fill=None, line=None, width=0):
@@ -120,6 +122,8 @@ class Page:
         value = str(value)
         if count:
             self.words += value.split()
+        if size < 1:  # thẻ đang thu nhỏ tới mất hẳn
+            return
         f = font(size, index)
         if f.getlength(value) > 1760 * S:
             raise ValueError(f"Dòng chữ quá dài: {value}")

@@ -1,0 +1,7 @@
+# Cầm đơn lên là báo ngay, rồi mới nấu.
+spring.kafka:
+  listener.ack-mode: manual_immediate
+  consumer.properties:
+    session.timeout.ms: 6000
+    heartbeat.interval.ms: 2000
+lab.report-first: true

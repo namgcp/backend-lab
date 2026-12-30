@@ -1,0 +1,6 @@
+# Bưng xong, listener trả về, Spring báo từng đơn (AckMode RECORD).
+spring.kafka:
+  listener.ack-mode: record
+  consumer.properties:
+    session.timeout.ms: 6000
+    heartbeat.interval.ms: 2000

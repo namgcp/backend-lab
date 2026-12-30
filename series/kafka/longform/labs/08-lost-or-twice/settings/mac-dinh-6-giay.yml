@@ -1,0 +1,4 @@
+# AckMode mặc định (BATCH). Chỉ rút session.timeout.ms từ 45 còn 6 giây cho khỏi đợi.
+spring.kafka.consumer.properties:
+  session.timeout.ms: 6000
+  heartbeat.interval.ms: 2000

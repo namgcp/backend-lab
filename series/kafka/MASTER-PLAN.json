@@ -401,11 +401,19 @@
       "objective": "Chỉ ra cửa sổ lỗi giữa đọc, xử lý, commit; dùng lag để mô tả tồn đọng và thử cách khôi phục.",
       "experiment": "Dùng điểm gây lỗi trong listener Java để kill trước và sau xử lý, đối chiếu đầu ra; tạo backlog bằng ứng dụng Spring rồi tăng consumer và thử nút thắt xử lý chậm.",
       "limit": "Lag không phải độ trễ nghiệp vụ đầy đủ; thêm consumer không mặc nhiên giải quyết mọi nút thắt.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T08:44:13+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "fa470b10a567b561d0225eeb8f448764c97c09f9cb97d0659d5f97aa5e95d230"
     },
     {
       "number": 9,

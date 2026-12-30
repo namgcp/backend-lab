@@ -11,6 +11,7 @@ import os
 import re
 from pathlib import Path
 import subprocess
+import traceback
 import sys
 
 import imageio_ffmpeg
@@ -230,6 +231,13 @@ def _film_frame(f):
     return im.tobytes()
 
 
+def _film_try(f):
+    try:
+        return _film_frame(f)
+    except Exception:
+        return f'Lỗi vẽ khung {f}:\n{traceback.format_exc()}'
+
+
 def film(timeline, evidence, target, module='party'):
     """diner-v1: mỗi khung hình bám vị trí câu đang đọc, vẽ song song rồi mã hóa."""
     frames = round(timeline['duration']*30)
@@ -238,7 +246,11 @@ def film(timeline, evidence, target, module='party'):
            '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', str(target)]
     with multiprocessing.Pool(max(2, (os.cpu_count() or 4)-3), _film_setup, (timeline, evidence, module)) as pool, \
             subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-        for f, data in enumerate(pool.imap(_film_frame, range(frames), chunksize=8)):
+        for f, data in enumerate(pool.imap(_film_try, range(frames), chunksize=8)):
+            if isinstance(data, str):
+                print(data, flush=True)
+                proc.kill()
+                os._exit(1)  # pool.terminate() từng treo khi hàng đợi còn đầy.
             proc.stdin.write(data)
             if f % 900 == 0:
                 print(f'  Dựng {f}/{frames} khung', flush=True)

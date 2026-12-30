@@ -191,8 +191,11 @@ def light(movie, limit=32_000_000):
     if not copy.is_file() or copy.stat().st_mtime < movie.stat().st_mtime:
         sys.path.insert(0, str(flow.REPO / "tools/longform"))
         import produce
-        subprocess.run([produce.FF, "-v", "error", "-y", "-i", str(movie), "-c:v", "libx264", "-preset", "fast", "-crf", "24",
-                        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(copy)], check=True)
+        for crf in ("24", "26", "28"):  # Nén vừa đủ nhẹ, không nén quá tay.
+            subprocess.run([produce.FF, "-v", "error", "-y", "-i", str(movie), "-c:v", "libx264", "-preset", "fast", "-crf", crf,
+                            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(copy)], check=True)
+            if copy.stat().st_size < limit:
+                break
     if copy.stat().st_size >= limit:
         raise ValueError(f"{copy} vẫn nặng quá mức trang cho phép")
     return copy
