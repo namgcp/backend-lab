@@ -372,11 +372,19 @@
       "objective": "Đọc được timeline phân công partition và liên hệ thời gian xử lý với vòng poll.",
       "experiment": "Thêm, rút instance Spring Boot, rồi đổi concurrency của listener container; làm một lượt xử lý lâu hơn giới hạn đã đặt, ghi sự kiện rebalance, khoảng dừng và phân công partition.",
       "limit": "Ghi rõ group protocol và assignor; không suy rộng số đo gián đoạn sang cụm khác.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T08:11:18+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "390ec5b343e6715a908e070c6ecfb5bc8339399b00b576a081f76c5eaa65fbef"
     },
     {
       "number": 8,

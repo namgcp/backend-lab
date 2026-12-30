@@ -1,0 +1,98 @@
+{
+  "episode": 7,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "07/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Chuyện ma hiền: hỏi Kafka trong nhóm có ai, danh sách có hai Khoa",
+        "B": "Chú Thịnh gọi một nồi bò kho, bếp bưng ra nồi thứ tư",
+        "C": "Anh Sơn không làm gì sai mà phải đứng khoanh tay vì Khoa mở bếp lại"
+      },
+      "votes": {
+        "nguoi_moi": "B",
+        "ky_su": "B",
+        "nguoi_luot": "B",
+        "bien_tap": "A"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8.2,
+          "ky_su": 8.3,
+          "nguoi_luot": 8.2,
+          "bien_tap": 8.6
+        },
+        "B": {
+          "nguoi_moi": 8.6,
+          "ky_su": 9,
+          "nguoi_luot": 8.6,
+          "bien_tap": 7.4
+        },
+        "C": {
+          "nguoi_moi": 7.8,
+          "ky_su": 7.6,
+          "nguoi_luot": 7.8,
+          "bien_tap": 8.3
+        }
+      },
+      "selected": "B",
+      "must_fix": [
+        "Buổi nồi lâu: ứng dụng chặn lời báo, không phải Kafka từ chối (lỗi của đề bài)",
+        "Dải chưa qua nồi, không phải đứng yên trước nồi (lỗi của đề bài)",
+        "Cảnh 5–6 dày, bò kho mất hút từ cảnh 4 tới 7",
+        "Cảnh 10 nồi cả tiếng mâu thuẫn cảnh 15 nới một tiếng",
+        "Cảnh 14 “quán cũ”, cảnh 15 “mẻ bốn trăm đơn” khó hiểu",
+        "Cảnh 8 giải thích trước cú lật ở cảnh 9",
+        "Bớt giọng giảng “manh mối”",
+        "Câu cuối rối"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "07/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 15 dài và chưa trả lời “nới giờ thì ai đợi”",
+        "Bò kho mất hút ở cảnh 4–6",
+        "Cảnh 6–9 rối thứ tự thời gian",
+        "Cảnh 14 “bánh bị đổ” dễ nghe nhầm, “bốn mươi lăm giây” trùng hạn chờ"
+      ]
+    },
+    {
+      "round": 3,
+      "reviewed": "07/v2/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9.3,
+        "nguoi_luot": 8.5,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Dải đánh dấu nằm khác chỗ giữa cảnh 11 và 12: đúng log, nhưng lời không nói dải nhích một dòng",
+        "“nằm không”, “đứng không” dễ nghe thành phủ định (cảnh 4, 7, 15)",
+        "Cảnh 5: quyển sổ chạm chữ “chia hợp tác”"
+      ]
+    },
+    {
+      "round": 4,
+      "reviewed": "07/v3/FINAL.md",
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.6,
+        "nguoi_luot": 9,
+        "bien_tap": 9
+      },
+      "must_fix": [],
+      "script_sha": "390ec5b343e6715a908e070c6ecfb5bc8339399b00b576a081f76c5eaa65fbef",
+      "note": "Sau vòng này chỉ thay hai câu ở cảnh 15 theo đúng lời đề nghị của người biên tập."
+    }
+  ]
+}

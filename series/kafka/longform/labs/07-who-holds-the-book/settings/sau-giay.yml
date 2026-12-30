@@ -1,0 +1,4 @@
+# Nhận ra bếp chết sau 6 giây thay vì 45.
+spring.kafka.consumer.properties:
+  session.timeout.ms: 6000
+  heartbeat.interval.ms: 2000
