@@ -1,0 +1,9 @@
+# Phần chung. Mỗi buổi cộng thêm tệp trong settings/. Phía gửi (producer) không đặt gì ở đây: cái gì không ghi là mặc định.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    consumer:
+      auto-offset-reset: earliest

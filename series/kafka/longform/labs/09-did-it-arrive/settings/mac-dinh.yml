@@ -1,0 +1,2 @@
+# Không đổi gì ở phía gửi: acks=all, idempotence bật, delivery.timeout.ms 2 phút, request.timeout.ms 30 giây.
+lab.note: không ghi gì

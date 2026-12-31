@@ -1,0 +1,2 @@
+# Chỉ ghi một dòng. Không ai nhắc gì tới enable.idempotence.
+spring.kafka.producer.acks: 1

@@ -1,0 +1,3 @@
+# acks vẫn là all (mặc định), chỉ tắt đánh số chống trùng.
+spring.kafka.producer.properties:
+  enable.idempotence: false
