@@ -1,0 +1,2 @@
+# Túi to gấp tám. Mặc định 16 KB.
+spring.kafka.producer.batch-size: 128KB

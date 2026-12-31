@@ -1,0 +1,9 @@
+# Phần chung. Mỗi buổi cộng thêm tệp trong settings/. Phía gửi (producer) chỉ khai kiểu dữ liệu: cái gì không ghi là mặc định.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    producer:
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
