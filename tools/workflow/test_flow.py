@@ -85,6 +85,20 @@ class Gates(unittest.TestCase):
         with self.assertRaises(flow.Refuse):
             flow.check_publishable(self.ep, 1)
 
+    def test_ready_made_video_must_match_its_render_record(self):
+        self.refused(flow.video_ready)
+        self.do(flow.content_ready)
+        self.do(flow.content_approve, "duyệt")
+        self.refused(flow.video_ready)
+        made = self.video / "artifacts" / "video.mp4"
+        made.write_bytes(b"v1")
+        files = {"video.mp4": flow.file_sha(made), "story.json": flow.file_sha(self.video / "story.json")}
+        (self.video / "artifacts" / "render-complete.json").write_text(json.dumps({"files": files}))
+        self.do(flow.video_ready)
+        self.assertEqual((self.ep["video_status"], self.ep["video_sha"]), ("awaiting_approval", files["video.mp4"]))
+        made.write_bytes(b"other")
+        self.refused(flow.video_ready)
+
     def test_content_must_pass_current_review(self):
         self.review(must_fix=["câu sai"])
         self.refused(flow.content_ready)

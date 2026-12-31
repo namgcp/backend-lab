@@ -215,8 +215,13 @@
         "at": "2026-12-29T22:54:52+07:00",
         "user_statement": "Dựng cả bài\nDuyệt nội dung; dựng trọn 16 cảnh có giọng, chưa đăng YouTube"
       },
-      "video_status": "awaiting_approval",
-      "video_approval": null,
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "c84265540b2a0e0b4547e69f3b661aaafcd21142f9d31c9f7f79edfc5edcef45",
+        "at": "2026-12-31T07:41:23+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-29T16:15:41+07:00",
@@ -231,6 +236,11 @@
         {
           "at": "2026-12-29T23:28:38+07:00",
           "step": "video_build",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:23+07:00",
+          "step": "video_approve",
           "version": 1
         }
       ],
@@ -253,19 +263,46 @@
       "objective": "Chọn key theo yêu cầu nghiệp vụ, nhận biết phạm vi thứ tự và rủi ro partition nóng.",
       "experiment": "Gửi chuỗi trạng thái đơn hàng với key khác nhau, đối chiếu partition và thứ tự; tạo một key quá nhiều dữ liệu, sau đó thử tăng số partition.",
       "limit": "Ghi rõ partitioner, client, cấu hình và cách tạo dữ liệu; không hứa thứ tự toàn topic hoặc cho mọi cấu hình producer.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "bfa9e754a95a0b313be57b4e1c481e2a58dd6d2c94237c6e1cd9b5b3346a31f0",
+        "at": "2026-12-31T07:41:23+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "5c7c2b5384ea9470351d97f570ec21fe4a9a54934aeba4ee112f0d0246c77de5",
+        "at": "2026-12-31T07:41:24+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-29T23:39:09+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:23+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:23+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "video_approve",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "bfa9e754a95a0b313be57b4e1c481e2a58dd6d2c94237c6e1cd9b5b3346a31f0"
+      "content_sha": "bfa9e754a95a0b313be57b4e1c481e2a58dd6d2c94237c6e1cd9b5b3346a31f0",
+      "video_version": 1,
+      "video_sha": "5c7c2b5384ea9470351d97f570ec21fe4a9a54934aeba4ee112f0d0246c77de5"
     },
     {
       "number": 4,
@@ -283,19 +320,46 @@
       "objective": "Phân biệt phát lại lịch sử, hai nhóm cùng đọc và nhiều consumer chia việc trong một nhóm.",
       "experiment": "Phát lại dữ liệu bằng nhóm mới; chạy nhóm bếp và thống kê; với ba partition tăng từ một tới bốn consumer và xem phân công thực tế.",
       "limit": "Nhắc dữ liệu phải còn trong retention; tăng consumer vượt số partition không tạo thêm partition để chia.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "c7179259194a03963c159bcc621f437df22a9f1a35a62a8e00e0ef4a2d910bf9",
+        "at": "2026-12-31T07:41:24+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "cea84a0664e7a2d771798df2af354d7825141ebb46f8cecff25d6fbc39999cec",
+        "at": "2026-12-31T07:41:24+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-30T00:33:23+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "video_approve",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "c7179259194a03963c159bcc621f437df22a9f1a35a62a8e00e0ef4a2d910bf9"
+      "content_sha": "c7179259194a03963c159bcc621f437df22a9f1a35a62a8e00e0ef4a2d910bf9",
+      "video_version": 1,
+      "video_sha": "cea84a0664e7a2d771798df2af354d7825141ebb46f8cecff25d6fbc39999cec"
     },
     {
       "number": 5,
@@ -312,19 +376,46 @@
       "objective": "Tách cấu hình broker, topic, producer, consumer; tìm đúng nguồn giá trị và kiểm tra giá trị có hiệu lực.",
       "experiment": "Theo dấu cấu hình application.yml qua Spring Boot tới Kafka client hoặc listener container; sửa một giá trị tại đúng và sai nơi, đối chiếu giá trị có hiệu lực. Tách cấu hình broker/topic và địa chỉ host/container.",
       "limit": "Dùng đúng phiên bản Spring Boot, Spring Kafka và Kafka Java client đã ghim; tách mặc định client với giá trị Spring thiết lập, kiểm tra trên lab trước khi kết luận.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "5f37b589cee922ac2f8405b265b41cbbcb1d32584d97b7d7608367ed0cb4ceb6",
+        "at": "2026-12-31T07:41:24+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "dce177d4be9c31317b5dbf1d9a2676d13ff4701c7bc7885d92c9219db94867f8",
+        "at": "2026-12-31T07:41:24+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-30T03:27:09+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "video_approve",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "5f37b589cee922ac2f8405b265b41cbbcb1d32584d97b7d7608367ed0cb4ceb6"
+      "content_sha": "5f37b589cee922ac2f8405b265b41cbbcb1d32584d97b7d7608367ed0cb4ceb6",
+      "video_version": 1,
+      "video_sha": "dce177d4be9c31317b5dbf1d9a2676d13ff4701c7bc7885d92c9219db94867f8"
     },
     {
       "number": 6,
@@ -342,19 +433,46 @@
       "objective": "Phân biệt vị trí đang đọc, vị trí đã lưu và trường hợp dùng auto.offset.reset.",
       "experiment": "Dùng @KafkaListener đọc một dãy record, khởi động lại và so nhóm mới với nhóm đã có offset; đối chiếu enable.auto.commit của Kafka client với AckMode và acknowledgment của Spring container ở các điểm dừng xác định.",
       "limit": "Không đồng nhất commit với xử lý nghiệp vụ thành công; không đem cơ chế auto offset store của client cũ sang Spring. Ghi rõ AckMode, loại listener, error handler và cấu hình có hiệu lực.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "1b6562598686ef6debdacfea52370f2ee7b714301024ee96a15b6662823ea68b",
+        "at": "2026-12-31T07:41:24+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "3eec4cce3b54b4ef228f28e58a97b58e679b9dd5a2fac59ce8029e8cbefd72eb",
+        "at": "2026-12-31T07:41:25+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-30T04:00:58+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:24+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:25+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:25+07:00",
+          "step": "video_approve",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "1b6562598686ef6debdacfea52370f2ee7b714301024ee96a15b6662823ea68b"
+      "content_sha": "1b6562598686ef6debdacfea52370f2ee7b714301024ee96a15b6662823ea68b",
+      "video_version": 1,
+      "video_sha": "3eec4cce3b54b4ef228f28e58a97b58e679b9dd5a2fac59ce8029e8cbefd72eb"
     },
     {
       "number": 7,
@@ -372,19 +490,46 @@
       "objective": "Đọc được timeline phân công partition và liên hệ thời gian xử lý với vòng poll.",
       "experiment": "Thêm, rút instance Spring Boot, rồi đổi concurrency của listener container; làm một lượt xử lý lâu hơn giới hạn đã đặt, ghi sự kiện rebalance, khoảng dừng và phân công partition.",
       "limit": "Ghi rõ group protocol và assignor; không suy rộng số đo gián đoạn sang cụm khác.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "390ec5b343e6715a908e070c6ecfb5bc8339399b00b576a081f76c5eaa65fbef",
+        "at": "2026-12-31T07:41:25+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "34c69f1cd21b567e7ae7b68d61a678e289062299e02d9124deaa5f26757a9343",
+        "at": "2026-12-31T07:41:25+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-30T08:11:18+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:25+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:25+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:25+07:00",
+          "step": "video_approve",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "390ec5b343e6715a908e070c6ecfb5bc8339399b00b576a081f76c5eaa65fbef"
+      "content_sha": "390ec5b343e6715a908e070c6ecfb5bc8339399b00b576a081f76c5eaa65fbef",
+      "video_version": 1,
+      "video_sha": "34c69f1cd21b567e7ae7b68d61a678e289062299e02d9124deaa5f26757a9343"
     },
     {
       "number": 8,
@@ -401,19 +546,46 @@
       "objective": "Chỉ ra cửa sổ lỗi giữa đọc, xử lý, commit; dùng lag để mô tả tồn đọng và thử cách khôi phục.",
       "experiment": "Dùng điểm gây lỗi trong listener Java để kill trước và sau xử lý, đối chiếu đầu ra; tạo backlog bằng ứng dụng Spring rồi tăng consumer và thử nút thắt xử lý chậm.",
       "limit": "Lag không phải độ trễ nghiệp vụ đầy đủ; thêm consumer không mặc nhiên giải quyết mọi nút thắt.",
-      "content_status": "awaiting_approval",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "fa470b10a567b561d0225eeb8f448764c97c09f9cb97d0659d5f97aa5e95d230",
+        "at": "2026-12-31T07:41:25+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "786cdb7a15830b4e9b7fa37d298ec2e879e1fe0926ef5fb9134247c2ebdad018",
+        "at": "2026-12-31T07:41:26+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
       "history": [
         {
           "at": "2026-12-30T08:44:13+07:00",
           "step": "content_ready",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:25+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:26+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T07:41:26+07:00",
+          "step": "video_approve",
+          "version": 1
         }
       ],
       "content_version": 1,
-      "content_sha": "fa470b10a567b561d0225eeb8f448764c97c09f9cb97d0659d5f97aa5e95d230"
+      "content_sha": "fa470b10a567b561d0225eeb8f448764c97c09f9cb97d0659d5f97aa5e95d230",
+      "video_version": 1,
+      "video_sha": "786cdb7a15830b4e9b7fa37d298ec2e879e1fe0926ef5fb9134247c2ebdad018"
     },
     {
       "number": 9,
@@ -429,11 +601,19 @@
       "objective": "Phân biệt lời gọi KafkaTemplate.send với kết quả hoàn tất CompletableFuture thành công hoặc lỗi.",
       "experiment": "Ngắt kết nối ngắn và dài hơn giới hạn đã đặt; theo dõi từng mã record và kết quả future của KafkaTemplate, phân biệt lỗi ném tại lời gọi với lỗi hoàn tất bất đồng bộ.",
       "limit": "Không coi gọi send thành công là broker đã lưu; kết luận phải gắn với acks và cấu hình của lần chạy.",
-      "content_status": "not_started",
+      "content_status": "awaiting_approval",
       "content_approval": null,
       "video_status": "awaiting_content_approval",
       "video_approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T13:38:55+07:00",
+          "step": "content_ready",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "1e73545b0c4bb10fc155647f913d045a105e84c63a9cbc572fb6564b3836db99"
     },
     {
       "number": 10,

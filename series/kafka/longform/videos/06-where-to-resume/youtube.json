@@ -1,0 +1,18 @@
+{
+  "title": "Nấu dư hay bỏ sót? Bếp Kafka mở lại thì đọc tiếp từ đơn nào | Kafka 06",
+  "description": "Quán cúp điện hai lần. Một lần có tô phở dư không ai nhận, một lần có bác xe ôm đợi mãi không thấy phở. Khác nhau ở chỗ lúc nào thì commit offset.\n\nTự chạy lại thí nghiệm trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make resume\nMất khoảng năm phút, lần đầu lâu hơn vì phải tải thư viện.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker trên một máy. Mỗi đơn được cho làm chậm lại để cúp điện rơi đúng lúc. Chuyện ở quán cơm là tình huống dựng để kể.\nNên xem trước: Kafka 04 và 05.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình",
+    "commit offset",
+    "ackmode"
+  ],
+  "lab": "labs/06-where-to-resume",
+  "chapters": true
+}
