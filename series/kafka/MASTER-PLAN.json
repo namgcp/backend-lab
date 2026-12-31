@@ -726,12 +726,25 @@
           "at": "2026-12-31T07:54:06+07:00",
           "step": "video_approve",
           "version": 1
+        },
+        {
+          "at": "2026-12-31T07:56:17+07:00",
+          "step": "youtube_private",
+          "url": "https://www.youtube.com/watch?v=H2lMlbq5OGo"
         }
       ],
       "content_version": 1,
       "content_sha": "1e73545b0c4bb10fc155647f913d045a105e84c63a9cbc572fb6564b3836db99",
       "video_version": 1,
-      "video_sha": "e5a1d417e2f8c722ddbef50895f435856bd912a2b787ab8ab835ca44b347ec44"
+      "video_sha": "e5a1d417e2f8c722ddbef50895f435856bd912a2b787ab8ab835ca44b347ec44",
+      "youtube": {
+        "video_id": "H2lMlbq5OGo",
+        "url": "https://www.youtube.com/watch?v=H2lMlbq5OGo",
+        "at": "2026-12-31T07:56:17+07:00",
+        "privacy": "private",
+        "playlist": true,
+        "video_sha": "e5a1d417e2f8c722ddbef50895f435856bd912a2b787ab8ab835ca44b347ec44"
+      }
     },
     {
       "number": 10,
@@ -748,11 +761,46 @@
       "objective": "Đọc đánh đổi giữa độ trễ, số request, dung lượng và CPU bằng số đo cùng điều kiện.",
       "experiment": "Chạy tải thấp và tải cao, đổi từng biến; so dữ liệu JSON dễ nén với dữ liệu đã nén. Vẽ biểu đồ từ lần chạy, nêu cách đo và lượt lặp.",
       "limit": "Không đưa ra bộ config tốt nhất cho mọi hệ thống; chỉ kết luận trong tải và môi trường đã đo.",
-      "content_status": "not_started",
-      "content_approval": null,
-      "video_status": "awaiting_content_approval",
-      "video_approval": null,
-      "history": []
+      "content_status": "approved",
+      "content_approval": {
+        "version": 1,
+        "script_sha": "c04154ec55e1b823604f8d63f0085532c5163f295adf9b8b5dd349136566940d",
+        "at": "2026-12-31T08:48:12+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "video_status": "approved",
+      "video_approval": {
+        "version": 1,
+        "video_sha": "fab81ddabdd8fae33d006b6c0149274b6f60b06f08ac25c5ab2c8e0aa9d15f4a",
+        "at": "2026-12-31T08:48:12+07:00",
+        "user_statement": "optimize token nhé. làm được bài nào thì đăng lên youtube luôn"
+      },
+      "history": [
+        {
+          "at": "2026-12-31T07:56:17+07:00",
+          "step": "content_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T08:48:12+07:00",
+          "step": "content_approve",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T08:48:12+07:00",
+          "step": "video_ready",
+          "version": 1
+        },
+        {
+          "at": "2026-12-31T08:48:12+07:00",
+          "step": "video_approve",
+          "version": 1
+        }
+      ],
+      "content_version": 1,
+      "content_sha": "c04154ec55e1b823604f8d63f0085532c5163f295adf9b8b5dd349136566940d",
+      "video_version": 1,
+      "video_sha": "fab81ddabdd8fae33d006b6c0149274b6f60b06f08ac25c5ab2c8e0aa9d15f4a"
     },
     {
       "number": 11,

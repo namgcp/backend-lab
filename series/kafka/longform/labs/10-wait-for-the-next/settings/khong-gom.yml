@@ -1,0 +1,2 @@
+# Tắt gom: mỗi đơn một túi. Mặc định 16 KB.
+spring.kafka.producer.batch-size: 0

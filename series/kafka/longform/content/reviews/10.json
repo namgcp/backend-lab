@@ -1,0 +1,103 @@
+{
+  "episode": 10,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "10/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Khuya, người đưa thư đứng ở cửa với đúng một đơn",
+        "B": "Hai cô bạn bấm cùng lúc, một người đợi gấp mười",
+        "C": "Chị quản lý nhập hai trăm đơn, chỉnh cho nhanh lại chậm gấp ba"
+      },
+      "votes": {
+        "nguoi_moi": "C",
+        "ky_su": "A",
+        "nguoi_luot": "B",
+        "bien_tap": "C"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8,
+          "ky_su": 8.5,
+          "nguoi_luot": 7,
+          "bien_tap": 8.2
+        },
+        "B": {
+          "nguoi_moi": 8,
+          "ky_su": 7.5,
+          "nguoi_luot": 8.5,
+          "bien_tap": 7.6
+        },
+        "C": {
+          "nguoi_moi": 8.5,
+          "ky_su": 8,
+          "nguoi_luot": 8,
+          "bien_tap": 8.6
+        }
+      },
+      "selected": "C",
+      "selection_note": "Hai phiếu C, một A, một B; tổng điểm C cao nhất 33,1. Mượn trò đếm tới ba và cuốn sổ lật qua trang của B, câu hỏi của chị quản lý về mấy đơn đứng đợi và câu hai đứa nhường nhau của A.",
+      "must_fix": [
+        "Đã thấy nán lại làm khổ khách khuya mà không ai nhắc con số còn trong máy quán",
+        "Buổi đo ngược kể sai cách lab chạy: bên vừa mở cửa thua, không phải đo sau thì thắng",
+        "p99 của cả ngày chỉ bắt được nhờ 43 khách trưa; khách khuya phải tính riêng",
+        "Bốn phần trăm giây nghe thành bốn phần trăm",
+        "Một phần mười giây dùng cho ba thứ khác nhau",
+        "Câu người được đợi, người đang nán lại nghe rối",
+        "Cảnh 1 cho hai trăm đơn chạy quá lâu so với mười giây",
+        "Nén: người đọc mở ra, không phải tới Kafka thì mở"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "10/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 8.5,
+        "nguoi_luot": 8,
+        "bien_tap": 8.6
+      },
+      "must_fix": [
+        "Cảnh 6 dài và rối",
+        "Cảnh 8 tính ra tám giây chỉ nhờ trùng số",
+        "Cảnh 12: phép nhẩm về 43 người sai và khó theo",
+        "Cảnh 10: mới một đêm mà chị Thu nói đêm nào cũng khựng",
+        "Cảnh 4: tưởng con số trên máy quán đã được trả lại"
+      ]
+    },
+    {
+      "round": 3,
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 8,
+        "nguoi_luot": 8,
+        "bien_tap": 8.7
+      },
+      "must_fix": [
+        "Cảnh 6 thiếu mức nán: người nghe tưởng 0,1 giây, thật ra lab nán một phần trăm giây",
+        "Hình cảnh 9: túi đầy mà kim đã chạm vạch hết giờ",
+        "Hình cảnh 11: không thấy mỗi khách một chấm, mất cao trào",
+        "Hình cảnh 4: giấy hẹn đổi màu trước khi hồi âm về",
+        "Hình cảnh 10: hai ống nghe",
+        "Hình cảnh 15: gạch đỏ số mặc định trong khi quán giữ mặc định",
+        "Cảnh 5 có câu dễ nghe nhầm"
+      ],
+      "result": "Lời sửa trong 10/v3, hình sửa trong wait_for_next.py; vòng 4 kiểm lại."
+    },
+    {
+      "round": 4,
+      "scores": {
+        "nguoi_moi": 9.2,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.5,
+        "bien_tap": 9.2
+      },
+      "must_fix": [],
+      "script_sha": "c04154ec55e1b823604f8d63f0085532c5163f295adf9b8b5dd349136566940d",
+      "result": "Bốn góc nhìn soát lại lời v3 và các bảng khung đã sửa: hết lỗi phải sửa. Chỉ xem khung tĩnh, chưa nghe giọng."
+    }
+  ]
+}
