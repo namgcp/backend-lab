@@ -1,0 +1,14 @@
+# Phần chung của mọi buổi. Mỗi buổi cộng thêm một tệp trong settings/.
+# Không ghi: ack-mode, enable-auto-commit, assignor, session.timeout.ms, max.poll.interval.ms. Để yên là mặc định.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    consumer:
+      auto-offset-reset: earliest
+      max-poll-records: 10
+    producer:
+      properties:
+        linger.ms: 50

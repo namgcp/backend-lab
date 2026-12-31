@@ -1,0 +1,3 @@
+# Tầng chung cho mọi loại client.
+spring.kafka.properties:
+  max.poll.records: 10

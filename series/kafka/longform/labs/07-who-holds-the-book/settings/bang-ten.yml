@@ -1,0 +1,3 @@
+# Mỗi bếp một bảng tên cố định (static membership). Mở lại với đúng bảng tên thì là người cũ.
+spring.kafka.consumer.properties:
+  group.instance.id: ${lab.badge}

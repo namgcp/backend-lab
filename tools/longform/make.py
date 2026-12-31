@@ -1,5 +1,6 @@
 """Dựng bài Kafka 16:9; --preview chỉ xuất hình, không tạo giọng hoặc MP4."""
 import argparse
+import importlib
 import json
 import textwrap
 from pathlib import Path
@@ -13,6 +14,11 @@ REPO = Path(__file__).resolve().parents[2]
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 MONO = "/System/Library/Fonts/Supplemental/Courier New.ttf"
+
+
+def drawing(story):
+    """Tệp hình của bài: story ghi `drawing`; bài 01 và 02 dùng party.py."""
+    return importlib.import_module(story.get("drawing", "party"))
 
 
 def require(ok, message):
@@ -105,7 +111,7 @@ def main():
     thumbs = []
     for old in out.glob("*.png"):
         old.unlink()
-    lunch = diner.Lunch(evidence["events"]) if story.get("visual_style") == "diner-v1" else None
+    lunch = drawing(story).load(evidence["events"]) if story.get("visual_style") == "diner-v1" else None
     for i, scene in enumerate(story["scenes"], 1):
         if story.get("visual_style") == "diner-v1":
             for phase, u in enumerate((.2, .55, 1)):

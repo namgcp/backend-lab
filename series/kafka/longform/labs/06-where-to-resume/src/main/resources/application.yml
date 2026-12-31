@@ -1,0 +1,17 @@
+# Phần chung của mọi buổi. Mỗi buổi cộng thêm một tệp trong settings/.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    consumer:
+      auto-offset-reset: earliest
+      max-poll-records: 10
+      properties:
+        # Mặc định 45 giây. Rút ngắn để khỏi đợi Kafka nhận ra bếp cũ đã chết; buổi batch-45-giay dùng lại mặc định.
+        session.timeout.ms: 6000
+        heartbeat.interval.ms: 2000
+    producer:
+      properties:
+        linger.ms: 50

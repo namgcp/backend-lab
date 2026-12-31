@@ -225,6 +225,20 @@ def video_build(plan, ep, n, _):
     record(ep, "video_build", version=ep["video_version"])
 
 
+def video_ready(plan, ep, n, _):
+    """Nhận video đã dựng sẵn, không dựng lại; mọi file phải khớp dấu băm ghi lúc dựng xong."""
+    need(ep["content_status"] == "approved", "CHẶN: nội dung chưa được duyệt, không nhận video")
+    need(ep["content_approval"]["script_sha"] == script_sha(n), "CHẶN: kịch bản khác bản đã duyệt; gửi duyệt lại nội dung")
+    need(ep["video_status"] in ("ready_to_produce", "changes_requested", "awaiting_approval"), f"Video đang ở trạng thái {ep['video_status']}")
+    done = video_dir(n) / "artifacts" / "render-complete.json"
+    need(done.is_file(), "Chưa có video dựng xong; chạy video-build")
+    for name, sha in json.loads(done.read_text())["files"].items():
+        where = video_dir(n) if name in ("story.json", "evidence.json") else video_dir(n) / "artifacts"
+        need(file_sha(where / name) == sha, f"CHẶN: {name} đã đổi sau khi dựng video; chạy video-build")
+    ep.update(video_status="awaiting_approval", video_approval=None, video_version=ep.get("video_version", 0) + 1, video_sha=file_sha(video_file(n)))
+    record(ep, "video_ready", version=ep["video_version"])
+
+
 def video_changes(plan, ep, n, text):
     need(ep["video_status"] == "awaiting_approval", f"Video đang ở trạng thái {ep['video_status']}")
     ep["video_status"] = "changes_requested"
@@ -272,7 +286,8 @@ def next_step(plan):
 
 
 COMMANDS = {"content-ready": (content_ready, False), "content-changes": (content_changes, True), "content-approve": (content_approve, True),
-            "video-build": (video_build, False), "video-changes": (video_changes, True), "video-approve": (video_approve, True)}
+            "video-build": (video_build, False),
+            "video-ready": (video_ready, False), "video-changes": (video_changes, True), "video-approve": (video_approve, True)}
 
 
 def main():

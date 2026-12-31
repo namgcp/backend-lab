@@ -1,0 +1,1081 @@
+{
+ "format": "longform-16:9",
+ "visual_style": "diner-v1",
+ "drawing": "where_to_resume",
+ "episode": "06",
+ "title": "Nấu dư hay bỏ sót? Khi bếp Kafka mở lại, nó đọc tiếp từ đơn nào",
+ "candidate": "B",
+ "angle": "Hai lần cúp điện: một tô phở dư và một bác xe ôm không có gì",
+ "revision": "v3",
+ "lab": "../../labs/06-where-to-resume",
+ "presentation": {
+  "show_source_code": false,
+  "max_screen_words": 18,
+  "screen_text": "Chỉ từ khóa, số đếm và tên vai trò",
+  "motion": "Hình bám từng câu; số liệu lấy từ lượt chạy thật"
+ },
+ "timing_note": "Thời lượng dự kiến tính từ số từ",
+ "selection": "B được 2/4 phiếu (A 1, C 1) và điểm trung bình cao nhất; ít lặp cách kể bài 05 nhất. Mượn vài câu của A và C.",
+ "scenes": [
+  {
+   "id": "hai-lan-cup-dien",
+   "type": "explain",
+   "duration": 47,
+   "title": [
+    "Hai lần cúp điện"
+   ],
+   "takeaway": "Hai lần cúp điện",
+   "beats": [
+    {
+     "text": "Mùa mưa, quán cúp điện hai lần trong một tuần."
+    },
+    {
+     "text": "Lần đầu, có điện lại được một lúc thì chị quản lý đứng giữa quán, tay bưng tô phở nóng hổi, không biết đưa cho ai."
+    },
+    {
+     "text": "Người khách gọi tô đó đang ngồi kia, ăn gần hết rồi."
+    },
+    {
+     "text": "Chị nhìn miếng thịt bò, xót đứt ruột."
+    },
+    {
+     "text": "Lần sau, có điện lại, chẳng dư tô nào."
+    },
+    {
+     "text": "Nhưng ở cái bàn sát cửa có bác xe ôm, áo mưa còn vắt trên ghế."
+    },
+    {
+     "text": "Bác gọi phở từ trước lúc cúp điện."
+    },
+    {
+     "text": "Bác đợi, rồi đợi nữa, rồi hỏi khẽ: quán quên tôi hả?"
+    },
+    {
+     "text": "Cả hai lần đều là Khoa đứng bếp, đều đang nấu dở một đơn thì đèn tắt."
+    },
+    {
+     "text": "Vậy mà một lần thì dư, một lần thì thiếu."
+    },
+    {
+     "text": "Giữa hai lần đó, có người đã sửa phần mềm."
+    },
+    {
+     "text": "Người đó là bạn."
+    },
+    {
+     "text": "Bạn sửa chính là để chị quản lý khỏi phải bưng tô phở dư thêm lần nào nữa."
+    },
+    {
+     "text": "Mà đó chưa phải lần sửa tai hại nhất."
+    },
+    {
+     "text": "Lần tai hại nhất, bạn thử kỹ rồi, thấy êm ru, vậy mà tới sau Tết mới lòi ra."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_blackouts",
+    "refs": [],
+    "short_title": "Hai lần cúp điện",
+    "cover": 0.661
+   },
+   "direction": "Màn chia đôi. Bên trái chị quản lý bưng tô phở bốc khói, bàn nào cũng có tô rồi. Bên phải bác xe ôm ngồi trước bàn trống, áo mưa vắt ghế."
+  },
+  {
+   "id": "don-muoi-mot",
+   "type": "explain",
+   "duration": 43,
+   "title": [
+    "Đọc tiếp từ đơn mười một"
+   ],
+   "takeaway": "Đọc tiếp từ đơn mười một",
+   "beats": [
+    {
+     "text": "Kể lần đầu trước đã, vì lần đó trả lời đúng một câu Khoa từng hỏi bạn."
+    },
+    {
+     "text": "Đang ôm một mẻ mười đơn, tới đơn thứ sáu thì mất điện, có điện lại thì nấu tiếp từ đơn nào?"
+    },
+    {
+     "text": "Hôm đó Khoa đã nấu xong mẻ đầu, mười đơn."
+    },
+    {
+     "text": "Cậu ôm tiếp mẻ thứ hai, từ đơn mười một tới đơn hai mươi."
+    },
+    {
+     "text": "Xong được năm đơn, đang dở đơn mười sáu thì tối thui."
+    },
+    {
+     "text": "Mình dựng lại đúng cảnh này trên quán thu nhỏ, cho mất điện thật, tức là cắt ngang chương trình, không cho nó kịp dặn dò gì."
+    },
+    {
+     "text": "Rồi bật lên lại."
+    },
+    {
+     "text": "Khoa đoán là đơn mười sáu, vì cậu đang làm dở nó mà."
+    },
+    {
+     "text": "Bạn cũng đoán vậy."
+    },
+    {
+     "text": "Nó đọc tiếp từ đơn mười một."
+    },
+    {
+     "text": "Năm đơn đã bưng ra bàn, bếp nấu lại hết."
+    },
+    {
+     "text": "Tô phở trên tay chị quản lý là một trong năm phần đó."
+    },
+    {
+     "text": "Khoa gãi đầu. Rõ ràng em nhớ em làm tới đơn mười sáu, sao mở lên nó lại không nhớ?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "resume_at_eleven",
+    "refs": [],
+    "short_title": "Đọc tiếp từ đơn mười một",
+    "cover": 0.84
+   },
+   "direction": "Phát lại lượt thật. Thẻ 11–15 đã nấu, thẻ 16 đang dở, đèn tắt. Đèn sáng, tay Khoa quay về thẻ 11; năm thẻ đóng dấu lần hai."
+  },
+  {
+   "id": "hai-cai-moc",
+   "type": "explain",
+   "duration": 53,
+   "title": [
+    "Hai cái mốc"
+   ],
+   "takeaway": "Hai cái mốc",
+   "beats": [
+    {
+     "text": "Vì chỗ bếp nhớ với chỗ Kafka nhớ là hai chỗ khác nhau."
+    },
+    {
+     "text": "Lúc ôm mẻ thứ hai, bếp lật sổ một phát lấy luôn mười đơn."
+    },
+    {
+     "text": "Trong đầu nó, ngón tay đã chỉ qua đơn hai mươi, lần sau cứ từ đó mà lật tiếp."
+    },
+    {
+     "text": "Cái mốc này nằm trong bộ nhớ, nên cúp điện là bay."
+    },
+    {
+     "text": "Cái mốc kia là dải đánh dấu, nằm bên Kafka."
+    },
+    {
+     "text": "Mình đo cả hai cùng lúc."
+    },
+    {
+     "text": "Suốt mẻ thứ hai, ngón tay chỉ ở hai mươi, còn dải đứng yên sau đơn mười."
+    },
+    {
+     "text": "Nó chỉ nhích khi có người báo: tôi làm tới đây rồi, ghi lại giùm."
+    },
+    {
+     "text": "Trong nghề, việc báo đó gọi là commit."
+    },
+    {
+     "text": "Còn số thứ tự của từng dòng trong sổ thì gọi là offset."
+    },
+    {
+     "text": "Vậy ai báo? Bạn đâu có viết dòng nào."
+    },
+    {
+     "text": "Là Spring báo giùm, và nếu không ai dặn khác, nó đợi xong nguyên mẻ rồi mới báo một lần."
+    },
+    {
+     "text": "Đèn sáng lại, ngón tay mất rồi, chỉ còn cái dải."
+    },
+    {
+     "text": "Dải nằm sau đơn mười thì bếp nấu từ đơn mười một, vậy thôi."
+    },
+    {
+     "text": "Chị quản lý nghe tới đây thì đặt tô phở xuống bàn."
+    },
+    {
+     "text": "Sao phải đợi xong mới báo?"
+    },
+    {
+     "text": "Cầm đơn lên là báo luôn đi, cho nó khỏi nấu lại."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_positions",
+    "refs": [],
+    "short_title": "Hai cái mốc",
+    "cover": 0.406
+   },
+   "direction": "Một quyển sổ, hai mốc: ngón tay Khoa ở dòng 20, dải đánh dấu sau dòng 10. Đèn tắt, ngón tay tan mất, dải còn nguyên."
+  },
+  {
+   "id": "bao-truoc",
+   "type": "explain",
+   "duration": 46,
+   "title": [
+    "Báo trước khi nấu"
+   ],
+   "takeaway": "Báo trước khi nấu",
+   "beats": [
+    {
+     "text": "Nghe cũng có lý."
+    },
+    {
+     "text": "Bạn sửa liền tối đó."
+    },
+    {
+     "text": "Từ giờ Spring khỏi báo giùm, bếp tự báo."
+    },
+    {
+     "text": "Cầm đơn nào lên, bếp báo đơn đó xong, rồi mới bắc chảo."
+    },
+    {
+     "text": "Mấy hôm sau trời lại mưa, lại cúp điện."
+    },
+    {
+     "text": "Y như lần trước: năm đơn của mẻ thứ hai xong rồi, đơn mười sáu đang nằm trên bếp."
+    },
+    {
+     "text": "Có điện, Khoa mở lên."
+    },
+    {
+     "text": "Lần này bếp đọc tiếp từ đơn mười bảy."
+    },
+    {
+     "text": "Chị quản lý đếm lại, không dư phần nào."
+    },
+    {
+     "text": "Chị cười tươi, giơ ngón cái với bạn."
+    },
+    {
+     "text": "Rồi chị thấy bác xe ôm."
+    },
+    {
+     "text": "Đơn mười sáu là của bác."
+    },
+    {
+     "text": "Bếp đã báo xong từ lúc tô phở còn chưa có nước lèo."
+    },
+    {
+     "text": "Kafka nghe vậy thì dời dải qua luôn."
+    },
+    {
+     "text": "Lúc mở lại, đơn mười sáu nằm phía trên dải, mà bếp thì chỉ nhìn từ dải trở xuống."
+    },
+    {
+     "text": "Không phải nấu trễ đâu."
+    },
+    {
+     "text": "Là không ai nấu nó nữa."
+    },
+    {
+     "text": "Trong sổ, dòng mười sáu vẫn còn đó, rõ từng chữ."
+    },
+    {
+     "text": "Nếu bác không lên tiếng thì cũng chẳng ai biết."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "tell_before_cooking",
+    "refs": [],
+    "short_title": "Báo trước khi nấu",
+    "cover": 0.785
+   },
+   "direction": "Phát lại lượt thật. Mỗi thẻ được đóng dấu \"xong\" trước khi lên chảo. Đèn tắt ở thẻ 16. Mở lại, tay Khoa chỉ thẻ 17. Ô 16 trống."
+  },
+  {
+   "id": "tha-du-tha-thieu",
+   "type": "explain",
+   "duration": 48,
+   "title": [
+    "Thà dư hay thà thiếu?"
+   ],
+   "takeaway": "Thà dư hay thà thiếu?",
+   "beats": [
+    {
+     "text": "Tối đó trong quán có cãi nhau."
+    },
+    {
+     "text": "Chị quản lý bảo: một bữa mưa mà đổ năm phần ăn, tháng này chị báo cáo làm sao?"
+    },
+    {
+     "text": "Khoa thì nhìn ra cái bàn sát cửa: nhưng mà chị ơi, bác ấy đợi gần cả tiếng."
+    },
+    {
+     "text": "Cả hai đều đúng."
+    },
+    {
+     "text": "Kẹt một nỗi, Kafka không phân xử giùm được."
+    },
+    {
+     "text": "Đơn nào chín, đơn nào chưa, nó không thấy."
+    },
+    {
+     "text": "Nó chỉ giữ một con số, do bếp gửi tới."
+    },
+    {
+     "text": "Nấu xong mới báo, xui thì nấu lại."
+    },
+    {
+     "text": "Báo xong mới nấu, xui thì mất luôn."
+    },
+    {
+     "text": "Mà dư thì có người la lên liền, tô phở nằm sờ sờ ra đó."
+    },
+    {
+     "text": "Còn thiếu thì im ru."
+    },
+    {
+     "text": "Nên bạn phải tự hỏi mình chịu được chuyện nào."
+    },
+    {
+     "text": "Tô phở dư còn đem mời anh bảo vệ được, chứ người khách bị bỏ quên thì có khi không bao giờ quay lại."
+    },
+    {
+     "text": "Còn nếu mỗi đơn là một lần trừ tiền trong thẻ của người ta, làm lại lần hai cũng to chuyện lắm."
+    },
+    {
+     "text": "Chị quản lý im một lúc rồi chịu. Thôi, thà dư."
+    },
+    {
+     "text": "Nhưng em làm sao cho nó dư ít ít thôi."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "extra_or_missing",
+    "refs": [],
+    "short_title": "Thà dư hay thà thiếu?",
+    "cover": 0.932
+   },
+   "direction": "Cái cân. Một bên tô phở dư, một bên cái bàn trống. Dải đánh dấu đứng giữa, chỉ cầm một con số."
+  },
+  {
+   "id": "bao-tung-don",
+   "type": "explain",
+   "duration": 45,
+   "title": [
+    "Xong đơn nào báo đơn đó"
+   ],
+   "takeaway": "Xong đơn nào báo đơn đó",
+   "beats": [
+    {
+     "text": "Dư năm phần là do bếp gom cả mẻ mới báo."
+    },
+    {
+     "text": "Vậy thì nấu xong đơn nào, báo luôn đơn đó."
+    },
+    {
+     "text": "Mình cho cúp điện lần nữa, cũng ngay đơn mười sáu."
+    },
+    {
+     "text": "Lần này dải đi sát bên tay Khoa, đang nằm sau đơn mười lăm."
+    },
+    {
+     "text": "Mở lên, cậu nấu lại đơn mười sáu từ đầu, vì hồi nãy mới làm dở."
+    },
+    {
+     "text": "Buổi đó không khách nào nhận hai phần, cũng không ai bị sót."
+    },
+    {
+     "text": "Chị quản lý vui."
+    },
+    {
+     "text": "Khoa thì hỏi một câu làm bạn khựng lại: lỡ em vừa bưng món ra, chưa kịp báo mà cúp điện thì sao anh?"
+    },
+    {
+     "text": "Thì vẫn có một tô nấu lại."
+    },
+    {
+     "text": "Kẽ hở đó hẹp thôi, nhưng nó có thật."
+    },
+    {
+     "text": "Buổi này điện không tắt trúng vào đó."
+    },
+    {
+     "text": "Còn sếp thì ngại chuyện khác: mỗi đơn một lần chạy đi báo, ngày lễ khách đông thì sao?"
+    },
+    {
+     "text": "Tốn bao nhiêu, mình chưa đo."
+    },
+    {
+     "text": "Nhưng sếp đã ngại thì bạn trả bếp về kiểu cũ, xong mẻ mới báo."
+    },
+    {
+     "text": "Rồi sếp nghĩ ra một chiêu cho nhanh: tuyển thêm người phụ."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "one_by_one",
+    "refs": [],
+    "short_title": "Xong đơn nào báo đơn đó",
+    "cover": 0.24
+   },
+   "direction": "Phát lại lượt thật. Dải bám sát tay Khoa, từng thẻ một. Đèn tắt ở 16, mở lại đúng 16. Hai mươi lăm ô đều có đúng một dấu."
+  },
+  {
+   "id": "nguoi-phu",
+   "type": "explain",
+   "duration": 50,
+   "title": [
+    "Đưa cho người phụ"
+   ],
+   "takeaway": "Đưa cho người phụ",
+   "beats": [
+    {
+     "text": "Cách làm mới thế này."
+    },
+    {
+     "text": "Khoa chỉ đứng lật sổ, thấy đơn thì đưa cho người phụ đứng sau lưng, rồi quay lại lật tiếp."
+    },
+    {
+     "text": "Trong code, đó là hàm nhận đơn giao việc cho một luồng khác rồi trả về ngay."
+    },
+    {
+     "text": "Mình thử với một trăm đơn."
+    },
+    {
+     "text": "Khoa đưa hết chồng đơn trong chớp mắt."
+    },
+    {
+     "text": "Nhìn từ ngoài vào thì mê lắm, đơn vừa tới đã nhận xong."
+    },
+    {
+     "text": "Có điều người phụ cũng chỉ có hai tay."
+    },
+    {
+     "text": "Anh mới nấu tới đơn thứ hai thì dải đánh dấu đã nằm sau đơn một trăm rồi."
+    },
+    {
+     "text": "Anh nấu tới đơn bảy mươi sáu thì cúp điện."
+    },
+    {
+     "text": "Có điện lại, bếp mở lên, nhìn dải, rồi nấu luôn từ đơn một trăm lẻ một, là đơn khách vừa gửi."
+    },
+    {
+     "text": "Còn hai mươi lăm đơn cuối của chồng cũ, tính luôn cái đơn đang dở, không ai nấu nữa."
+    },
+    {
+     "text": "Vậy là hai mươi lăm người khách ngồi đợi y như bác xe ôm."
+    },
+    {
+     "text": "Mà mở log ra tìm, không có lấy một dòng lỗi."
+    },
+    {
+     "text": "Khoa thề là em đâu có báo xong."
+    },
+    {
+     "text": "Em chỉ nói em nhận rồi thôi mà."
+    },
+    {
+     "text": "Vậy ai là người nói câu: xong rồi?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "the_helper",
+    "refs": [],
+    "short_title": "Đưa cho người phụ",
+    "cover": 0.682
+   },
+   "direction": "Phát lại lượt thật. 100 thẻ trao tay ào ào, dải chạy vọt xuống cuối. Người phụ mới cầm thẻ thứ hai. Đèn tắt ở 76, hai mươi lăm ô tối."
+  },
+  {
+   "id": "tra-ve-la-xong",
+   "type": "explain",
+   "duration": 33,
+   "title": [
+    "Trả về là xong"
+   ],
+   "takeaway": "Trả về là xong",
+   "beats": [
+    {
+     "text": "Là bạn đó. Bạn nói mà không biết mình đã nói."
+    },
+    {
+     "text": "Với Spring, khi cái hàm nhận đơn chạy tới dòng cuối rồi trả về êm xuôi, thì tức là đơn đó xong."
+    },
+    {
+     "text": "Nó đâu biết trong hàm bạn chỉ mới nhờ người khác làm giùm."
+    },
+    {
+     "text": "Khoa nói em nhận rồi, mà tới tai Kafka thì thành khách có món rồi."
+    },
+    {
+     "text": "Muốn giao việc cho người khác cũng được, nhưng phải đợi người ta nấu xong, rồi hàm mới được trả về."
+    },
+    {
+     "text": "Bạn sửa lại như vậy, còn chị quản lý thì đi xin lỗi từng bàn."
+    },
+    {
+     "text": "Anh đồng nghiệp ngồi cạnh thấy bạn vật vã cả tuần với chuyện ai báo, báo lúc nào, thì tội nghiệp."
+    },
+    {
+     "text": "Sao em không để Kafka nó tự lưu cho khỏe?"
+    },
+    {
+     "text": "Có sẵn cái công tắc mà."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "return_means_done",
+    "refs": [],
+    "short_title": "Trả về là xong",
+    "cover": 0.436
+   },
+   "direction": "Khoa đưa thẻ ra sau lưng, tay kia vô tình gạt cái chuông \"xong\". Dải nghe chuông thì chạy. Lần sau, người phụ đặt tô lên quầy rồi Khoa mới gạt chuông."
+  },
+  {
+   "id": "tu-luu",
+   "type": "explain",
+   "duration": 45,
+   "title": [
+    "Tự lưu cho khỏe"
+   ],
+   "takeaway": "Tự lưu cho khỏe",
+   "beats": [
+    {
+     "text": "Cái công tắc đó là enable auto commit, cái dòng bài trước mình thấy tự nhiên bị tắt, mà trong quán chẳng ai đụng tới."
+    },
+    {
+     "text": "Bật nó lên, cứ khoảng năm giây, lúc bếp quay lại lật sổ, thư viện Kafka lưu giùm một lần."
+    },
+    {
+     "text": "Hôm sau thợ điện tới sửa dây."
+    },
+    {
+     "text": "Lần này có báo trước, nên quán tắt bếp đàng hoàng."
+    },
+    {
+     "text": "Khoa nấu nốt mẻ đang cầm, tới đơn tám mươi, lau tay rồi mới nghỉ."
+    },
+    {
+     "text": "Còn gì êm hơn nữa."
+    },
+    {
+     "text": "Thợ về, bếp mở lên, và nấu lại ba mươi đơn."
+    },
+    {
+     "text": "Lần lưu gần nhất là ở đơn năm mươi."
+    },
+    {
+     "text": "Còn lúc nghỉ, bản Spring mình dùng trả sổ lại cho Kafka xong rồi mới tới bước lưu."
+    },
+    {
+     "text": "Mà sổ trả rồi thì bếp hết quyền lưu."
+    },
+    {
+     "text": "Con số ba mươi là của riêng buổi này, bữa khác sẽ khác."
+    },
+    {
+     "text": "Nhưng lưu càng thưa thì càng dễ làm lại nhiều."
+    },
+    {
+     "text": "Chị quản lý bưng nguyên một mâm ra, đặt xuống trước mặt bạn."
+    },
+    {
+     "text": "Chị không nói gì."
+    },
+    {
+     "text": "Chị kéo ghế ngồi xuống, đòi xem cái file."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "autosave",
+    "refs": [],
+    "short_title": "Tự lưu cho khỏe",
+    "cover": 0.463
+   },
+   "direction": "Phát lại lượt thật. Đồng hồ gõ nhịp năm giây, dải nhảy tới 50 rồi đứng. Bếp nấu nốt tới 80, tắt êm. Mở lại, mâm ba mươi tô chạy ra."
+  },
+  {
+   "id": "doi-loi-dan",
+   "type": "explain",
+   "duration": 38,
+   "title": [
+    "Đây rồi, thủ phạm đây"
+   ],
+   "takeaway": "Đây rồi, thủ phạm đây",
+   "beats": [
+    {
+     "text": "Chị không biết lập trình, nhưng chị biết đọc."
+    },
+    {
+     "text": "Chị dò từng dòng rồi gõ ngón tay lên màn hình. Đây nè. Đọc từ đầu."
+    },
+    {
+     "text": "Em dặn nó đọc từ đầu, hèn chi nó cứ nấu lại hoài."
+    },
+    {
+     "text": "Dòng đó tên là auto offset reset."
+    },
+    {
+     "text": "Quán đang để earliest, nghĩa là đọc từ đơn cũ nhất còn trong sổ."
+    },
+    {
+     "text": "Nó còn một lựa chọn khác là latest, tức là chỉ lấy đơn mới, từ giờ trở đi."
+    },
+    {
+     "text": "Khoa đứng sau lưng, nói nhỏ xíu: mà bữa cúp điện, em nấu lại từ đơn mười một, có phải đơn số một đâu chị."
+    },
+    {
+     "text": "Không ai nghe cậu hết."
+    },
+    {
+     "text": "Bạn thì mệt rồi, mà chị quản lý vừa mất ba mươi phần ăn."
+    },
+    {
+     "text": "Bạn đổi earliest thành latest cho chị vui."
+    },
+    {
+     "text": "Sẵn tay, bạn gạt luôn cái công tắc tự lưu về như cũ."
+    },
+    {
+     "text": "Vậy là trong một buổi tối, bạn sửa hai chỗ."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "wrong_culprit",
+    "refs": [],
+    "short_title": "Đây rồi, thủ phạm đây",
+    "cover": 0.16
+   },
+   "direction": "Ngón tay chị quản lý chỉ vào tờ giấy ghi \"đọc từ đầu\". Tờ đó bị thay bằng tờ \"đơn mới thôi\". Bên cạnh, công tắc tự lưu lặng lẽ gạt xuống."
+  },
+  {
+   "id": "thu-roi-van-vay",
+   "type": "explain",
+   "duration": 44,
+   "title": [
+    "Thử rồi, êm lắm"
+   ],
+   "takeaway": "Thử rồi, êm lắm",
+   "beats": [
+    {
+     "text": "Mà bạn đâu có đổi ẩu."
+    },
+    {
+     "text": "Trước khi để luôn, bạn thử đàng hoàng."
+    },
+    {
+     "text": "Bạn cho bếp nấu mười đơn, tắt êm."
+    },
+    {
+     "text": "Trong lúc bếp tắt, khách đặt thêm mười đơn nữa."
+    },
+    {
+     "text": "Nếu lời dặn mới làm sót đơn thì sẽ lòi ra ngay chỗ này."
+    },
+    {
+     "text": "Bạn mở lên, bếp đọc từ đơn mười một, nấu đủ cả mười."
+    },
+    {
+     "text": "Đổi về lời dặn cũ, làm lại y vậy, cũng đủ mười."
+    },
+    {
+     "text": "Mình cũng chạy cặp này trên quán thu nhỏ, và hai bên giống nhau từng đơn một."
+    },
+    {
+     "text": "Đáng lẽ chỗ này phải thấy lạ."
+    },
+    {
+     "text": "Hai lời dặn ngược nhau hẳn, mà kết quả lại y chang."
+    },
+    {
+     "text": "Nhưng thấy chạy đúng thì mình mừng, chứ ai lại đi hỏi vì sao nó đúng."
+    },
+    {
+     "text": "Bạn để luôn latest."
+    },
+    {
+     "text": "Từ hôm sau, tắt mở bếp không còn dư phần nào, cả quán tin là nhờ đổi lời dặn."
+    },
+    {
+     "text": "Đêm nào cũng tắt, sáng nào cũng mở, gần một năm trời không sót đơn nào."
+    },
+    {
+     "text": "Rồi tới Tết, sếp cho cả quán nghỉ mười ngày."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "looks_the_same",
+    "refs": [],
+    "short_title": "Thử rồi, êm lắm",
+    "cover": 0.661
+   },
+   "direction": "Hai quán thu nhỏ song song, một tờ \"đọc từ đầu\", một tờ \"đơn mới thôi\". Cả hai mở lại đều chỉ vào thẻ 11, đều nấu đủ tới thẻ 20."
+  },
+  {
+   "id": "khai-truong",
+   "type": "explain",
+   "duration": 51,
+   "title": [
+    "Ngày khai trương"
+   ],
+   "takeaway": "Ngày khai trương",
+   "beats": [
+    {
+     "text": "Quán nghỉ, nhưng ứng dụng vẫn nhận đơn đặt trước cho ngày khai trương."
+    },
+    {
+     "text": "Mấy hôm cuối kỳ nghỉ có mười đơn vào sổ."
+    },
+    {
+     "text": "Trong đó có chú Thịnh."
+    },
+    {
+     "text": "Chú đặt cơm cho cả tổ thợ ăn bữa đầu đi làm lại, lấy hên đầu năm."
+    },
+    {
+     "text": "Lần trước chú đặt tiệc mà quán không hề có đơn, nên giờ chú kỹ lắm, đặt xong còn gọi hỏi bạn: vô sổ thật chưa con?"
+    },
+    {
+     "text": "Bạn mở sổ ra xem hẳn hoi, đọc cho chú nghe đúng số dòng."
+    },
+    {
+     "text": "Vô rồi chú, lần này chắc chắn."
+    },
+    {
+     "text": "Sáng khai trương, Khoa mở bếp."
+    },
+    {
+     "text": "Khách ghé ngang gọi món, món ra vèo vèo."
+    },
+    {
+     "text": "Ai cũng khen đầu năm quán làm ăn suôn sẻ."
+    },
+    {
+     "text": "Rồi chú Thịnh dắt tổ thợ tới, áo còn mới tinh."
+    },
+    {
+     "text": "Chị quản lý vào bếp hỏi phần của chú."
+    },
+    {
+     "text": "Khoa ngơ ngác: chú Thịnh nào chị?"
+    },
+    {
+     "text": "Từ sáng tới giờ em có thấy đơn nào của chú đâu."
+    },
+    {
+     "text": "Người vừa ghé thì có ăn."
+    },
+    {
+     "text": "Người đặt trước mấy ngày thì đứng nhìn."
+    },
+    {
+     "text": "Cả mười đơn đặt trước, bếp không hề hay biết."
+    },
+    {
+     "text": "Bạn mở sổ. Đơn của chú vẫn nằm đúng cái dòng bạn đã đọc qua điện thoại."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "reopening_day",
+    "refs": [],
+    "short_title": "Ngày khai trương",
+    "cover": 0.867
+   },
+   "direction": "Lịch Tết bay từng tờ. Quán treo đèn, bếp đỏ lửa. Chú Thịnh dắt tổ thợ vào. Bàn khách vãng lai có đồ ăn, bàn chú Thịnh trống."
+  },
+  {
+   "id": "dai-da-mat",
+   "type": "explain",
+   "duration": 52,
+   "title": [
+    "Dải đâu mất rồi?"
+   ],
+   "takeaway": "Dải đâu mất rồi?",
+   "beats": [
+    {
+     "text": "Không ai sửa phần mềm."
+    },
+    {
+     "text": "Không ai đụng tới cấu hình."
+    },
+    {
+     "text": "Bạn lục log, thấy hai dòng nằm lẫn trong đám dòng thường ngày."
+    },
+    {
+     "text": "Dòng đầu nói: không tìm thấy vị trí đã lưu."
+    },
+    {
+     "text": "Dòng sau nói: đặt lại vị trí, về cuối sổ."
+    },
+    {
+     "text": "Không tìm thấy? Cái dải đó đi theo bếp cả năm nay mà."
+    },
+    {
+     "text": "Thì ra dải đánh dấu cũng có hạn."
+    },
+    {
+     "text": "Một nhóm không còn ai chạy, Kafka giữ dải thêm bảy ngày, đó là mức mặc định, rồi dọn."
+    },
+    {
+     "text": "Quán nghỉ mười ngày."
+    },
+    {
+     "text": "Sáng khai trương, bếp tới xưng tên."
+    },
+    {
+     "text": "Cái tên dùng cả năm trời, mà Kafka cứ như gặp người lạ."
+    },
+    {
+     "text": "Người lạ thì đọc từ đâu?"
+    },
+    {
+     "text": "Tới lúc này nó mới giở lời dặn ra xem."
+    },
+    {
+     "text": "Trên đó ghi: đơn mới thôi."
+    },
+    {
+     "text": "Vậy là bếp bước thẳng xuống cuối sổ, đứng chờ khách mới."
+    },
+    {
+     "text": "Mười đơn đặt trước nằm ngay sau lưng."
+    },
+    {
+     "text": "Câu nói nhỏ xíu của Khoa hôm đó đúng."
+    },
+    {
+     "text": "Khi dải vẫn còn dùng được, bếp đâu có ngó tới lời dặn."
+    },
+    {
+     "text": "Cái công tắc tự lưu mới là thứ bạn sửa trúng."
+    },
+    {
+     "text": "Còn dòng kia nằm im gần một năm, đợi đúng một kỳ nghỉ đủ dài."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "missing_marker",
+    "refs": [],
+    "short_title": "Dải đâu mất rồi?",
+    "cover": 0.796
+   },
+   "direction": "Bạn soi quyển sổ: dải mới nằm dưới mười đơn đặt trước, chỗ dải cũ sau đơn 10 trống trơn. Lùi lịch: từng ngày một, dải nhạt dần, tới ngày thứ bảy thì tan. Tờ \"đơn mới thôi\" sáng lên."
+  },
+  {
+   "id": "nghi-ngan-nghi-dai",
+   "type": "explain",
+   "duration": 49,
+   "title": [
+    "Nếu đừng đổi thì sao?"
+   ],
+   "takeaway": "Nếu đừng đổi thì sao?",
+   "beats": [
+    {
+     "text": "Vậy nếu hôm đó bạn để nguyên câu đọc từ đầu, chú Thịnh có cơm không?"
+    },
+    {
+     "text": "Mình dựng lại kỳ nghỉ đó để xem."
+    },
+    {
+     "text": "Đợi bảy ngày thì lâu quá, mình rút hạn giữ dải xuống còn một phút."
+    },
+    {
+     "text": "Bạn muốn thử theo thì hướng dẫn ở phần mô tả."
+    },
+    {
+     "text": "Còn lại giữ nguyên: mười đơn đã nấu, mười đơn gửi tới trong lúc nghỉ."
+    },
+    {
+     "text": "Với lời dặn đơn mới thôi, bếp đọc từ đơn hai mươi mốt, bỏ quên đủ mười đơn."
+    },
+    {
+     "text": "Với lời dặn đọc từ đầu, bếp quay về tận đơn số một, nấu lại mười đơn cũ, rồi nấu đủ mười đơn đặt trước."
+    },
+    {
+     "text": "Có mười phần dư, nhưng chú Thịnh có cơm."
+    },
+    {
+     "text": "Còn một trường hợp nữa bếp cũng giở lời dặn ra: dải vẫn còn, mà cái dòng nó chỉ tới đã bị dọn khỏi sổ."
+    },
+    {
+     "text": "Lúc đó, câu đơn mới thôi cũng làm nó nhảy thẳng xuống cuối."
+    },
+    {
+     "text": "Chị quản lý nhìn hai kết quả, một bên dư mười phần, một bên mười khách ngồi đợi."
+    },
+    {
+     "text": "Lại là câu hỏi hồi mùa mưa."
+    },
+    {
+     "text": "Hôm đó cả quán đã chọn thà dư, rồi vô tình chọn ngược lại, ở một dòng tưởng chẳng ăn nhằm gì."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "short_or_long_break",
+    "refs": [],
+    "short_title": "Nếu đừng đổi thì sao?",
+    "cover": 0.532
+   },
+   "direction": "Phát lại lượt thật, bốn quán nhỏ. Nghỉ ngắn: hai quán cùng chỉ thẻ 11. Nghỉ dài: một quán nhảy tới thẻ 21, một quán quay về thẻ 1."
+  },
+  {
+   "id": "thuc-don-moi",
+   "type": "explain",
+   "duration": 62,
+   "title": [
+    "Lần này chị chọn"
+   ],
+   "takeaway": "Lần này chị chọn",
+   "beats": [
+    {
+     "text": "Trước hết phải lo cho người đang đói."
+    },
+    {
+     "text": "Bạn in mười đơn ra giấy, Khoa nấu tay từng phần."
+    },
+    {
+     "text": "Chị quản lý bưng cơm ra cho tổ thợ, xin lỗi chú Thịnh."
+    },
+    {
+     "text": "Chú xua tay: có ăn là được rồi con."
+    },
+    {
+     "text": "Mà con nói vô sổ rồi mà?"
+    },
+    {
+     "text": "Dạ, vô sổ thật."
+    },
+    {
+     "text": "Có trong sổ với có người nấu, hóa ra là hai chuyện."
+    },
+    {
+     "text": "Chị quản lý quay vào, nói với bạn: đổi lại đi em."
+    },
+    {
+     "text": "Đồ ăn dư thì chị xót, chứ để người ta ngồi đợi, chị chịu không nổi."
+    },
+    {
+     "text": "Bạn đổi về lại earliest."
+    },
+    {
+     "text": "Nhưng nó chưa phải phép màu."
+    },
+    {
+     "text": "Lỡ mất dải nữa, bếp sẽ nấu lại hết những đơn cũ còn trong sổ, còn đơn nào đã bị dọn khỏi sổ thì chịu."
+    },
+    {
+     "text": "Nên trước kỳ nghỉ dài, bạn ghi ra giấy dải đang nằm ở dòng nào."
+    },
+    {
+     "text": "Mở cửa lại, hỏi Kafka xem dải còn không đã."
+    },
+    {
+     "text": "Mất rồi thì kéo dải về đúng dòng đã ghi, xong mới cho bếp vào."
+    },
+    {
+     "text": "Khoa hỏi có cách nào để nó đừng tự đoán không. Có, dặn none."
+    },
+    {
+     "text": "Mình thử với một cái tên chưa có dải, bếp không chịu mở, báo lỗi đỏ lòm."
+    },
+    {
+     "text": "Hơi ồn, nhưng ít ra nó chịu hỏi mình."
+    },
+    {
+     "text": "Chị quản lý gật gù, thà nó la lên."
+    },
+    {
+     "text": "Nhưng thôi, quán mình cứ để đọc từ đầu đã."
+    },
+    {
+     "text": "Chị vừa dứt câu thì đèn trong quán chớp một cái, tắt rồi sáng lại liền."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "she_chooses",
+    "refs": [],
+    "short_title": "Lần này chị chọn",
+    "cover": 0.28
+   },
+   "direction": "Mười tờ giấy nấu tay lên bếp, tổ thợ ăn cơm. Tờ \"đọc từ đầu\" dán lại. Cạnh cửa bếp treo mảnh giấy: dải đang ở dòng mấy."
+  },
+  {
+   "id": "bon-muoi-bon-giay",
+   "type": "explain",
+   "duration": 54,
+   "title": [
+    "Bốn mươi bốn giây"
+   ],
+   "takeaway": "Bốn mươi bốn giây",
+   "beats": [
+    {
+     "text": "Chỉ chớp một cái thôi, mà cái bếp đang nấu cũng đủ tắt ngang."
+    },
+    {
+     "text": "Lần này không ai hốt hoảng."
+    },
+    {
+     "text": "Khoa còn đọc vanh vách: đang dở mẻ, chưa báo, nên mở lên em nấu lại từ đầu mẻ."
+    },
+    {
+     "text": "Dư vài phần, chị đừng la em nghe."
+    },
+    {
+     "text": "Chị quản lý phì cười."
+    },
+    {
+     "text": "Khoa bật bếp lên liền tay."
+    },
+    {
+     "text": "Đơn đang nằm chờ trong sổ."
+    },
+    {
+     "text": "Cả quán chỉ có mình cậu đứng bếp, không ai giành."
+    },
+    {
+     "text": "Vậy mà Kafka không giao sổ. Mười giây. Hai mươi giây."
+    },
+    {
+     "text": "Khách bắt đầu ngoái đầu nhìn vào."
+    },
+    {
+     "text": "Khoa đứng đó, hai tay từ từ khoanh lại, y như hôm mới vào làm."
+    },
+    {
+     "text": "Mấy lần thử trước, mình có rút ngắn chỗ chờ này."
+    },
+    {
+     "text": "Giờ để nguyên theo mặc định, cắt điện rồi bật lại liền, thì phải hơn bốn mươi bốn giây bếp mới được giao sổ."
+    },
+    {
+     "text": "Còn mấy lần tắt bếp đàng hoàng, mở lại chừng một giây là có sổ."
+    },
+    {
+     "text": "Bốn mươi bốn giây."
+    },
+    {
+     "text": "Nó đang đợi ai vậy anh?"
+    },
+    {
+     "text": "Trong bếp có mình em chứ mấy."
+    },
+    {
+     "text": "Rồi Khoa hỏi thêm một câu còn khó hơn: nếu lâu vậy nó mới biết một người đã đi, thì lỡ em còn đứng đây, mà nấu một món lâu quá, nó có tưởng em đi luôn rồi không?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "forty_four_seconds",
+    "refs": [],
+    "short_title": "Bốn mươi bốn giây",
+    "cover": 0.607
+   },
+   "direction": "Đèn sáng lại, Khoa đứng sẵn, sổ khép trên quầy với các thẻ đơn chờ. Đồng hồ chạy tới 44. Bên cạnh Khoa có một chỗ đứng trống mờ mờ."
+  }
+ ]
+}

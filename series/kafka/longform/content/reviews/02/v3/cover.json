@@ -1,0 +1,18 @@
+{
+ "hai-suat-luong": 0.6556,
+ "mot-bep": 0.625,
+ "ba-bep": 0.8267,
+ "moi-bep-mot-ten": 0.7,
+ "mot-dai-danh-dau": 0.5267,
+ "chia-ba-quyen": 0.5308,
+ "buoi-ba": 0.4,
+ "chia-khong-deu": 0.32,
+ "bep-thu-tu": 0.32,
+ "mat-don": 0.3692,
+ "dong-muoi-lam": 0.74,
+ "dia-chi": 0.6125,
+ "mot-dong": 0.7,
+ "sau-truoc-bon": 0.4958,
+ "huy-truoc-dat": 0.6844,
+ "tra-loi-sep": 0.8308
+}

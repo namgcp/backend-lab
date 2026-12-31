@@ -1,0 +1,2 @@
+# Tệp ghi 10. Buổi này máy chủ còn một biến môi trường cũ: SPRING_KAFKA_CONSUMER_MAXPOLLRECORDS=500
+spring.kafka.consumer.max-poll-records: 10
