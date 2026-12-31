@@ -1,0 +1,38 @@
+# group.protocol và partition.assignment.strategy cố ý không đặt, để lab ghi lại giá trị client tự dùng.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+    consumer:
+      group-id: ${LAB_GROUP:chua-dat-ten}
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        allow.auto.create.topics: false
+    listener:
+      ack-mode: record
+lab:
+  role: ${LAB_ROLE:demo}
+  topic: ${LAB_TOPIC:-}
+  work-ms: ${LAB_WORK_MS:50}
+  # Riêng cho ứng dụng tích điểm
+  version: ${LAB_VERSION:dung}
+  ledger: ${LAB_LEDGER:chinh}
+  sms: ${LAB_SMS:false}
+  from-ms: ${LAB_FROM_MS:-1}
+  # Riêng cho khách
+  first: ${LAB_FIRST:1}
+  last: ${LAB_LAST:1}
+  gap-ms: ${LAB_GAP_MS:0}
+  days: ${LAB_DAYS:0}
+logging:
+  level:
+    root: WARN

@@ -1,0 +1,2 @@
+spring.kafka.consumer.properties:
+  max.poll.interval.ms: 30000

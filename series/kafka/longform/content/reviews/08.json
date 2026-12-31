@@ -1,0 +1,101 @@
+{
+  "episode": 8,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "08/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Khoa vừa buông tay khỏi tô thì đèn tắt, khách có hai tô",
+        "B": "Cô Duyên ngồi trước bàn trống, vở ghi đã bưng",
+        "C": "Sếp dồn người qua bên trăm đơn, người đợi lâu nhất ngồi bên ba đơn"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "B",
+        "nguoi_luot": "A",
+        "bien_tap": "A"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8.5,
+          "ky_su": 7.5,
+          "nguoi_luot": 8.5,
+          "bien_tap": 8.5
+        },
+        "B": {
+          "nguoi_moi": 8,
+          "ky_su": 8.5,
+          "nguoi_luot": 8,
+          "bien_tap": 8
+        },
+        "C": {
+          "nguoi_moi": 7,
+          "ky_su": 7,
+          "nguoi_luot": 7.5,
+          "bien_tap": 7
+        }
+      },
+      "selected": "A",
+      "must_fix": [
+        "Khe hẹp chỉ đúng khi báo từng đơn; quán báo cả mẻ thì hở suốt mẻ (lỗi của đề bài)",
+        "Cảnh 1 lộ trước người khách nhịn đói",
+        "Cảnh 8 nói hết khúc giữa rồi lại thử hai chỗ hiểm",
+        "Cảnh 11 thiếu lý do trà đá phải đợi, dễ hiểu là nên bỏ lag",
+        "Cảnh 12–14 cùng một khuôn",
+        "Cảnh 16 khách đứng ngay cửa mà vẫn loay hoay đặt món"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "08/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 8.5,
+        "nguoi_luot": 8,
+        "bien_tap": 8
+      },
+      "must_fix": [
+        "Cảnh 4 nói chạy lại y cảnh cũ, thật ra bếp chết sau khi đã ghi",
+        "Cảnh 8: khách lấy tô đi thì ô trống lại, và chưa nói cái kệ là gì trong phần mềm",
+        "Cảnh 1 lộ trước tờ giấy sẽ hỏng",
+        "Đầu cảnh 9 thiếu lý do để nghe tiếp",
+        "Gỡ tờ giấy hai lần; “cái dải” ở cảnh 3 xuất hiện đột ngột"
+      ]
+    },
+    {
+      "round": 3,
+      "reviewed": "08/v2/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Hình cảnh 2 vẽ báo trước cả lúc cầm đơn, trái với source và buổi truoc-cam-don",
+        "Các số ở cảnh 11–14 thiếu chữ giây",
+        "Hình cảnh 9 “phần sức còn dư” không tự hiểu được",
+        "“về số không” dễ nghe thành phủ định (cảnh 10, 11)",
+        "Lời “cùng lúc”, “bằng đúng” chắc hơn số trên hình (cảnh 12–14)",
+        "Cảnh 16: vì sao Khoa không nấu luôn cho cô bé",
+        "Hình cảnh 8: chị khách đứng trên nóc kệ"
+      ]
+    },
+    {
+      "round": 4,
+      "reviewed": "08/v3/FINAL.md",
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.5,
+        "bien_tap": 9.2
+      },
+      "must_fix": [],
+      "notes": "Sau vòng này áp ba câu do kỹ sư và biên tập đề nghị (cảnh 8, 9, 15) và đổi nhãn 10,6 giây ở cảnh 12 thành ~11 giây cho khớp. Người chấm chỉ xem khung tĩnh, chưa nghe giọng.",
+      "script_sha": "fa470b10a567b561d0225eeb8f448764c97c09f9cb97d0659d5f97aa5e95d230"
+    }
+  ]
+}

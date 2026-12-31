@@ -1,0 +1,18 @@
+{
+  "title": "Khách hủy rồi, sao bếp vẫn nấu? Chọn key để Kafka giữ đúng thứ tự | Kafka 03",
+  "description": "Khách đã bấm hủy, máy báo thành công, mà bếp vẫn bưng ra một bàn đồ ăn. Hai dòng của cùng một đơn đi vào hai partition khác nhau, và không ai hứa dòng nào tới trước.\n\nTự chạy lại thí nghiệm trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make keys\nMất khoảng ba phút, lần đầu lâu hơn vì phải tải thư viện.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker trên một máy. Khoảng cách giữa các dòng và tốc độ nấu do mình đặt cho dễ thấy. Chuyện ở quán cơm là tình huống dựng để kể.\nNên xem trước: Kafka 01 và 02.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình",
+    "kafka key",
+    "kafka partition"
+  ],
+  "lab": "labs/03-which-key",
+  "chapters": true
+}

@@ -1,0 +1,4 @@
+spring.kafka:
+  listener.ack-mode: record
+  consumer.properties:
+    max.poll.interval.ms: 10000

@@ -1,0 +1,18 @@
+{
+  "title": "Hai bếp giỏi, một nồi bò kho nấu mãi không xong: Kafka rebalance | Kafka 07",
+  "description": "Khách gọi một nồi bò kho và nhận tới nồi thứ tư. Không bếp nào làm biếng cả. Kafka chỉ tưởng người đang nấu đã bỏ đi, nên đưa quyển cho người khác.\n\nTự chạy lại thí nghiệm trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make rebalance\nMất khoảng năm phút, lần đầu lâu hơn vì phải tải thư viện.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker trên một máy. Các mốc thời gian được rút ngắn cho dễ thấy. Chuyện ở quán cơm là tình huống dựng để kể.\nNên xem trước: Kafka 04 tới 06.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình",
+    "kafka rebalance",
+    "max.poll.interval.ms"
+  ],
+  "lab": "labs/07-who-holds-the-book",
+  "chapters": true
+}

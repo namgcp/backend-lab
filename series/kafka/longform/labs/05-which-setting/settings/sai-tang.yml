@@ -1,0 +1,2 @@
+# Nhầm tầng: listener không có mục này. Spring Boot bỏ qua.
+spring.kafka.listener.max-poll-records: 10

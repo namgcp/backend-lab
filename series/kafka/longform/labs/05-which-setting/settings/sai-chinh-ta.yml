@@ -1,0 +1,3 @@
+# Đúng tầng, thiếu chữ s ở cuối.
+spring.kafka.consumer.properties:
+  max.poll.record: 10

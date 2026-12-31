@@ -1,0 +1,9 @@
+# Phần chung của mọi ứng dụng trong bài. Mỗi buổi chạy cộng thêm một tệp trong settings/.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:39092}
+    consumer:
+      auto-offset-reset: earliest

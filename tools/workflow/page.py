@@ -3,10 +3,13 @@
 Một trang duy nhất chứa toàn bộ series theo thứ tự học. Trang nằm ở review/ (không đưa vào git).
 Lệnh in các file đã đổi từ lần đăng trước; đăng xong chạy lại với --published để ghi nhớ.
 """
+import base64
 import hashlib
+import io
 import json
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 from html import escape as e
@@ -180,6 +183,33 @@ def has_current_video(ep):
     return bool(ep.get("video_sha")) and ep.get("video_status") != "awaiting_content_approval"
 
 
+def light(movie, limit=32_000_000):
+    """Trang chỉ nhận tệp dưới 32 MiB: video nặng hơn thì trang dùng bản nén nhẹ, bản gốc giữ nguyên."""
+    if movie.stat().st_size < limit:
+        return movie
+    copy = movie.with_name("page.mp4")
+    if not copy.is_file() or copy.stat().st_mtime < movie.stat().st_mtime:
+        sys.path.insert(0, str(flow.REPO / "tools/longform"))
+        import produce
+        for crf in ("24", "26", "28"):  # Nén vừa đủ nhẹ, không nén quá tay.
+            subprocess.run([produce.FF, "-v", "error", "-y", "-i", str(movie), "-c:v", "libx264", "-preset", "fast", "-crf", crf,
+                            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(copy)], check=True)
+            if copy.stat().st_size < limit:
+                break
+    if copy.stat().st_size >= limit:
+        raise ValueError(f"{copy} vẫn nặng quá mức trang cho phép")
+    return copy
+
+
+def draft_video(folder):
+    """Video nháp dựng thẳng bằng make.py, đúng kịch bản đang có; chưa qua cửa duyệt nào."""
+    out, files = folder / "artifacts", [folder / "story.json", folder / "evidence.json"]
+    if not all(p.is_file() for p in (out / "video.mp4", out / "validation.json", out / "timeline.json", *files)):
+        return False
+    checked = json.loads((out / "validation.json").read_text())
+    return checked.get("passed") and checked.get("story_evidence_sha256") == hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest()
+
+
 def longform_content(n):
     found = list((flow.production_root() / "videos").glob(f"{n:02}-*/story.json"))
     if not found:
@@ -191,33 +221,50 @@ def longform_content(n):
     plan = flow.load()
     episode = plan['episodes'][n-1]
     movie = ""
-    if has_current_video(episode) and (artifacts/'video.mp4').is_file():
+    official = has_current_video(episode) and (artifacts/'video.mp4').is_file()
+    if official or draft_video(story_path.parent):
         movie_name = f'long-{n:02}.mp4'
-        shutil.copy(artifacts/'video.mp4', OUT/movie_name)
+        shutil.copy(light(artifacts/'video.mp4'), OUT/movie_name)
         shutil.copy(artifacts/'subtitles.vi.srt', OUT/f'long-{n:02}.vi.srt')
         validation = json.loads((artifacts/'validation.json').read_text())
         duration = round(validation['duration'])
         actual = json.loads((artifacts/'timeline.json').read_text())
-        chapter_links = ''.join(f'<li><a href="#video-review" onclick="var v=document.getElementById(\'longform-video-{n}\');v.currentTime={s["start"]:.3f};v.play();return false">{int(s["start"])//60:02}:{int(s["start"])%60:02} · {e(s["visual"]["short_title"])}</a></li>' for s in actual['scenes'])
+        chapter_links = ''.join(f'<li><a href="#video-{n:02}" onclick="var v=document.getElementById(\'longform-video-{n}\');v.currentTime={s["start"]:.3f};v.play();return false">{int(s["start"])//60:02}:{int(s["start"])%60:02} · {e(s["visual"]["short_title"])}</a></li>' for s in actual['scenes'])
         warnings = ''.join(f'<li>{int(c["at"])//60:02}:{int(c["at"])%60:02} · {e(c["text"])}</li>' for c in validation.get('listen_again', []))
         warning_html = f'<details><summary>Cần nghe kỹ {len(validation["listen_again"])} câu máy nhận dạng chưa rõ</summary><ul>{warnings}</ul></details>' if warnings else ''
-        movie = f'''<section id="video-review"><h3>Video thử · bản {episode['video_version']}</h3>
-<video id="longform-video-{n}" controls playsinline preload="metadata" poster="long-{n:02}-01.jpg" src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
+        online = episode.get('youtube', {}) if official else {}
+        if online.get('url'):
+            hidden = '' if online.get('privacy') == 'public' else ' (riêng tư, chỉ bạn xem được)'
+            note = f'<a href="{e(online["url"])}">Xem trên YouTube</a>{hidden}. Góp ý theo mốc phút:giây.'
+        elif not official:
+            note = 'Video nháp, làm trước khi bạn duyệt nội dung. Góp ý được cả lời lẫn hình, theo mốc phút:giây.'
+        elif episode.get('video_status') == 'approved':
+            note = 'Đã duyệt, chờ đăng YouTube.'
+        else:
+            note = 'Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.'
+        movie = f'''<section id="video-{n:02}"><h3>Bài {n:02} · {'Video bản ' + str(episode['video_version']) if official else 'Video nháp'}</h3>
+<video id="longform-video-{n}" controls playsinline preload="{'metadata' if n <= 2 else 'none'}" {f'poster="long-{n:02}-01.jpg" ' if n <= 2 else ''}src="{movie_name}" width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#06161f"></video>
 <p>{duration//60:02}:{duration%60:02} · 1920 × 1080 · Giọng Hải Đăng</p>
 <p><a href="{movie_name}" download>Tải MP4</a> · <a href="long-{n:02}.vi.srt" download>Phụ đề rời (tùy chọn)</a></p>
-<p>Xem thử nhịp kể, chuyển động và giọng đọc; góp ý theo mốc phút:giây. Video đang chờ bạn duyệt.</p><details><summary>Chuyển tới từng phần</summary><ol>{chapter_links}</ol></details>{warning_html}</section>'''
+<p>{note}</p><details><summary>Chuyển tới từng phần</summary><ol>{chapter_links}</ol></details>{warning_html}</section>'''
     sections = []
     for i, scene in enumerate(story["scenes"], 1):
         source = story_path.parent / "artifacts" / "preview" / f"{i:02}-{scene['id']}.png"
         picture = ""
         if source.is_file():
             name = f"long-{n:02}-{i:02}.jpg"
-            Image.open(source).convert("RGB").resize((960, 540)).save(OUT / name, quality=85)
+            small = Image.open(source).convert("RGB").resize((960, 540))
+            if n > 2:  # Nhiều bài nháp cùng lúc: nhúng ảnh vào trang thay vì mỗi bài 64 tệp rời.
+                data = io.BytesIO()
+                small.save(data, "JPEG", quality=78, optimize=True)
+                name = "data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode()
+            else:
+                small.save(OUT / name, quality=85)
             picture = f'<img src="{name}" width="960" height="540" loading="lazy" alt="Khung hình thử cảnh {i}" style="width:100%;height:auto;border-radius:10px">'
         phases = []
         for phase in range(1,4):
             phase_source = source.with_name(f"{i:02}-{scene['id']}-phase-{phase}.png")
-            if phase_source.is_file():
+            if n <= 2 and phase_source.is_file():
                 phase_name = f"long-{n:02}-{i:02}-phase-{phase}.jpg"
                 Image.open(phase_source).convert("RGB").resize((640,360)).save(OUT/phase_name,quality=85)
                 phases.append(f'<figure style="margin:0"><img src="{phase_name}" width="640" height="360" loading="lazy" alt="Nhịp hình {phase} của cảnh {i}" style="width:100%;height:auto;border-radius:8px"><figcaption>Nhịp {phase}</figcaption></figure>')
@@ -289,7 +336,7 @@ def longform_values(plan, proposal):
             content = longform_content(ep["number"]) if approved and current.get("content_status") != "changes_requested" and not focus else ""
             if approved and current.get("content_status") == "changes_requested":
                 content = '<section><h4>Đang sửa theo góp ý của bạn</h4><p>Bản trước đã được rút khỏi phần duyệt. Hướng mới tập trung chia sẻ và hướng dẫn bằng hình có diễn biến; source chỉ làm bằng chứng đi kèm. Bản mới sẽ hiện tại đây sau vòng chấm.</p></section>'
-            item_id = f"plan-{ep['number']:02}" if focus and ep['number']==active['number'] else f"tap-{ep['number']:02}"
+            item_id = f"plan-{ep['number']:02}" if focus and ep['number'] >= active['number'] else f"tap-{ep['number']:02}"
             road += f'''<details class="ep" id="{item_id}"{' open' if ep['number'] == 1 else ''}><summary><b>{ep['number']:02}</b><span>{e(ep['title'])}</span><i class="chip {'ask' if current and state(plan, current) == 'ask' else 'outline'}">{label}</i></summary><div class="body">{content}<dl class="plan">
 <div><dt>Mục tiêu sau bài</dt><dd>{e(ep['objective'])}</dd></div><div><dt>Thí nghiệm dự kiến</dt><dd>{e(ep['experiment'])}</dd></div><div><dt>Giới hạn cần kiểm chứng</dt><dd>{e(ep['limit'])}</dd></div><div><dt>Cần biết</dt><dd>{e(pre)}</dd></div><div><dt>Gộp các chủ đề cũ</dt><dd>{old}</dd></div></dl></div></details>'''
         road += "</section>"
@@ -319,9 +366,22 @@ def longform_values(plan, proposal):
         INTRO="Lộ trình mới gộp đủ 45 chủ đề cũ thành 24 bài thực hành, từ nền tảng đến vận hành. Mỗi bài khoảng 15 phút, có phần giải thích và thao tác để người xem tự làm theo. " + ("Lộ trình đã duyệt; nội dung chi tiết và video từng bài có cửa duyệt riêng." if approved else "Số bài, cách gộp và khung hình ngang là đề xuất để bạn duyệt."), ROAD=road)
     if focus:
         gallery = longform_content(active['number'])
-        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK='<a href="#tap-01">Đọc kịch bản</a>',LINKS='<a href="#tap-01">Kịch bản</a><a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section><details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
+        drafts = [ep for ep in plan["episodes"][active["number"]:] if ep["content_status"] != "changes_requested" and longform_content(ep["number"])]
+        more = "".join(f'<details class="band" id="tap-{ep["number"]:02}"><summary>Bài {ep["number"]:02} · {e(eps[ep["number"] - 1]["title"])} · bản nháp chưa duyệt</summary>{longform_content(ep["number"])}</details>' for ep in drafts)
+        menu = "".join(f'<a href="#tap-{ep["number"]:02}">Nháp bài {ep["number"]:02}</a>' for ep in drafts)
+        values.update(TITLE=f"Kafka {active['number']:02} · Bản v{active['content_version']}",SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video.",PAGE_CLASS="review-focus",FACTS="",LINK=f'<a href="#tap-{active["number"]:02}">Đọc kịch bản</a>',LINKS=f'<a href="#tap-{active["number"]:02}">Kịch bản</a>{menu}<a href="#plan-all">Lộ trình</a>',ROAD=f'<section class="band" id="tap-{active["number"]:02}">{gallery}</section>{more}<details class="band" id="plan-all"><summary>Lộ trình và tài liệu</summary>{road}</details>')
+        asking = state(plan, active) == "ask"
+        if asking:
+            values.update(TITLE=f"Kafka {active['number']:02} chờ bạn duyệt nội dung", SUB="Lời đọc nằm ngay dưới từng hình. Chưa có giọng hoặc video. Đọc xong nhắn “duyệt nội dung”, hoặc góp ý theo số cảnh.")
         if has_current_video(active):
-            values.update(TITLE=f"Kafka {active['number']:02} · Video thử v{active['video_version']}", SUB="Xem video và góp ý theo mốc phút:giây. Chờ bạn duyệt video.", LINK='<a href="#video-review">Xem video</a>', LINKS='<a href="#video-review">Video thử</a><a href="#plan-all">Lộ trình</a>')
+            values.update(TITLE=f"Kafka {active['number']:02} · Video thử v{active['video_version']}", SUB="Xem video và góp ý theo mốc phút:giây. Chờ bạn duyệt video.", LINK=f'<a href="#video-{active["number"]:02}">Xem video</a>', LINKS=f'<a href="#video-{active["number"]:02}">Video bài {active["number"]:02}</a>{menu}<a href="#plan-all">Lộ trình</a>')
+    waiting = next((ep for ep in plan["episodes"] if ep.get("video_status") == "approved" and ep.get("youtube", {}).get("url")), None) if approved else None
+    if waiting:
+        number, url = waiting["number"], e(waiting["youtube"]["url"])
+        if focus and (asking or has_current_video(active)):  # Bài đang chờ duyệt đứng đầu trang; video đã tải lên chỉ còn một đường dẫn.
+            values["LINK"] += f' · <a href="{url}">Video bài {number:02} (riêng tư)</a>'
+            return values
+        values.update(TITLE=f"Kafka {number:02} đã lên YouTube", SUB="Video đang riêng tư, chỉ bạn xem được. Xem hết rồi báo công khai, hoặc góp ý theo mốc phút:giây.", LINK=f'<a href="{url}">Xem trên YouTube</a>')
     return values
 
 

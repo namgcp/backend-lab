@@ -1,0 +1,18 @@
+{
+  "title": "File ghi 10, sao nó vẫn chạy 500? Cấu hình Kafka nào đang có hiệu lực | Kafka 05",
+  "description": "Bếp ngập đơn mà người mới vẫn đứng khoanh tay, dù file cấu hình đã ghi đủ. Cách tìm xem giá trị nào đang thật sự có hiệu lực, và nó tới từ đâu.\n\nTự chạy lại thí nghiệm trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make settings\nMất khoảng bốn phút, lần đầu lâu hơn vì phải tải thư viện.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker trên một máy. Giá trị mặc định là của đúng các phiên bản này. Chuyện ở quán cơm là tình huống dựng để kể.\nNên xem trước: Kafka 02 và 04.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình",
+    "kafka config",
+    "application.yml"
+  ],
+  "lab": "labs/05-which-setting",
+  "chapters": true
+}

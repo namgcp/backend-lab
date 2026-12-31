@@ -1,0 +1,2 @@
+spring.kafka.consumer.enable-auto-commit: true
+lab.style: giao-viec

@@ -1,0 +1,4 @@
+# Như trên, trả thời gian chờ bếp chết về mặc định của Kafka client.
+spring.kafka.consumer.properties:
+  session.timeout.ms: 45000
+  heartbeat.interval.ms: 3000

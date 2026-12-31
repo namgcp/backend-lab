@@ -1,0 +1,1150 @@
+{
+ "format": "longform-16:9",
+ "visual_style": "diner-v1",
+ "drawing": "which_setting",
+ "episode": "05",
+ "title": "File ghi 10, sao nó vẫn chạy 500? Tìm giá trị cấu hình Kafka đang có hiệu lực",
+ "candidate": "C",
+ "angle": "Khoa đứng khoanh tay cạnh bếp ngập đơn và bị tưởng là lười",
+ "revision": "v3",
+ "lab": "../../labs/05-which-setting",
+ "presentation": {
+  "show_source_code": false,
+  "max_screen_words": 18,
+  "screen_text": "Chỉ từ khóa, số đếm và tên vai trò",
+  "motion": "Hình bám từng câu; số liệu lấy từ lượt chạy thật"
+ },
+ "timing_note": "Thời lượng dự kiến tính từ số từ",
+ "selection": "A và C mỗi bản 2/4 phiếu, điểm trung bình bằng nhau. Chọn khung C vì kể xuôi thời gian, không lặp cách mở của bài 04, đúng kỹ thuật nhất; bữa tiệc mừng thọ của chú Thịnh lấy từ A, vài câu lấy từ B.",
+ "scenes": [
+  {
+   "id": "khoanh-tay",
+   "type": "explain",
+   "duration": 43,
+   "title": [
+    "Khoa đứng khoanh tay"
+   ],
+   "takeaway": "Khoa đứng khoanh tay",
+   "beats": [
+    {
+     "text": "Sếp mới mở thêm quán thứ hai."
+    },
+    {
+     "text": "Trưa thứ Bảy, bếp bên đó ngập đơn."
+    },
+    {
+     "text": "Bốn trăm đơn khách đặt trước dồn lại một chỗ, anh Sơn nấu một mình, không ngẩng nổi mặt lên."
+    },
+    {
+     "text": "Sếp thấy vậy thì gọi Khoa qua phụ."
+    },
+    {
+     "text": "Khoa là cậu bếp mới vào làm hồi giữa tuần, hiền, ít nói."
+    },
+    {
+     "text": "Cậu tới, rửa tay, đeo tạp dề, bước vào đứng cạnh anh Sơn."
+    },
+    {
+     "text": "Rồi cậu khoanh tay lại."
+    },
+    {
+     "text": "Chị quản lý đi ngang, nghĩ chắc cậu đang nhìn cho quen việc."
+    },
+    {
+     "text": "Lát sau chị quay lại, vẫn thấy khoanh tay."
+    },
+    {
+     "text": "Kế bên là anh Sơn, áo ướt hết lưng."
+    },
+    {
+     "text": "Tới lúc cậu nhúc nhích được thì bốn trăm đơn đã nấu xong."
+    },
+    {
+     "text": "Cả buổi, Khoa không nấu món nào."
+    },
+    {
+     "text": "Chị quản lý không la."
+    },
+    {
+     "text": "Chị chỉ nói nhỏ với sếp: thằng bé này hình như hơi lười."
+    },
+    {
+     "text": "Nói nhỏ thôi, mà Khoa nghe được."
+    },
+    {
+     "text": "Mà lỗi đâu phải ở Khoa."
+    },
+    {
+     "text": "Lỗi nằm ở một con số trong file."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "folded_arms",
+    "refs": [],
+    "short_title": "Khoa đứng khoanh tay",
+    "cover": 0.506
+   },
+   "direction": "Bếp sáng đèn, chồng 400 thẻ đơn cạnh anh Sơn vơi dần. Khoa bước vào, đứng khoanh tay, không có sổ. Chồng thẻ về 0, bộ đếm món của Khoa vẫn 0."
+  },
+  {
+   "id": "da-dan-roi",
+   "type": "explain",
+   "duration": 61,
+   "title": [
+    "Đã dặn từ hôm qua"
+   ],
+   "takeaway": "Đã dặn từ hôm qua",
+   "beats": [
+    {
+     "text": "Mình dựng lại buổi trưa đó trên một cái quán thu nhỏ, mỗi giây nấu được chừng hai mươi đơn."
+    },
+    {
+     "text": "Khoa vào sau anh Sơn hai giây, rồi đứng đợi hơn mười tám giây."
+    },
+    {
+     "text": "Nghe thì ngắn, nhưng cả buổi trưa ấy chỉ dài có hai mươi giây rưỡi."
+    },
+    {
+     "text": "Cậu ấy đâu có lười."
+    },
+    {
+     "text": "Ở quán này, bếp phải được Kafka giao cho một quyển sổ thì mới biết nấu gì."
+    },
+    {
+     "text": "Khoa vào đúng đội, xưng đúng tên nhóm, rồi đứng chờ được giao."
+    },
+    {
+     "text": "Không ai đưa cho cậu cái gì hết."
+    },
+    {
+     "text": "Người khó chịu nhất lúc này là bạn, người viết phần mềm."
+    },
+    {
+     "text": "Vì chuyện này bạn đã lo trước rồi."
+    },
+    {
+     "text": "Chiều hôm qua, nghe sếp tính gọi thêm Khoa, bạn mở file cấu hình của bếp ra, tức là chỗ mình dặn chương trình trước khi nó chạy."
+    },
+    {
+     "text": "Bạn ghi vào một câu: mỗi lần lật sổ, ôm về tối đa mười đơn thôi, để người tới sau còn có phần."
+    },
+    {
+     "text": "Ghi xong, bạn tắt bếp, bật lại đàng hoàng."
+    },
+    {
+     "text": "Giờ bạn mở file ra xem."
+    },
+    {
+     "text": "Số mười vẫn nằm đó."
+    },
+    {
+     "text": "Mà chuyện của Khoa còn nhẹ."
+    },
+    {
+     "text": "Tuần sau, bạn sửa một con số khác, sửa đàng hoàng hẳn hoi."
+    },
+    {
+     "text": "Vậy mà một bà cụ tám mươi tuổi phải đứng giữa quán, không có bàn ngồi."
+    },
+    {
+     "text": "Anh đồng nghiệp ngồi cạnh ngó qua, thở dài: hôm qua anh cũng bị y chang."
+    },
+    {
+     "text": "Của em là con số, còn của anh là cái tên."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "already_written",
+    "refs": [],
+    "short_title": "Đã dặn từ hôm qua",
+    "cover": 0.147
+   },
+   "direction": "Đồng hồ buổi trưa thu nhỏ, đoạn Khoa chờ 18,5 giây tô đậm gần kín vòng. Rồi một tờ giấy ghi số 10, ngày hôm qua, nằm yên trên bàn."
+  },
+  {
+   "id": "ten-trong-file",
+   "type": "explain",
+   "duration": 56,
+   "title": [
+    "Cái tên trong file"
+   ],
+   "takeaway": "Cái tên trong file",
+   "beats": [
+    {
+     "text": "Quán thứ hai có bộ sổ riêng, chỉ có hai quyển thôi."
+    },
+    {
+     "text": "Thứ Sáu một mình anh Sơn đứng bếp, cầm cả hai quyển."
+    },
+    {
+     "text": "Anh đồng nghiệp thì làm ứng dụng tích điểm cho quán đó."
+    },
+    {
+     "text": "Sáng ấy anh sực nhớ: cái này mình cũng chép từ bếp."
+    },
+    {
+     "text": "Mà trùng tên nhóm với bếp thì Kafka tưởng là người trong đội, chia bớt đơn của bếp cho nó."
+    },
+    {
+     "text": "Bài trước bạn mới bị chứ đâu."
+    },
+    {
+     "text": "Anh lật đật mở file, đổi tên nhóm từ bếp thành tích điểm, lưu lại, bật lên."
+    },
+    {
+     "text": "Anh còn liếc lại lần nữa cho chắc, rồi mới đi ăn trưa."
+    },
+    {
+     "text": "Trưa đó có một trăm hai mươi đơn."
+    },
+    {
+     "text": "Anh Sơn cầm hết sổ, đáng lẽ phải thấy đủ."
+    },
+    {
+     "text": "Vậy mà anh chỉ thấy bốn mươi lăm đơn."
+    },
+    {
+     "text": "Bảy mươi lăm đơn kia đi đâu thì chắc bạn đoán ra rồi."
+    },
+    {
+     "text": "Bữa khác thì con số sẽ khác, tùy đơn rơi vào quyển nào."
+    },
+    {
+     "text": "Còn khách ngồi chờ món thì bữa nào cũng đói như nhau."
+    },
+    {
+     "text": "Anh đồng nghiệp không chịu tin."
+    },
+    {
+     "text": "Anh xoay màn hình qua cho bạn coi: đây, tích điểm, anh sửa rồi mà."
+    },
+    {
+     "text": "Ứng dụng cũng không than câu nào, không lỗi, không cảnh báo."
+    },
+    {
+     "text": "File nói tích điểm."
+    },
+    {
+     "text": "Bếp thì mất đơn."
+    },
+    {
+     "text": "Vậy phải hỏi ai bây giờ?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "name_in_file",
+    "refs": [],
+    "short_title": "Cái tên trong file",
+    "cover": 0.595
+   },
+   "direction": "Tờ cấu hình ghi \"tích điểm\". Ứng dụng của anh đồng nghiệp bước ra, bảng tên quay lưng lại. Phát lại lượt thật: 120 đơn, bếp sáng 45 ô, 75 ô tối."
+  },
+  {
+   "id": "ten-that",
+   "type": "explain",
+   "duration": 62,
+   "title": [
+    "Tên nào là tên thật?"
+   ],
+   "takeaway": "Tên nào là tên thật?",
+   "beats": [
+    {
+     "text": "Có hai nơi trả lời được câu này."
+    },
+    {
+     "text": "Nơi đầu tiên là chính ứng dụng đang chạy."
+    },
+    {
+     "text": "Lúc khởi động, phần nối với Kafka in ra một danh sách dài, kể từng giá trị nó sẽ dùng."
+    },
+    {
+     "text": "Xưa nay ai cũng coi nó như tiếng máy nổ, nghe cho biết là máy đã chạy."
+    },
+    {
+     "text": "Anh dò tới dòng tên nhóm."
+    },
+    {
+     "text": "Ở đó ghi chữ bếp."
+    },
+    {
+     "text": "Nơi thứ hai là Kafka."
+    },
+    {
+     "text": "Hỏi nhóm bếp đang có những ai, nó kể ra hai thành viên, mỗi bên cầm một quyển."
+    },
+    {
+     "text": "Hỏi tới nhóm tích điểm, nó bảo không có người nào."
+    },
+    {
+     "text": "Vậy tên thật là bếp."
+    },
+    {
+     "text": "Kafka nghe ứng dụng xưng tên gì thì biết tên đó, nó có bao giờ mở file của anh ra đọc đâu."
+    },
+    {
+     "text": "Cái tên trong file chỉ là điều anh muốn thôi."
+    },
+    {
+     "text": "Thế ai đã đổi tên?"
+    },
+    {
+     "text": "Hôm chép file, anh chép luôn cả đoạn code nhận đơn."
+    },
+    {
+     "text": "Ngay chỗ đó có gắn một cái nhãn, cũng ghi chữ bếp, người ta đặt cho dễ gọi."
+    },
+    {
+     "text": "Spring có cái nết này: trừ khi bạn dặn đừng, nó lấy luôn cái nhãn làm tên nhóm, kệ trong file ghi gì."
+    },
+    {
+     "text": "Mình dặn thêm một câu, nhãn này không phải tên nhóm, rồi chạy lại."
+    },
+    {
+     "text": "Ứng dụng xưng đúng là tích điểm, và anh Sơn nấu đủ một trăm hai mươi đơn."
+    },
+    {
+     "text": "Nghe xong, bạn quay lại nhìn số mười của mình."
+    },
+    {
+     "text": "Vậy ra số mười đó cũng chỉ là điều bạn muốn thôi."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "real_name",
+    "refs": [],
+    "short_title": "Tên nào là tên thật?",
+    "cover": 0.398
+   },
+   "direction": "Bảng tên của ứng dụng quay lại: \"bếp\". Kafka mở hai nhóm: nhóm \"bếp\" có hai người, mỗi người một quyển; nhóm \"tích điểm\" trống. Một cái nhãn \"bếp\" được bóc khỏi vai ứng dụng."
+  },
+  {
+   "id": "nham-muc",
+   "type": "explain",
+   "duration": 60,
+   "title": [
+    "Số 10 nằm nhầm ngăn"
+   ],
+   "takeaway": "Số 10 nằm nhầm ngăn",
+   "beats": [
+    {
+     "text": "Lần này bạn không cãi với cái file nữa."
+    },
+    {
+     "text": "Bạn mở danh sách của bếp, tìm dòng max poll records, là số đơn tối đa mỗi lần ôm về."
+    },
+    {
+     "text": "Ở đó ghi năm trăm."
+    },
+    {
+     "text": "Năm trăm là số mặc định của Kafka, nghĩa là số nó tự dùng khi không ai dặn gì."
+    },
+    {
+     "text": "Tức là câu bạn dặn hôm qua chưa hề tới tai anh Sơn."
+    },
+    {
+     "text": "Bạn dò ngược lại thì thấy."
+    },
+    {
+     "text": "File cấu hình giống như cái tủ nhiều ngăn."
+    },
+    {
+     "text": "Số mười phải nằm ở ngăn dành cho phần đọc sổ."
+    },
+    {
+     "text": "Bạn lại bỏ vào ngăn kế bên, cũng nói về chuyện nhận đơn, nhìn thoáng qua cứ tưởng là một."
+    },
+    {
+     "text": "Giống như bạn viết lời nhắn cho anh Sơn, viết rất rõ, rồi bỏ vào tủ đồ của người khác."
+    },
+    {
+     "text": "Ức cái là chẳng ai kêu."
+    },
+    {
+     "text": "Suốt lúc khởi động, không có lấy một dòng nào nhắc bạn rằng lời dặn này không có người nhận."
+    },
+    {
+     "text": "Mình thử thêm một kiểu sai nữa."
+    },
+    {
+     "text": "Trong tủ có một ngăn mà Spring cứ thế chuyển nguyên văn cho Kafka."
+    },
+    {
+     "text": "Mình bỏ số mười vào đó, nhưng gõ thiếu chữ s ở cuối."
+    },
+    {
+     "text": "Lần này có một dòng nhắc, mà nó nằm lẫn giữa những dòng bình thường, không ghi là cảnh báo, chẳng mấy ai để ý."
+    },
+    {
+     "text": "Cả hai kiểu sai đều cho ra một buổi trưa giống hệt nhau."
+    },
+    {
+     "text": "Bếp vẫn nấu, khách vẫn có món, và Khoa vẫn đứng đó."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "wrong_section",
+    "refs": [],
+    "short_title": "Số 10 nằm nhầm ngăn",
+    "cover": 0.494
+   },
+   "direction": "Danh sách giá trị trôi qua, dừng ở 500. Tờ cấu hình như cái tủ nhiều ngăn, số 10 nằm ở ngăn bên cạnh, ngăn đúng để trống. Đèn báo vẫn xanh."
+  },
+  {
+   "id": "me-bon-tram",
+   "type": "explain",
+   "duration": 40,
+   "title": [
+    "Một mẻ bốn trăm đơn"
+   ],
+   "takeaway": "Một mẻ bốn trăm đơn",
+   "beats": [
+    {
+     "text": "Nhưng anh Sơn ôm nhiều đơn thì mắc gì Khoa phải đợi?"
+    },
+    {
+     "text": "Bạn thử đứng ở trong bếp mà xem."
+    },
+    {
+     "text": "Anh Sơn tới trước, một mình cầm cả hai quyển."
+    },
+    {
+     "text": "Anh lật sổ, được phép ôm tới năm trăm đơn, trong sổ đang có bốn trăm."
+    },
+    {
+     "text": "Vậy là anh ôm hết về làm một mẻ."
+    },
+    {
+     "text": "Hai giây sau, Khoa bước vào."
+    },
+    {
+     "text": "Kafka muốn chia lại cho công bằng, mỗi người một quyển."
+    },
+    {
+     "text": "Có điều, muốn chia thì anh Sơn phải làm xong mẻ đang ôm, rồi mới trả sổ ra được."
+    },
+    {
+     "text": "Mẻ đó là bốn trăm đơn."
+    },
+    {
+     "text": "Kafka đợi anh Sơn, còn Khoa thì đợi Kafka."
+    },
+    {
+     "text": "Anh Sơn cắm cúi nấu, đâu biết sau lưng có người đang đợi mình."
+    },
+    {
+     "text": "Xong đơn cuối cùng, anh trả sổ."
+    },
+    {
+     "text": "Khoa được giao một quyển, mừng rỡ mở ra."
+    },
+    {
+     "text": "Dòng nào cũng nấu rồi."
+    },
+    {
+     "text": "Vậy đó, cậu khoanh tay là vì chưa có gì để cầm."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "one_big_batch",
+    "refs": [],
+    "short_title": "Một mẻ bốn trăm đơn",
+    "cover": 0.633
+   },
+   "direction": "Phát lại lượt thật. Anh Sơn ôm trọn 400 thẻ trên tay. Khoa vào, Kafka đứng giữa chìa tay xin lại sổ, đồng hồ chạy tới 18,5. Anh Sơn trả sổ, Khoa mở quyển của mình, dòng nào cũng có dấu đã nấu."
+  },
+  {
+   "id": "van-nam-tram",
+   "type": "explain",
+   "duration": 53,
+   "title": [
+    "Sửa rồi, vẫn 500"
+   ],
+   "takeaway": "Sửa rồi, vẫn 500",
+   "beats": [
+    {
+     "text": "Bạn dời số mười về đúng ngăn, soi lại từng chữ, đếm cả chữ s."
+    },
+    {
+     "text": "Tắt bếp, bật lên, chờ tới lúc đơn lại dồn một đống, rồi mời Khoa vào."
+    },
+    {
+     "text": "Khoa bước vào, đứng một lát, rồi hai tay từ từ khoanh lại."
+    },
+    {
+     "text": "Chị quản lý đi ngang, lần này chị không nói gì."
+    },
+    {
+     "text": "Im lặng kiểu đó nghe còn nặng hơn."
+    },
+    {
+     "text": "Mình chạy đúng cảnh này trên quán thu nhỏ, vẫn hơn mười tám giây, không khác hồi chưa sửa."
+    },
+    {
+     "text": "Bạn mở danh sách ra."
+    },
+    {
+     "text": "Vẫn là năm trăm."
+    },
+    {
+     "text": "File đúng ngăn, đúng chữ, mà vẫn thua."
+    },
+    {
+     "text": "Vậy nó thua ai?"
+    },
+    {
+     "text": "Bạn hỏi thẳng Spring Boot: con số này em lấy ở đâu ra?"
+    },
+    {
+     "text": "Nó kể là có hai nơi cùng khai."
+    },
+    {
+     "text": "Đứng trước là một biến môi trường, ghi năm trăm."
+    },
+    {
+     "text": "Đứng sau mới tới file của bạn, ghi mười."
+    },
+    {
+     "text": "Biến môi trường là lời dặn đặt sẵn trên cái máy chạy ứng dụng, nằm ngoài file."
+    },
+    {
+     "text": "Chắc hồi trước có người đặt để thử gì đó, thử xong thì quên gỡ."
+    },
+    {
+     "text": "Số của họ lại trùng đúng số mặc định, nên hồi nãy bạn thấy năm trăm mà không nghi."
+    },
+    {
+     "text": "Ngồi soi cái file tới tối cũng không ra, vì nó đâu có ở trong đó."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "still_500",
+    "refs": [],
+    "short_title": "Sửa rồi, vẫn 500",
+    "cover": 0.772
+   },
+   "direction": "Số 10 được dời về đúng ngăn. Khoa vào, lại khoanh tay, đồng hồ lại 18,5. Danh sách vẫn 500. Sau lưng máy chủ lộ ra một tờ giấy cũ ghi 500, đè lên tờ của bạn."
+  },
+  {
+   "id": "to-tren-cung",
+   "type": "explain",
+   "duration": 60,
+   "title": [
+    "Tờ trên cùng thắng"
+   ],
+   "takeaway": "Tờ trên cùng thắng",
+   "beats": [
+    {
+     "text": "Bạn cứ hình dung mấy tờ giấy nhắn dán chồng lên nhau, cùng nói về một con số."
+    },
+    {
+     "text": "Tờ dưới cùng là file."
+    },
+    {
+     "text": "Biến môi trường dán đè lên file."
+    },
+    {
+     "text": "Còn lời dặn viết ngay trong code, sát chỗ nhận đơn, thì dán trên hết."
+    },
+    {
+     "text": "Cái nhãn của anh đồng nghiệp cũng nằm ở chỗ đó, nên nó mới đè được cái tên trong file."
+    },
+    {
+     "text": "Đó là mấy tờ mình đã thử, ngoài đời còn vài nơi khai khác nữa."
+    },
+    {
+     "text": "Nên thay vì học thuộc thứ tự, bạn cứ nhìn danh sách lúc khởi động xem số nào thắng, rồi hẵng đi tìm tờ giấy đó."
+    },
+    {
+     "text": "Bạn gỡ tờ giấy cũ trên máy, bật bếp lên, nhìn danh sách trước đã."
+    },
+    {
+     "text": "Ở đó ghi mười."
+    },
+    {
+     "text": "Giờ mới dám mời Khoa."
+    },
+    {
+     "text": "Khoa vào, hơn một giây sau đã có sổ."
+    },
+    {
+     "text": "Buổi đó cậu nấu hai trăm mười chín đơn, nhiều hơn anh Sơn."
+    },
+    {
+     "text": "Bếp cũng xong sớm hơn sáu giây."
+    },
+    {
+     "text": "Chị quản lý đem lại cho Khoa ly nước mía, nói chị xin lỗi em nghe."
+    },
+    {
+     "text": "Khoa đỏ mặt: dạ không sao, em cũng tưởng tại em chậm thật."
+    },
+    {
+     "text": "Bạn đừng đem số mười này về chép nhé."
+    },
+    {
+     "text": "Hôm nay đơn dồn sẵn một đống nên mới ra chuyện, còn ôm mẻ nhỏ thì tốn thêm những gì, mình chưa đo."
+    },
+    {
+     "text": "Vậy là Khoa được minh oan."
+    },
+    {
+     "text": "Còn bà cụ tám mươi tuổi thì chưa tới quán."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "top_note_wins",
+    "refs": [],
+    "short_title": "Tờ trên cùng thắng",
+    "cover": 0.208
+   },
+   "direction": "Ba tờ giấy dán chồng: file, biến môi trường, chỗ nhận đơn; tờ trên cùng sáng. Tờ 500 bị gỡ. Khoa có sổ sau 1,1 giây, hai bộ đếm chạy tới 181 và 219."
+  },
+  {
+   "id": "hoi-duong",
+   "type": "explain",
+   "duration": 35,
+   "title": [
+    "Địa chỉ để hỏi đường"
+   ],
+   "takeaway": "Địa chỉ để hỏi đường",
+   "beats": [
+    {
+     "text": "Trước bữa đó còn một chuyện nhỏ."
+    },
+    {
+     "text": "Có khi file được nghe đúng từng chữ, mà ứng dụng vẫn đi lạc."
+    },
+    {
+     "text": "Bạn dời ứng dụng đặt món qua một chỗ chạy mới."
+    },
+    {
+     "text": "Địa chỉ Kafka trong file là địa chỉ có thật, gọi vào có người bắt máy."
+    },
+    {
+     "text": "Nhưng nó giống như số tổng đài."
+    },
+    {
+     "text": "Tổng đài dặn: từ giờ muốn gặp tụi tôi thì tới địa chỉ này nhé."
+    },
+    {
+     "text": "Bạn nhìn kỹ thì đó lại là địa chỉ của chính cái máy ứng dụng đang chạy."
+    },
+    {
+     "text": "Ứng dụng nghe lời, quay về tìm Kafka ngay trong nhà mình, tất nhiên không có ai."
+    },
+    {
+     "text": "Đổi sang số tổng đài dành cho chỗ chạy mới thì đơn vào đủ."
+    },
+    {
+     "text": "Vậy địa chỉ trong file chỉ để hỏi đường."
+    },
+    {
+     "text": "Hỏi xong, ứng dụng đi theo địa chỉ Kafka đưa cho."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "ask_directions",
+    "refs": [],
+    "short_title": "Địa chỉ để hỏi đường",
+    "cover": 0.536
+   },
+   "direction": "Ứng dụng gọi tổng đài, tổng đài đưa một tấm thiệp ghi địa chỉ. Ứng dụng đi theo, về đúng cửa nhà mình, không có ai. Đổi số tổng đài, đơn vào sổ."
+  },
+  {
+   "id": "tiec-co-anh",
+   "type": "explain",
+   "duration": 44,
+   "title": [
+    "Ba nhà đặt tiệc"
+   ],
+   "takeaway": "Ba nhà đặt tiệc",
+   "beats": [
+    {
+     "text": "Rồi sếp báo: từ nay quán mình nhận đặt tiệc nhé, cho khách gửi kèm tấm ảnh sơ đồ bàn, để mình biết đường mà kê."
+    },
+    {
+     "text": "Sáng thứ Hai có hai mươi khách đặt món, trong đó có ba nhà đặt tiệc."
+    },
+    {
+     "text": "Mười bảy khách kia trơn tru."
+    },
+    {
+     "text": "Còn ba nhà gửi ảnh thì màn hình báo đỏ, đặt không được."
+    },
+    {
+     "text": "Bực thì có bực, nhưng họ biết ngay."
+    },
+    {
+     "text": "Chị Hạnh làm đầy tháng cho con, bấm hai lần không xong thì gọi luôn ra quán, quán lấy giấy ra ghi cho chị."
+    },
+    {
+     "text": "Bạn mở log, là chỗ ứng dụng tự ghi lại chuyện của nó."
+    },
+    {
+     "text": "Câu lỗi lần này rõ ràng hết sức: đơn lớn quá, vượt max request size."
+    },
+    {
+     "text": "Đó là giới hạn ứng dụng tự đặt cho mình lúc gửi, mặc định khoảng một triệu byte, mà đơn có ảnh thì nặng chừng triệu rưỡi."
+    },
+    {
+     "text": "Lỗi có tên có họ hẳn hoi, còn gì bằng."
+    },
+    {
+     "text": "Bạn nới nó lên ba triệu."
+    },
+    {
+     "text": "Lần này bạn không vội tin file nữa, bạn mở danh sách ra xem. Ba triệu thật."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "party_orders",
+    "refs": [],
+    "short_title": "Ba nhà đặt tiệc",
+    "cover": 0.325
+   },
+   "direction": "Lưới 20 điện thoại, 17 xanh, 3 đỏ. Ba phong bì dày có ảnh sơ đồ bàn kẹt lại ngay trong ứng dụng. Chị Hạnh cầm máy gọi điện."
+  },
+  {
+   "id": "hai-muoi-man-xanh",
+   "type": "explain",
+   "duration": 37,
+   "title": [
+    "Hai mươi máy đều xanh"
+   ],
+   "takeaway": "Hai mươi máy đều xanh",
+   "beats": [
+    {
+     "text": "Buổi chiều, lại có hai mươi khách, lại có ba nhà đặt tiệc gửi ảnh."
+    },
+    {
+     "text": "Hai mươi cái điện thoại cùng hiện một câu: quán đã nhận đơn."
+    },
+    {
+     "text": "Không máy nào đỏ."
+    },
+    {
+     "text": "Trong đó có chú Thịnh."
+    },
+    {
+     "text": "Chủ nhật này mẹ chú tròn tám mươi, chú đặt tiệc mừng thọ."
+    },
+    {
+     "text": "Chú vẽ tay cái sơ đồ rồi chụp lại."
+    },
+    {
+     "text": "Bà ngồi chỗ này cho khuất gió, mấy đứa nhỏ ngồi đây cho xa bếp."
+    },
+    {
+     "text": "Chú bấm gửi, thấy quán nhận rồi, cất điện thoại vào túi."
+    },
+    {
+     "text": "Chị quản lý khen bạn."
+    },
+    {
+     "text": "Cái điện thoại ở quầy im re cả buổi, chị rảnh tay ngồi uống hết ly cà phê."
+    },
+    {
+     "text": "Bạn điểm lại những gì vừa học được. File ghi đúng."
+    },
+    {
+     "text": "Chương trình đang chạy cũng nói đúng con số đó."
+    },
+    {
+     "text": "Khách không ai kêu."
+    },
+    {
+     "text": "Tối đó bạn ngủ một giấc thật ngon."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "all_green",
+    "refs": [],
+    "short_title": "Hai mươi máy đều xanh",
+    "cover": 0.139
+   },
+   "direction": "Lưới 20 điện thoại lần lượt xanh hết, bộ đếm lỗi về 0. Chú Thịnh vẽ sơ đồ bàn, bấm gửi, cất máy vào túi. Chị quản lý uống cà phê cạnh cái điện thoại im re."
+  },
+  {
+   "id": "ca-ho-toi-quan",
+   "type": "explain",
+   "duration": 55,
+   "title": [
+    "Cả họ tới rồi"
+   ],
+   "takeaway": "Cả họ tới rồi",
+   "beats": [
+    {
+     "text": "Mười một giờ trưa Chủ nhật, chú Thịnh dẫn cả họ tới quán."
+    },
+    {
+     "text": "Con nít chạy trước, người lớn ôm bánh kem theo sau."
+    },
+    {
+     "text": "Đi giữa là bà cụ, bữa nay mặc áo dài."
+    },
+    {
+     "text": "Chú nhìn quanh. Quán vẫn như mọi ngày, chẳng có bàn nào kê sẵn."
+    },
+    {
+     "text": "Chị quản lý lật danh sách, lật tới lật lui, rồi hỏi lại rất khẽ: dạ, tiệc nào chú?"
+    },
+    {
+     "text": "Chú Thịnh không cãi."
+    },
+    {
+     "text": "Chú rút điện thoại ra, chìa cho chị xem."
+    },
+    {
+     "text": "Quán đã nhận đơn, rõ ràng từng chữ."
+    },
+    {
+     "text": "Bà cụ đứng sau lưng hỏi nhỏ: hay là mình tới lộn quán hả con?"
+    },
+    {
+     "text": "Cả quán xúm lại kê bàn."
+    },
+    {
+     "text": "Còn bạn mở máy ra, đếm lại buổi chiều thứ Hai."
+    },
+    {
+     "text": "Hai mươi khách được báo đã nhận."
+    },
+    {
+     "text": "Trong sổ có mười bảy đơn."
+    },
+    {
+     "text": "Thiếu đúng ba nhà đặt tiệc."
+    },
+    {
+     "text": "Chú Thịnh là một trong ba nhà đó."
+    },
+    {
+     "text": "Bạn so với hồi chưa sửa mà lạnh người."
+    },
+    {
+     "text": "Lúc đó trong sổ cũng có mười bảy đơn."
+    },
+    {
+     "text": "Bạn sửa xong, sổ chẳng thêm được đơn nào, chỉ có ba cái màn hình đỏ là biến mất."
+    },
+    {
+     "text": "Chị Hạnh thấy đỏ nên còn biết mà gọi."
+    },
+    {
+     "text": "Chú Thịnh thì không."
+    },
+    {
+     "text": "Thà bạn đừng sửa còn hơn."
+    },
+    {
+     "text": "Nhưng sao lại ra như vậy được?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "family_arrives",
+    "refs": [],
+    "short_title": "Cả họ tới rồi",
+    "cover": 0.634
+   },
+   "direction": "Trưa Chủ nhật, một đoàn người đứng trong quán, bà cụ đi giữa. Không bàn nào kê sẵn. Điện thoại chú Thịnh sáng dấu xanh. Cuốn sổ có 17 dòng, ba ô 5, 11, 17 trống."
+  },
+  {
+   "id": "hai-canh-cua",
+   "type": "explain",
+   "duration": 49,
+   "title": [
+    "Hai cánh cửa"
+   ],
+   "takeaway": "Hai cánh cửa",
+   "beats": [
+    {
+     "text": "Muốn vào được sổ, mỗi đơn phải đi qua hai cánh cửa."
+    },
+    {
+     "text": "Cửa trước nằm trong ứng dụng, cửa sau nằm ở Kafka."
+    },
+    {
+     "text": "Cửa nào cũng có một cái khe, phong bì dày quá thì kẹt."
+    },
+    {
+     "text": "Lúc chị Hạnh đặt, đơn kẹt ở cửa trước."
+    },
+    {
+     "text": "Ứng dụng còn đang cầm nó trong tay, nên biết liền và báo liền."
+    },
+    {
+     "text": "Rồi bạn nới cửa trước."
+    },
+    {
+     "text": "Đơn của chú Thịnh lọt qua, đi tới Kafka, và kẹt ở cửa sau."
+    },
+    {
+     "text": "Mà ứng dụng này viết theo kiểu gửi xong là trả lời khách luôn, không đợi Kafka nói gì."
+    },
+    {
+     "text": "Chưa kịp chớp mắt, lời từ chối của Kafka đã về tới nơi."
+    },
+    {
+     "text": "Nhanh vậy đó, nhưng câu đã nhận kia lỡ nói ra mất rồi."
+    },
+    {
+     "text": "Thật ra ứng dụng có ghi lại."
+    },
+    {
+     "text": "Trong log có ba dòng lỗi, mỗi đơn một dòng, nằm đó từ hôm thứ Hai."
+    },
+    {
+     "text": "Có điều chú Thịnh đâu đọc log."
+    },
+    {
+     "text": "Còn bạn hôm đó thì đang được khen."
+    },
+    {
+     "text": "Lỗi vẫn còn nguyên, nó chỉ dời từ chỗ khách thấy được sang chỗ không ai nhìn."
+    },
+    {
+     "text": "Lần sau nới cái cửa nào, bạn nhớ hỏi thêm: phía sau nó còn cửa nữa không?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_doors",
+    "refs": [],
+    "short_title": "Hai cánh cửa",
+    "cover": 0.497
+   },
+   "direction": "Hai cánh cửa nối nhau, mỗi cửa một khe. Khe trước được nới, phong bì ảnh lọt qua rồi kẹt ở khe sau. Tin \"đã nhận\" bay về điện thoại trước, thẻ từ chối về sau một nhịp."
+  },
+  {
+   "id": "so-rieng",
+   "type": "explain",
+   "duration": 52,
+   "title": [
+    "Mức riêng thắng mức chung"
+   ],
+   "takeaway": "Mức riêng thắng mức chung",
+   "beats": [
+    {
+     "text": "Bạn ra xem cửa sau."
+    },
+    {
+     "text": "Câu từ chối của Kafka chỉ bảo đơn này lớn hơn mức máy chủ chấp nhận, không nói mức đó là bao nhiêu, cũng không nói ghi ở đâu."
+    },
+    {
+     "text": "Bạn hỏi anh giữ máy chủ Kafka, trong nghề gọi là broker."
+    },
+    {
+     "text": "Anh mở file của nó ra: bên anh cho tới hơn bốn triệu byte lận, em coi nè."
+    },
+    {
+     "text": "Mà đơn của chú Thịnh có triệu rưỡi thôi."
+    },
+    {
+     "text": "Tới đây chắc bạn quen rồi."
+    },
+    {
+     "text": "Lại thêm một cái file ghi một đằng, máy chạy một nẻo."
+    },
+    {
+     "text": "Bạn hỏi thẳng Kafka: với đúng bộ sổ này, em đang cho tối đa bao nhiêu?"
+    },
+    {
+     "text": "Nó đáp khoảng một triệu, rồi kể luôn con số ấy ở đâu ra."
+    },
+    {
+     "text": "Đứng đầu là mức đặt riêng cho bộ sổ này."
+    },
+    {
+     "text": "Dưới đó mới tới mức chung trong file máy chủ."
+    },
+    {
+     "text": "Vẫn là chuyện mấy tờ giấy dán chồng, lần này dán bên phía Kafka."
+    },
+    {
+     "text": "Bạn gỡ mức riêng đi, bộ sổ quay về theo mức chung."
+    },
+    {
+     "text": "Chạy lại, hai mươi khách được báo đã nhận, và trong sổ có đủ hai mươi đơn."
+    },
+    {
+     "text": "Mình cũng thử chỉ nới cửa sau mà quên cửa trước."
+    },
+    {
+     "text": "Ba nhà lại thấy màn hình đỏ, y như chưa làm gì."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "own_number",
+    "refs": [],
+    "short_title": "Mức riêng thắng mức chung",
+    "cover": 0.669
+   },
+   "direction": "File của máy chủ ghi hơn 4 triệu. Trên bộ sổ có dán một tờ riêng ghi 1 triệu. Tờ riêng được gỡ, khe cửa sau mở rộng, ba phong bì vào sổ, 17 lên 20."
+  },
+  {
+   "id": "doi-roi-hay-noi",
+   "type": "explain",
+   "duration": 56,
+   "title": [
+    "Đợi rồi hãy nói"
+   ],
+   "takeaway": "Đợi rồi hãy nói",
+   "beats": [
+    {
+     "text": "Hai cửa thông rồi."
+    },
+    {
+     "text": "Nhưng mai mốt có nhà gửi tấm ảnh còn nặng hơn nữa thì sao?"
+    },
+    {
+     "text": "Đơn lại kẹt, mà khách lại được báo đã nhận, lại dắt cả họ tới à?"
+    },
+    {
+     "text": "Cái câu đã nhận đó, ứng dụng nói sớm quá."
+    },
+    {
+     "text": "Để thử, mình trả cửa sau về như cũ, cho nó chặn tiếp, và chỉ sửa một chuyện: ứng dụng gửi đi, đợi Kafka trả lời xong rồi mới nói với khách."
+    },
+    {
+     "text": "Mười bảy khách được báo đã nhận, trong sổ có mười bảy đơn."
+    },
+    {
+     "text": "Ba nhà còn lại thấy báo lỗi."
+    },
+    {
+     "text": "Đơn của họ vẫn chưa vào được, nhưng màn hình của khách với cuốn sổ đã nói cùng một chuyện."
+    },
+    {
+     "text": "Đổi lại thì khách phải chờ thêm một nhịp."
+    },
+    {
+     "text": "Chị quản lý gật: thà nó báo lỗi cho người ta biết, chứ đừng có gật đại."
+    },
+    {
+     "text": "Rồi chị gọi cho hai nhà kia, may là chưa nhà nào tới ngày đãi."
+    },
+    {
+     "text": "Còn trưa Chủ nhật đó, bàn tiệc rồi cũng kê xong, đúng theo cái sơ đồ vẽ tay."
+    },
+    {
+     "text": "Bà cụ ngồi chỗ khuất gió."
+    },
+    {
+     "text": "Bạn ra xin lỗi, chú Thịnh gắp cho bạn miếng gà. Ăn đi con."
+    },
+    {
+     "text": "Mà lần sau máy báo nhận rồi, chú cũng gọi hỏi cho chắc nghe."
+    },
+    {
+     "text": "Câu đó hiền mà đau."
+    },
+    {
+     "text": "Cái dấu xanh sinh ra là để người ta khỏi phải gọi."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "wait_then_tell",
+    "refs": [],
+    "short_title": "Đợi rồi hãy nói",
+    "cover": 0.735
+   },
+   "direction": "Cửa sau hẹp lại như cũ. Ứng dụng giữ tin nhắn trên tay, chờ Kafka gật hoặc lắc. 17 máy xanh, 3 máy đỏ, sổ 17 dòng khớp nhau. Rồi bàn tiệc kê đúng sơ đồ, bà cụ ngồi chỗ khuất gió."
+  },
+  {
+   "id": "mot-tram-hai-muoi",
+   "type": "explain",
+   "duration": 68,
+   "title": [
+    "Dòng không ai ghi"
+   ],
+   "takeaway": "Dòng không ai ghi",
+   "beats": [
+    {
+     "text": "Tối đó quán vắng, Khoa kéo ghế ngồi xuống cạnh bạn."
+    },
+    {
+     "text": "Anh ơi, sao hôm đó anh biết em không lười?"
+    },
+    {
+     "text": "Bạn cười: anh đâu có biết."
+    },
+    {
+     "text": "Anh mở file ra thấy số mười, còn tưởng mình dặn kỹ lắm rồi."
+    },
+    {
+     "text": "Phải hỏi cái đang chạy mới lòi ra năm trăm."
+    },
+    {
+     "text": "Từ giờ sửa xong cái gì, anh cũng hỏi lại chương trình một câu, hỏi lại Kafka một câu, rồi mới dám nói là xong."
+    },
+    {
+     "text": "Khoa nhìn cái danh sách trên màn hình, kéo hoài không hết."
+    },
+    {
+     "text": "Nhiều vậy, anh ghi hết đó hả?"
+    },
+    {
+     "text": "Đâu có. Lúc đầu, bếp chỉ khai đúng ba thứ: địa chỉ Kafka, tên nhóm, và lời dặn đọc từ đầu."
+    },
+    {
+     "text": "Vậy mà danh sách in ra có tới một trăm hai mươi giá trị."
+    },
+    {
+     "text": "Phần lớn cứ để yên cũng được."
+    },
+    {
+     "text": "Nhưng có một dòng lạ, tên là enable auto commit."
+    },
+    {
+     "text": "Thư viện Kafka để mặc định là bật."
+    },
+    {
+     "text": "Qua tay Spring thì nó thành tắt, mà chẳng ai trong quán từng đụng tới."
+    },
+    {
+     "text": "Dòng này dính tới dải đánh dấu, cái cho biết đã đọc tới đâu: ai là người dời nó, và dời vào lúc nào."
+    },
+    {
+     "text": "Khoa ngẫm nghĩ rồi hỏi: vậy giả sử em đang ôm một mẻ mười đơn, nấu tới đơn thứ sáu thì mất điện."
+    },
+    {
+     "text": "Có điện lại, em nấu tiếp từ đơn nào anh?"
+    },
+    {
+     "text": "Bạn há miệng định trả lời, rồi thôi."
+    },
+    {
+     "text": "Bạn cũng đâu có chắc."
+    },
+    {
+     "text": "Ai muốn tự tay làm cho Khoa đứng khoanh tay một lần, hướng dẫn chạy lại mình để ở phần mô tả."
+    },
+    {
+     "text": "Còn bài sau, mình cho mất điện thật để xem."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "unwritten_line",
+    "refs": [],
+    "short_title": "Dòng không ai ghi",
+    "cover": 0.759
+   },
+   "direction": "Quán vắng, Khoa ngồi cạnh bạn. Ba tờ giấy nhỏ bên cạnh một danh sách dài 120 dòng, một dòng sáng lên. Rồi mẻ mười thẻ, sáu thẻ đã cầm lên, đèn bếp tắt, dải đánh dấu có dấu hỏi."
+  }
+ ]
+}

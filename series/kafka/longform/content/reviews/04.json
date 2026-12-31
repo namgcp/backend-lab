@@ -1,0 +1,98 @@
+{
+  "episode": 4,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "04/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Mấy chục khách chờ món không ra, bếp thề đã nấu hết những gì mình thấy",
+        "B": "Điện thoại khách rung mười bốn lần vì lỗi điểm vừa được “sửa”",
+        "C": "Dựng quán giả để kéo nhầm dải của bếp cho biết"
+      },
+      "votes": {
+        "nguoi_moi": "B",
+        "ky_su": "A",
+        "nguoi_luot": "B",
+        "bien_tap": "B"
+      },
+      "note": "Kỹ sư gọi nhầm nhãn A và B: các câu trích dưới tên B nằm trong A.md và ngược lại. Phiếu và điểm ghi theo tệp mà câu trích thuộc về.",
+      "scores": {
+        "A": {
+          "nguoi_moi": 7.5,
+          "ky_su": 8.5,
+          "nguoi_luot": 7.5,
+          "bien_tap": 7.5
+        },
+        "B": {
+          "nguoi_moi": 8,
+          "ky_su": 8,
+          "nguoi_luot": 8.5,
+          "bien_tap": 8.5
+        },
+        "C": {
+          "nguoi_moi": 7,
+          "ky_su": 7.5,
+          "nguoi_luot": 7,
+          "bien_tap": 8
+        }
+      },
+      "selected": "B",
+      "must_fix": [
+        "Cảnh 2 lộ gần hết lời giải của cảnh 12",
+        "Cảnh 9 và 10: bốn tên người, rối; gộp lại",
+        "Cảnh 14 bắt đầu từ lúc thiếu điểm trong khi khách đang dư",
+        "Hai nghĩa của chữ sổ",
+        "Chỏi bài 02 về người thứ tư ngồi không",
+        "Lời mời chạy lại chen giữa truyện"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "04/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 8: đổi tên rồi đọc từ đầu sẽ cộng lần hai các đơn đã lỡ cộng",
+        "Cảnh 9 dài và lạc mạch, hai chữ nhưng liền nhau",
+        "Cảnh 14: lùi dư chỉ vô hại khi tính ra nháp theo từng đơn",
+        "Cảnh 12, 15: câu nối rối"
+      ]
+    },
+    {
+      "round": 3,
+      "reviewed": "04/v2/FINAL.md và hình w4 lần 1",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9.5,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Hình 9:11: hàng đứng không khớp quyển Khoa cầm",
+        "Hình 8:10: chú Thịnh vẽ sai người",
+        "Cảnh 14 “Mà giờ Kafka…” dễ nghe nhầm",
+        "Cảnh 3 chữ “mình” mơ hồ"
+      ]
+    },
+    {
+      "round": 4,
+      "reviewed": "04/v3/FINAL.md và hình w4 đã sửa",
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.5,
+        "nguoi_luot": 8,
+        "bien_tap": 9
+      },
+      "must_fix": [],
+      "script_sha": "c7179259194a03963c159bcc621f437df22a9f1a35a62a8e00e0ef4a2d910bf9",
+      "note": "Cùng bốn agent của vòng 3 xem lại; chỉ xem khung tĩnh, chưa ai nghe giọng."
+    }
+  ]
+}

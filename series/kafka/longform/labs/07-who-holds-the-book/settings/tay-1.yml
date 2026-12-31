@@ -1,0 +1,1 @@
+spring.kafka.listener.concurrency: 1

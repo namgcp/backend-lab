@@ -1,0 +1,2 @@
+# Để Kafka client tự lưu, mặc định mỗi 5 giây.
+spring.kafka.consumer.enable-auto-commit: true

@@ -1,0 +1,1036 @@
+{
+ "format": "longform-16:9",
+ "visual_style": "diner-v1",
+ "drawing": "which_key",
+ "episode": "03",
+ "title": "Khách hủy rồi, sao bếp vẫn nấu? Chọn key để Kafka giữ đúng thứ tự",
+ "candidate": "A",
+ "angle": "Khách đã hủy từ sáng mà bếp vẫn nấu, dù dòng hủy có trong sổ và bếp đã đọc",
+ "revision": "v3",
+ "lab": "../../labs/03-which-key",
+ "presentation": {
+  "show_source_code": false,
+  "max_screen_words": 18,
+  "screen_text": "Chỉ từ khóa, số đếm và tên vai trò",
+  "motion": "Hình bám từng câu; số liệu lấy từ lượt chạy thật"
+ },
+ "timing_note": "Thời lượng dự kiến tính từ số từ",
+ "selection": "A được 3/4 phiếu, B 1 phiếu. Bản chốt mượn khách lẻ bị vạ lây của B và cách kể đơn đang dở của C.",
+ "scenes": [
+  {
+   "id": "ban-khong-nguoi",
+   "type": "explain",
+   "duration": 34,
+   "title": [
+    "Hủy rồi, vẫn nấu"
+   ],
+   "takeaway": "Hủy rồi, vẫn nấu",
+   "beats": [
+    {
+     "text": "Mười hai giờ trưa, bếp bưng ra một bàn đồ ăn nóng hổi."
+    },
+    {
+     "text": "Bàn không có ai ngồi."
+    },
+    {
+     "text": "Chị quản lý gọi cho khách."
+    },
+    {
+     "text": "Đầu dây bên kia ngạc nhiên lắm: em hủy từ sáng rồi mà."
+    },
+    {
+     "text": "Đặt xong em mới nhớ trưa nay có họp, nên em bấm hủy luôn, máy còn báo thành công đàng hoàng."
+    },
+    {
+     "text": "Chị quay vào hỏi bếp."
+    },
+    {
+     "text": "Bếp chỉ lên cái bảng treo tường, trên đó có tên bàn này, có đủ món, không thấy ai ghi chữ hủy nào hết."
+    },
+    {
+     "text": "Có tên thì bếp nấu."
+    },
+    {
+     "text": "Khách không sai, bếp cũng không sai."
+    },
+    {
+     "text": "Vậy là mọi người cùng quay sang nhìn bạn, người viết phần mềm."
+    },
+    {
+     "text": "Chắc cái dòng hủy bị rơi ở đâu đó giữa đường."
+    },
+    {
+     "text": "Bạn mở máy lên tìm chỗ nó rơi."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "empty_table",
+    "refs": [],
+    "short_title": "Hủy rồi, vẫn nấu",
+    "cover": 0.158
+   },
+   "direction": "Bàn đầy món bốc khói, ghế trống. Điện thoại khách hiện dấu hủy. Cái bảng treo tường vẫn có tên bàn."
+  },
+  {
+   "id": "dong-huy-van-con",
+   "type": "explain",
+   "duration": 41,
+   "title": [
+    "Dòng hủy vẫn còn"
+   ],
+   "takeaway": "Dòng hủy vẫn còn",
+   "beats": [
+    {
+     "text": "Quán này nhận đơn qua Kafka."
+    },
+    {
+     "text": "Bạn cứ hình dung Kafka như một bộ sổ chung, chia làm ba quyển."
+    },
+    {
+     "text": "Khách bấm gì trên điện thoại, ứng dụng ghi thành một dòng vào cuối một quyển nào đó."
+    },
+    {
+     "text": "Trong bếp có ba người, mỗi người ôm một quyển, đọc lần lượt từ trên xuống, tới đâu thì dời dải đánh dấu tới đó."
+    },
+    {
+     "text": "Đơn hôm nay là đơn đặt trước."
+    },
+    {
+     "text": "Bếp đọc tới dòng nào thì chép lên cái bảng chung, tới giờ mới nhìn bảng mà nấu."
+    },
+    {
+     "text": "Bạn lật sổ, và dòng hủy nằm ngay đó."
+    },
+    {
+     "text": "Đúng mã đơn, đúng giờ khách bấm."
+    },
+    {
+     "text": "Chẳng có gì rơi giữa đường cả."
+    },
+    {
+     "text": "Hay là bếp đọc sót? Cũng không phải."
+    },
+    {
+     "text": "Bếp có đọc dòng ấy, đọc đúng một lần, đọc từ sáng sớm."
+    },
+    {
+     "text": "Bếp còn ghi lại một câu: không thấy đơn này trên bảng, bỏ qua."
+    },
+    {
+     "text": "Lạ nhỉ. Đơn ấy đang nằm chình ình trên bảng, sao lúc đó bếp lại không thấy?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "cancel_found",
+    "refs": [],
+    "short_title": "Dòng hủy vẫn còn",
+    "cover": 0.612
+   },
+   "direction": "Ba quyển sổ mở ra. Kính lúp dừng ở một dòng hủy, dấu đã đọc sáng xanh bên cạnh."
+  },
+  {
+   "id": "dung-lai",
+   "type": "explain",
+   "duration": 46,
+   "title": [
+    "240 khách cùng hủy"
+   ],
+   "takeaway": "240 khách cùng hủy",
+   "beats": [
+    {
+     "text": "Mình dựng lại chuyện này rồi cho chạy thật."
+    },
+    {
+     "text": "Hai trăm bốn mươi khách, ai cũng làm đúng ba việc: đặt món, nhắn thêm một món, rồi đổi ý, hủy."
+    },
+    {
+     "text": "Từ lúc đặt tới lúc hủy chỉ chừng một giây."
+    },
+    {
+     "text": "Khách nào cũng hủy, nên đáp án biết trước rồi."
+    },
+    {
+     "text": "Nếu mọi thứ đúng, cái bảng cuối buổi phải trắng trơn, và bếp được nghỉ trưa sớm."
+    },
+    {
+     "text": "Ba bếp cộng lại mỗi giây đọc được sáu mươi dòng, còn sổ mỗi giây chỉ thêm bốn mươi dòng. Dư sức."
+    },
+    {
+     "text": "Hết buổi, mình nhìn lên bảng."
+    },
+    {
+     "text": "Còn ba mươi chín đơn."
+    },
+    {
+     "text": "Ba mươi chín khách đã hủy mà món vẫn ra."
+    },
+    {
+     "text": "Đếm lại sổ thì đủ hết, bảy trăm hai mươi dòng, dòng nào cũng được đọc đúng một lần."
+    },
+    {
+     "text": "Không có lỗi nào được báo, chỉ có mấy câu ghi là đã bỏ qua, mà chẳng ai để ý."
+    },
+    {
+     "text": "Mình chạy thêm lượt nữa, lần này còn hai mươi sáu đơn."
+    },
+    {
+     "text": "Con số thay đổi, nhưng lượt nào cũng có người bị."
+    },
+    {
+     "text": "Mình chọn ra một đơn, đi theo nó từ đầu tới cuối."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "rerun",
+    "refs": [],
+    "short_title": "240 khách cùng hủy",
+    "cover": 0.636
+   },
+   "direction": "Lưới 240 ô chạy theo lượt thật, ô nào còn trên bảng thì sáng đỏ. Cuối buổi còn 39 ô."
+  },
+  {
+   "id": "don-38",
+   "type": "explain",
+   "duration": 58,
+   "title": [
+    "Đơn 38 đi đâu?"
+   ],
+   "takeaway": "Đơn 38 đi đâu?",
+   "beats": [
+    {
+     "text": "Đơn số ba mươi tám."
+    },
+    {
+     "text": "Khách đặt món, dòng đó được ghi vào quyển đầu, ở dòng chín mươi ba."
+    },
+    {
+     "text": "Khách nhắn thêm món, cũng vào quyển đầu, dưới đó một quãng."
+    },
+    {
+     "text": "Rồi khách bấm hủy."
+    },
+    {
+     "text": "Dòng hủy lại nằm ở quyển giữa, dòng số hai."
+    },
+    {
+     "text": "Bạn thử đứng vào chỗ hai người bếp mà xem."
+    },
+    {
+     "text": "Người ôm quyển đầu đang có một hàng dài chưa làm xong, dòng đặt món của khách nằm tít phía dưới."
+    },
+    {
+     "text": "Người ôm quyển giữa thì vừa mới có việc, quyển còn trắng, liếc cái là tới dòng hủy."
+    },
+    {
+     "text": "Người ôm quyển giữa đọc: hủy đơn ba mươi tám."
+    },
+    {
+     "text": "Ngó lên bảng, chưa có đơn ba mươi tám nào."
+    },
+    {
+     "text": "Thì bỏ qua thôi, biết hủy cái gì bây giờ."
+    },
+    {
+     "text": "Lúc đó là ba phẩy chín giây tính từ đầu buổi."
+    },
+    {
+     "text": "Tới năm phẩy hai giây, người bếp kia mới lần xuống được dòng chín mươi ba, và cẩn thận chép lên bảng: đơn ba mươi tám, có khách đặt."
+    },
+    {
+     "text": "Từ đó tới trưa, không còn dòng hủy nào nữa để mà gỡ nó xuống."
+    },
+    {
+     "text": "Ai cũng làm đúng thứ tự trong quyển của mình."
+    },
+    {
+     "text": "Kafka cũng chỉ hứa có vậy: đúng thứ tự trong một quyển."
+    },
+    {
+     "text": "Còn quyển này nhanh hay chậm hơn quyển kia thì nó không hứa gì."
+    },
+    {
+     "text": "Vậy ai đã đem một đơn hàng xé ra bỏ vào hai quyển?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "order_38",
+    "refs": [],
+    "short_title": "Đơn 38 đi đâu?",
+    "cover": 0.422
+   },
+   "direction": "Phát lại lượt chạy thật. Đơn 38: đặt ở quyển 0 dòng 93, thêm ở dòng 109, hủy ở quyển 1 dòng 2. Đồng hồ 3,9 rồi 5,2 giây."
+  },
+  {
+   "id": "key-trong",
+   "type": "explain",
+   "duration": 59,
+   "title": [
+    "Khi để trống key"
+   ],
+   "takeaway": "Khi để trống key",
+   "beats": [
+    {
+     "text": "Người chọn quyển là ứng dụng đặt món, ngay lúc ghi."
+    },
+    {
+     "text": "Mỗi dòng gửi đi có một chỗ để ghi key."
+    },
+    {
+     "text": "Có key thì ứng dụng nhìn vào đó mà chọn, cùng một key thì cứ vào cùng một quyển."
+    },
+    {
+     "text": "Bạn mở một dòng ra xem."
+    },
+    {
+     "text": "Bài trước, chỗ này có mã đơn."
+    },
+    {
+     "text": "Còn phần đặt trước này thì bỏ trống."
+    },
+    {
+     "text": "Hồi viết phần này, bạn đinh ninh là không ghi key thì Kafka tự chia đều, dòng này quyển đầu, dòng sau quyển giữa, cứ thế xoay vòng."
+    },
+    {
+     "text": "Mình nhìn lại sổ thì không phải vậy."
+    },
+    {
+     "text": "Một trăm ba mươi hai dòng đầu tiên của buổi vào hết quyển đầu."
+    },
+    {
+     "text": "Hai quyển kia trắng tinh."
+    },
+    {
+     "text": "Đó là vì bên gửi muốn gom nhiều dòng đi chung một chuyến cho đỡ tốn công."
+    },
+    {
+     "text": "Nó chọn đại một quyển rồi bám lấy, ghi đủ một lượng dữ liệu mới đổi sang quyển khác."
+    },
+    {
+     "text": "Dòng của mình ngắn ngủn nên hơn trăm dòng nó mới đổi."
+    },
+    {
+     "text": "Vậy nên ba bếp dư sức mà vẫn có lúc hơn trăm dòng nằm đợi ở một quyển."
+    },
+    {
+     "text": "Còn đơn ba mươi tám thì xui đúng chỗ giao nhau."
+    },
+    {
+     "text": "Lúc khách đặt món, ứng dụng còn đang bám quyển đầu."
+    },
+    {
+     "text": "Lúc khách bấm hủy, nó vừa đổi sang quyển giữa."
+    },
+    {
+     "text": "Mà đó mới là một máy gửi thôi."
+    },
+    {
+     "text": "Quán thật đâu chỉ chạy ứng dụng trên một máy."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "empty_key",
+    "refs": [],
+    "short_title": "Khi để trống key",
+    "cover": 0.471
+   },
+   "direction": "Thẻ đơn có ô key trống. Thẻ đổ liền vào quyển 0 tới 132 dòng, hai quyển kia trắng. Luồng thẻ đổi sang quyển 1, thẻ hủy của đơn 38 rơi theo."
+  },
+  {
+   "id": "lac-ma-chua-sai",
+   "type": "explain",
+   "duration": 52,
+   "title": [
+    "Lạc quyển, chưa chắc sai"
+   ],
+   "takeaway": "Lạc quyển, chưa chắc sai",
+   "beats": [
+    {
+     "text": "Mình cho ứng dụng đặt món chạy trên ba máy, như ngoài đời hay làm."
+    },
+    {
+     "text": "Khách bấm đặt thì trúng máy này, bấm hủy lại trúng máy kia."
+    },
+    {
+     "text": "Mà mỗi máy tự chọn quyển theo ý nó."
+    },
+    {
+     "text": "Lần này có tới một trăm tám mươi đơn bị xé ra nhiều quyển, ba phần tư số khách."
+    },
+    {
+     "text": "Vậy mà đếm lại, chỉ có tám mươi hai đơn bị làm sai thứ tự."
+    },
+    {
+     "text": "Gần trăm đơn còn lại cũng bị xé, sao không hề hấn gì?"
+    },
+    {
+     "text": "Vì dòng đặt của họ may mắn rơi vào quyển vắng, ghi xong là được đọc liền."
+    },
+    {
+     "text": "Lúc dòng hủy tới thì tên họ đã nằm trên bảng rồi."
+    },
+    {
+     "text": "Muốn sai thì phải đủ hai chuyện cùng lúc: đơn bị xé, và dòng đi trước lại kẹt trong một quyển đang ứ."
+    },
+    {
+     "text": "Chỗ này mới đáng sợ."
+    },
+    {
+     "text": "Mình ép khách bấm hủy sau một giây nên lỗi hiện ra hàng loạt."
+    },
+    {
+     "text": "Ngoài đời, khách đặt xong vài phút sau mới hủy, bếp lại không ứ, thì có khi cả tháng không ai thấy gì."
+    },
+    {
+     "text": "Rồi đúng hôm đông nhất, bàn đồ ăn kia mới được bưng ra."
+    },
+    {
+     "text": "Lỗi đã có sẵn từ ngày đầu, chỉ chờ một hôm đông khách."
+    },
+    {
+     "text": "Giờ sửa nó ở đâu?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "three_machines",
+    "refs": [],
+    "short_title": "Lạc quyển, chưa chắc sai",
+    "cover": 0.33
+   },
+   "direction": "Ba máy gửi cùng đổ vào ba quyển. 240 ô: 180 ô viền vàng, trong đó 82 ô chuyển đỏ."
+  },
+  {
+   "id": "ghi-ma-don",
+   "type": "explain",
+   "duration": 51,
+   "title": [
+    "Key là mã đơn"
+   ],
+   "takeaway": "Key là mã đơn",
+   "beats": [
+    {
+     "text": "Có người sẽ bảo, dặn bếp cẩn thận hơn, gặp dòng hủy của đơn chưa thấy thì ghi tạm ra giấy."
+    },
+    {
+     "text": "Cách đó cũng có lý."
+    },
+    {
+     "text": "Nhưng gỡ từ chỗ ghi thì nhẹ hơn."
+    },
+    {
+     "text": "Bạn điền mã đơn vào cái ô key đang trống."
+    },
+    {
+     "text": "Khách vẫn bấm y như cũ, ứng dụng vẫn chạy ba máy, bếp không sửa chữ nào."
+    },
+    {
+     "text": "Hết buổi, cái bảng trắng trơn."
+    },
+    {
+     "text": "Không đơn nào bị xé, khách nào hủy rồi thì bếp không nấu nữa."
+    },
+    {
+     "text": "Chạy lại lượt nữa cũng vậy."
+    },
+    {
+     "text": "Hàng chờ cũng dễ thở hơn hẳn."
+    },
+    {
+     "text": "Ba quyển có quyển dày quyển mỏng, nhưng quyển nào cũng có việc."
+    },
+    {
+     "text": "Để ý xem mình vừa nói gì với Kafka."
+    },
+    {
+     "text": "Mình đâu có dặn nó xếp cả buổi trưa thành một hàng."
+    },
+    {
+     "text": "Key chỉ là một lời dặn: mấy dòng này là người một nhà, đừng tách chúng ra."
+    },
+    {
+     "text": "Chị quản lý vui, sếp cũng vui."
+    },
+    {
+     "text": "Sếp còn hứng lên: vậy bữa nào đông, anh thêm một quyển nữa cho nhanh nhé?"
+    },
+    {
+     "text": "Bạn gật bừa, nghĩ bụng có key lo hết rồi."
+    },
+    {
+     "text": "Cái gật đó lát nữa bạn sẽ thấy tiếc."
+    },
+    {
+     "text": "Còn bây giờ thì có điện thoại, từ khách sộp nhất của quán."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "order_key",
+    "refs": [],
+    "short_title": "Key là mã đơn",
+    "cover": 0.219
+   },
+   "direction": "Ô key trống được điền mã đơn. Ba thẻ của một đơn cùng rơi vào một quyển. Lưới 240 ô tắt hết."
+  },
+  {
+   "id": "tram-suat",
+   "type": "explain",
+   "duration": 43,
+   "title": [
+    "Công ty đặt trăm suất"
+   ],
+   "takeaway": "Công ty đặt trăm suất",
+   "beats": [
+    {
+     "text": "Gần quán có một công ty, trưa nào cũng đặt trăm suất cho năm tầng nhân viên."
+    },
+    {
+     "text": "Họ chỉ có một yêu cầu: suất nào đặt trước thì phải ra trước."
+    },
+    {
+     "text": "Tuần rồi có người đặt sớm mà ăn sau, phàn nàn dữ lắm."
+    },
+    {
+     "text": "Bạn vừa sửa xong vụ kia nên tự tin."
+    },
+    {
+     "text": "Các dòng phải theo thứ tự với nhau thì cho chung một key, chứ gì nữa."
+    },
+    {
+     "text": "Ở đây cả trăm suất đều phải theo thứ tự với nhau."
+    },
+    {
+     "text": "Vậy lấy luôn mã công ty làm key, trăm suất vào một quyển, một người bếp đọc từ trên xuống."
+    },
+    {
+     "text": "Mình dựng một buổi trưa để thử."
+    },
+    {
+     "text": "Sáu giây, hai trăm bốn mươi suất."
+    },
+    {
+     "text": "Một trăm suất của công ty dồn vào khoảng giữa buổi, phần còn lại là khách lẻ gọi rải rác, vẫn dùng mã đơn như vừa sửa."
+    },
+    {
+     "text": "Buổi này bếp đọc tới đâu nấu luôn tới đó."
+    },
+    {
+     "text": "Thứ tự thì đúng y như công ty muốn."
+    },
+    {
+     "text": "Nhưng ở ngoài quầy, có người bắt đầu khó chịu."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "company",
+    "refs": [],
+    "short_title": "Công ty đặt trăm suất",
+    "cover": 0.762
+   },
+   "direction": "Tòa nhà năm tầng sáng đèn. Trăm thẻ suất ăn đi về quán. Ô key được điền mã công ty."
+  },
+  {
+   "id": "quyen-phinh",
+   "type": "explain",
+   "duration": 55,
+   "title": [
+    "Một quyển phình ra"
+   ],
+   "takeaway": "Một quyển phình ra",
+   "beats": [
+    {
+     "text": "Chị Lan với anh Phú đứng cạnh nhau, tình cờ bấm đặt món gần như cùng lúc."
+    },
+    {
+     "text": "Chị Lan bấm trước, sớm hơn chưa tới một cái chớp mắt."
+    },
+    {
+     "text": "Món của anh Phú xong gần như tức thì."
+    },
+    {
+     "text": "Còn chị Lan đợi gần ba giây, tức là gần nửa cái giờ trưa thu nhỏ này."
+    },
+    {
+     "text": "Chị vào quầy hỏi rất nhẹ nhàng: em ơi, chị làm gì sai à?"
+    },
+    {
+     "text": "Bạn mở sổ ra."
+    },
+    {
+     "text": "Từ lúc công ty bắt đầu đặt, quyển đầu dày lên thấy rõ, có lúc năm mươi lăm suất đợi."
+    },
+    {
+     "text": "Hai quyển kia chưa bao giờ quá sáu."
+    },
+    {
+     "text": "Người bếp ôm quyển đầu làm không ngẩng mặt lên, hai người còn lại thì ngồi chơi nhiều hơn là làm."
+    },
+    {
+     "text": "Mã đơn của chị Lan tính ra trúng ngay quyển đầu."
+    },
+    {
+     "text": "Chị không quen ai trong công ty kia, cũng chẳng đòi thứ tự gì, chỉ xui là đứng sau lưng họ."
+    },
+    {
+     "text": "Cả buổi có ba mươi tám khách lẻ phải đợi hơn một giây như vậy."
+    },
+    {
+     "text": "Dân trong nghề gọi cảnh này là partition nóng, một quyển nóng rực trong khi mấy quyển bên cạnh nguội tanh."
+    },
+    {
+     "text": "Bạn có mở mười quyển, trăm suất kia vẫn chui vào đúng một chỗ."
+    },
+    {
+     "text": "Vậy là cái key này to quá."
+    },
+    {
+     "text": "Thử cắt nó ra cho thật nhỏ xem."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "hot_partition",
+    "refs": [],
+    "short_title": "Một quyển phình ra",
+    "cover": 0.431
+   },
+   "direction": "Hai khách bấm cách nhau hai phần trăm giây, đơn 171 và 172. Phát lại lượt thật: quyển 0 dày lên, 55 dòng đợi. Hai đồng hồ: 2,9 giây và dưới 0,1 giây."
+  },
+  {
+   "id": "cat-nho-qua",
+   "type": "explain",
+   "duration": 37,
+   "title": [
+    "Cắt nhỏ, mất thứ tự"
+   ],
+   "takeaway": "Cắt nhỏ, mất thứ tự",
+   "beats": [
+    {
+     "text": "Bạn cho suất của công ty dùng mã đơn, giống hệt khách lẻ."
+    },
+    {
+     "text": "Trăm suất tản ra khắp ba quyển, và hàng chờ xẹp xuống ngay."
+    },
+    {
+     "text": "Ai cũng vậy, chờ lâu nhất chỉ chừng ba phần mười giây."
+    },
+    {
+     "text": "Khách vừa ngừng gọi thì bếp cũng vừa xong việc."
+    },
+    {
+     "text": "Đang mừng thì công ty gọi."
+    },
+    {
+     "text": "Trong một trăm suất, có hai mươi chín suất bị suất đặt sau vượt lên."
+    },
+    {
+     "text": "Đúng cái chuyện họ đã dặn phải tránh từ đầu."
+    },
+    {
+     "text": "Cũng phải thôi. Mỗi suất giờ là một key riêng, tức là mình vừa nói với Kafka rằng suất nào đi đường nấy, không ai cần đi với ai."
+    },
+    {
+     "text": "Nó làm đúng lời mình nói."
+    },
+    {
+     "text": "Key to thì kẹt, key nhỏ thì loạn."
+    },
+    {
+     "text": "Tới đây dễ nản, tưởng là phải chọn một bên mà chịu."
+    },
+    {
+     "text": "Nhưng có một câu mà từ đầu tới giờ bạn chưa hỏi công ty."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "split_small",
+    "refs": [],
+    "short_title": "Cắt nhỏ, mất thứ tự",
+    "cover": 0.496
+   },
+   "direction": "Trăm thẻ tản ra ba quyển, hàng chờ xẹp. Rồi 29 thẻ của công ty nháy vàng vì bị vượt."
+  },
+  {
+   "id": "hoi-lai",
+   "type": "explain",
+   "duration": 54,
+   "title": [
+    "Thứ tự để làm gì?"
+   ],
+   "takeaway": "Thứ tự để làm gì?",
+   "beats": [
+    {
+     "text": "Bạn gọi lại cho họ: chị ơi, bên chị cần đúng thứ tự để làm gì vậy?"
+    },
+    {
+     "text": "Chị bên kia cười."
+    },
+    {
+     "text": "À, cơm đưa tới thì tụi chị mang lên theo từng tầng."
+    },
+    {
+     "text": "Người cùng tầng ngồi ăn chung, ai đặt trước mà thấy người đặt sau cầm hộp cơm thì khó chịu."
+    },
+    {
+     "text": "Chứ tầng hai với tầng năm có thấy mặt nhau đâu mà so."
+    },
+    {
+     "text": "Bạn dò lại hai mươi chín suất hồi nãy, xem ai vượt ai."
+    },
+    {
+     "text": "Chỉ có chín suất bị chính người cùng tầng vượt."
+    },
+    {
+     "text": "Còn lại là tầng này vượt tầng kia, có ai biết đâu mà buồn."
+    },
+    {
+     "text": "Té ra chưa bao giờ có một hàng trăm người cả."
+    },
+    {
+     "text": "Có năm hàng, mỗi tầng một hàng."
+    },
+    {
+     "text": "Bạn đổi key thành mã công ty kèm số tầng, rồi chạy lại buổi trưa đó."
+    },
+    {
+     "text": "Trong từng tầng, không suất nào bị vượt."
+    },
+    {
+     "text": "Người chờ lâu nhất cũng chỉ hơn nửa giây, và không còn ai phải đợi như chị Lan nữa."
+    },
+    {
+     "text": "Mà năm tầng ấy chia vào ba quyển cũng chẳng đều, có quyển không được tầng nào."
+    },
+    {
+     "text": "Key đâu biết nhìn xem quyển nào đang rảnh."
+    },
+    {
+     "text": "May là chừng đó đã đủ hết kẹt."
+    },
+    {
+     "text": "Bạn mang kết quả lên khoe sếp, và sếp nhớ ngay tới cái gật đầu hôm nọ."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "ask_again",
+    "refs": [],
+    "short_title": "Thứ tự để làm gì?",
+    "cover": 0.585
+   },
+   "direction": "Xe đẩy cơm dừng ở từng tầng. Trong 29 thẻ bị vượt, 9 thẻ bị người cùng tầng vượt. Key ghép: công ty và tầng."
+  },
+  {
+   "id": "nho-ma-du",
+   "type": "explain",
+   "duration": 44,
+   "title": [
+    "Gom vừa đủ"
+   ],
+   "takeaway": "Gom vừa đủ",
+   "beats": [
+    {
+     "text": "Sếp bảo: hay quá, quán đang đông đây, thêm luôn cho anh quyển thứ tư nhé, thêm trong giờ bán cũng được."
+    },
+    {
+     "text": "Bạn chưa kịp trả lời thì sếp hỏi thêm: mà lần sau gặp khách khác, làm sao em biết phải lấy cái gì làm key?"
+    },
+    {
+     "text": "Bạn đáp: em sẽ hỏi trước, những việc nào mà làm ngược là có người chịu thiệt."
+    },
+    {
+     "text": "Rồi em gom đúng những việc đó lại, không gom thêm."
+    },
+    {
+     "text": "Với chuyện đặt rồi hủy, nhóm đó là một đơn."
+    },
+    {
+     "text": "Với công ty này, nhóm đó là một tầng."
+    },
+    {
+     "text": "Sếp vặn lại: thế có anh nào đang đặt ở tầng hai rồi chuyển chỗ lên tầng năm thì sao?"
+    },
+    {
+     "text": "Câu này hay. Mình chưa chạy thử, nhưng tầng đổi thì key đổi, những dòng sau có thể sang quyển khác, và lại lạc nhau y như đơn ba mươi tám."
+    },
+    {
+     "text": "Nên key phải là thứ ít thay đổi trong lúc công việc còn dở."
+    },
+    {
+     "text": "Còn mã đơn thì chẳng bao giờ đổi."
+    },
+    {
+     "text": "Vậy key là mã đơn rồi, thêm một quyển sổ thì có gì mà sợ?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "smallest_group",
+    "refs": [],
+    "short_title": "Gom vừa đủ",
+    "cover": 0.536
+   },
+   "direction": "Ba vòng tròn lồng nhau: công ty, tầng, đơn. Rồi một người bước từ tầng 2 sang tầng 5."
+  },
+  {
+   "id": "quyen-thu-tu",
+   "type": "explain",
+   "duration": 39,
+   "title": [
+    "Thêm quyển thứ tư"
+   ],
+   "takeaway": "Thêm quyển thứ tư",
+   "beats": [
+    {
+     "text": "Kafka cho thêm quyển ngay lúc đang chạy, không cần đóng cửa."
+    },
+    {
+     "text": "Mình thử đúng như sếp muốn."
+    },
+    {
+     "text": "Mình lấy lại buổi khách nào cũng đặt rồi hủy, key là mã đơn đàng hoàng."
+    },
+    {
+     "text": "Lần này khách bấm nhanh gấp đôi, bếp làm không kịp nên hàng chờ cứ dài ra."
+    },
+    {
+     "text": "Người bếp thứ tư đã đứng sẵn, chỉ thiếu sổ."
+    },
+    {
+     "text": "Tới giữa buổi, mình thêm quyển thứ tư."
+    },
+    {
+     "text": "Thêm xong cũng chưa đỡ ngay."
+    },
+    {
+     "text": "Phải năm, sáu giây sau người thứ tư mới được giao sổ."
+    },
+    {
+     "text": "Mình chạy hai lượt, có lượt cả buổi chẳng xong sớm hơn chút nào."
+    },
+    {
+     "text": "Và cuối buổi, trên bảng còn tám đơn."
+    },
+    {
+     "text": "Tám khách đã hủy, món vẫn ra."
+    },
+    {
+     "text": "Key ghi đầy đủ, không dòng nào bỏ trống."
+    },
+    {
+     "text": "Còn một buổi y hệt mà giữ nguyên ba quyển, thì không đơn nào sai."
+    },
+    {
+     "text": "Lỗi cũ quay lại, mà lần này bạn chẳng quên gì hết."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "fourth_book",
+    "refs": [],
+    "short_title": "Thêm quyển thứ tư",
+    "cover": 0.782
+   },
+   "direction": "Hàng chờ dài ra ở ba quyển. Bếp thứ tư đứng đợi. Quyển 3 xuất hiện giữa buổi. Lưới đơn hiện lại 8 ô đỏ."
+  },
+  {
+   "id": "don-151",
+   "type": "explain",
+   "duration": 53,
+   "title": [
+    "Đơn 151 đổi quyển"
+   ],
+   "takeaway": "Đơn 151 đổi quyển",
+   "beats": [
+    {
+     "text": "Mình lần theo đơn một trăm năm mươi mốt, thấy y như đơn ba mươi tám."
+    },
+    {
+     "text": "Dòng đặt nằm ở quyển cuối, còn đang xếp hàng."
+    },
+    {
+     "text": "Dòng hủy lại sang quyển giữa."
+    },
+    {
+     "text": "Khoan đã, quyển giữa là quyển cũ mà?"
+    },
+    {
+     "text": "Thêm quyển mới thì mấy quyển cũ phải y nguyên chứ."
+    },
+    {
+     "text": "Không phải vậy. Ứng dụng biến key thành một con số thật to, chia cho số quyển, rồi lấy phần dư."
+    },
+    {
+     "text": "Chẳng hạn số mười, chia ba thì dư một, chia bốn lại dư hai."
+    },
+    {
+     "text": "Đếm cả buổi thì ba phần tư số mã đơn đổi chỗ, mà nhiều mã chỉ nhảy loanh quanh giữa mấy quyển cũ."
+    },
+    {
+     "text": "Còn những dòng đã ghi thì nằm yên, Kafka không dời chúng đi đâu cả."
+    },
+    {
+     "text": "Đơn nào xong xuôi trước lúc đổi thì không sao."
+    },
+    {
+     "text": "Đơn nào bắt đầu sau khi các máy đều thấy quyển mới cũng không sao."
+    },
+    {
+     "text": "Chỉ những người đang đặt dở mới có thể dính, dòng đầu ở nhà cũ, dòng cuối sang nhà mới."
+    },
+    {
+     "text": "Tám người kia là như vậy."
+    },
+    {
+     "text": "Cùng key thì cùng quyển, câu đó vẫn đúng."
+    },
+    {
+     "text": "Chỉ là nó có một vế nhỏ hay bị quên: miễn là số quyển đừng đổi."
+    },
+    {
+     "text": "Vậy muốn thêm quyển mà không ai dính thì làm thế nào?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "order_151",
+    "refs": [],
+    "short_title": "Đơn 151 đổi quyển",
+    "cover": 0.184
+   },
+   "direction": "Phát lại lượt chạy thật. Đơn 151: đặt ở quyển 2 dòng 161, thêm ở dòng 170. Quyển 3 mở ra, dòng hủy rơi vào quyển 1 và được đọc trước."
+  },
+  {
+   "id": "lam-het-so-cu",
+   "type": "explain",
+   "duration": 51,
+   "title": [
+    "Làm hết sổ cũ"
+   ],
+   "takeaway": "Làm hết sổ cũ",
+   "beats": [
+    {
+     "text": "Tám đơn kia sai vì dòng cũ còn nằm chờ mà dòng mới đã sang chỗ khác."
+    },
+    {
+     "text": "Vậy thì đừng để còn dòng cũ nào nằm chờ."
+    },
+    {
+     "text": "Mình thử thêm một buổi."
+    },
+    {
+     "text": "Tới giữa chừng thì ngừng nhận đơn, để bếp làm cho hết ba quyển đang có."
+    },
+    {
+     "text": "Hết rồi mới thêm quyển thứ tư, đợi mọi bên cùng thấy đủ bốn quyển, rồi mở cửa nhận tiếp."
+    },
+    {
+     "text": "Mã đơn vẫn đổi chỗ y như trước."
+    },
+    {
+     "text": "Nhưng không ai bị sai, vì lúc dòng hủy được ghi thì dòng đặt đã nằm trên bảng từ lâu."
+    },
+    {
+     "text": "Cái giá là hơn năm giây rưỡi khách bấm mà không đặt được."
+    },
+    {
+     "text": "Chỉ mất chừng đó là nhờ mình đã chỉnh cho ứng dụng với bếp cứ hai giây lại hỏi Kafka xem có quyển mới chưa."
+    },
+    {
+     "text": "Cứ để mặc định thì có khi năm phút sau mới biết, cái này mình chưa thử."
+    },
+    {
+     "text": "Nên tốt nhất là đừng để phải thêm."
+    },
+    {
+     "text": "Hôm mở bộ sổ, bạn nghĩ luôn tới ngày đông nhất của năm sau, rồi mở dư ra một ít."
+    },
+    {
+     "text": "Dư thì một người ôm hai quyển cũng được."
+    },
+    {
+     "text": "Còn thiếu thì tới lúc cần thêm, thường cũng là lúc quán đông nhất và sổ cũ đang dày nhất."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "drain_first",
+    "refs": [],
+    "short_title": "Làm hết sổ cũ",
+    "cover": 0.257
+   },
+   "direction": "Cửa nhận đơn đóng, ba quyển cũ cạn dần về 0, quyển 3 mở ra, cửa mở lại. Đồng hồ khách đợi 5,6 giây."
+  },
+  {
+   "id": "doc-lai",
+   "type": "explain",
+   "duration": 54,
+   "title": [
+    "Trước đó có ai nữa?"
+   ],
+   "takeaway": "Trước đó có ai nữa?",
+   "beats": [
+    {
+     "text": "Mấy hôm sau, bạn ngồi lại với chị quản lý, trả lời cái câu chị hỏi hôm đó: khách hủy rồi sao bếp vẫn nấu."
+    },
+    {
+     "text": "Dòng hủy có tới bếp, chị ạ."
+    },
+    {
+     "text": "Nó tới sớm quá, lúc dòng đặt còn kẹt ở quyển khác."
+    },
+    {
+     "text": "Em quên nói với Kafka là hai dòng đó phải đi cùng nhau, giờ em nói rồi."
+    },
+    {
+     "text": "Còn sếp mà muốn thêm quyển thì chị nhắc giúp em, đừng thêm giữa giờ trưa."
+    },
+    {
+     "text": "Chị gật đầu, rồi hỏi thêm một câu: thế trước hôm đó, còn bàn nào bị nấu oan như vậy nữa không em?"
+    },
+    {
+     "text": "Bạn định nói là không biết."
+    },
+    {
+     "text": "Rồi bạn nhớ ra, sổ của những hôm trước vẫn còn đó."
+    },
+    {
+     "text": "Đọc xong thì chữ có mất đi đâu."
+    },
+    {
+     "text": "Chỉ cần viết một ứng dụng nhỏ, lật lại từ trang đầu, dò xem đơn nào có dòng hủy nằm khác quyển với dòng đặt, rồi gọi hỏi từng người."
+    },
+    {
+     "text": "Vừa đặt tay lên bàn phím, bạn khựng lại."
+    },
+    {
+     "text": "Bếp cũng đang đọc chính bộ sổ này."
+    },
+    {
+     "text": "Lỡ mình kéo nhầm dải đánh dấu của bếp, thì cả quán nấu lại từ đầu tuần à?"
+    },
+    {
+     "text": "Bài sau mình kể tiếp."
+    },
+    {
+     "text": "Còn bạn nào muốn tự tay làm lạc một đơn như hôm nay thì chạy lại được, hướng dẫn mình để ở phần mô tả."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "before_that",
+    "refs": [],
+    "short_title": "Trước đó có ai nữa?",
+    "cover": 0.793
+   },
+   "direction": "Bàn trống giờ có khách mới. Chồng sổ cũ. Một dải đánh dấu trượt ngược lên đầu quyển, dải của bếp đứng yên với dấu hỏi."
+  }
+ ]
+}

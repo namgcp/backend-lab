@@ -1,0 +1,2 @@
+spring.kafka.listener.ack-mode: manual_immediate
+lab.style: bao-sau

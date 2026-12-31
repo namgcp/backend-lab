@@ -101,6 +101,8 @@ class Page:
         self.cuts = []
 
     def box(self, x, y, w, h, fill=None, r=18, line=None, width=0):
+        if w * S < 1 or h * S < 1:  # hình đang thu nhỏ tới mất hẳn
+            return
         self.d.rounded_rectangle([v * S for v in (x, y, x + w, y + h)], r * S, fill, line, width * S)
 
     def disc(self, x, y, r, fill=None, line=None, width=0):
@@ -120,6 +122,8 @@ class Page:
         value = str(value)
         if count:
             self.words += value.split()
+        if size < 1:  # thẻ đang thu nhỏ tới mất hẳn
+            return
         f = font(size, index)
         if f.getlength(value) > 1760 * S:
             raise ValueError(f"Dòng chữ quá dài: {value}")
@@ -164,7 +168,7 @@ class Page:
         else:
             self.poly([(x - 10, y + 76), (x - 10, y + 104), (x + 15, y + 90)], WHITE)
 
-    def kitchen(self, x, y, on=True, t=0.0, s=1.0):
+    def kitchen(self, x, y, on=True, t=0.0, s=1.0, busy=True):
         body = WHITE if on else mix(NIGHT, INK, .35)
         self.box(x - 170 * s, y - 100 * s, 340 * s, 270 * s, body, 16, INK, 6)
         for i in range(6):
@@ -178,7 +182,8 @@ class Page:
         self.box(x - 72 * s, y + 22 * s, 144 * s, 90 * s, pot, 14)
         self.box(x - 92 * s, y + 38 * s, 184 * s, 14 * s, pot, 7)
         if on:
-            self.steam(x, y + 4 * s, t)
+            if busy:
+                self.steam(x, y + 4 * s, t)
         else:
             self.line([(x - 30, y - 38), (x + 30, y - 38), (x - 30, y + 2), (x + 30, y + 2)], mix(PAPER, NIGHT, .3), 6)
 
@@ -274,7 +279,7 @@ class Page:
     def finish(self):
         if len(self.words) > MAX_WORDS:
             raise ValueError(f"{len(self.words)} từ trên hình, vượt {MAX_WORDS}: {' '.join(self.words)}")
-        return self.im.resize((1920, 1080), Image.LANCZOS)
+        return self.im.reduce(S)  # Trung bình ô S×S: nhanh hơn LANCZOS khoảng mười lần, mắt thường không phân biệt được.
 
 
 COLORS = {"none": mix(PAPER, INK, .09), "ok": GREEN, "fail": RED, "wait": AMBER}

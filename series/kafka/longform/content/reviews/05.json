@@ -1,0 +1,95 @@
+{
+  "episode": 5,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "05/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Chú Thịnh dẫn cả họ tới quán mừng thọ mẹ mà quán không có đơn",
+        "B": "Phá án: file ghi tên mới mà khách vẫn chờ món, ai nói dối",
+        "C": "Khoa đứng khoanh tay cạnh bếp ngập đơn và bị tưởng là lười"
+      },
+      "votes": {
+        "nguoi_moi": "A",
+        "ky_su": "C",
+        "nguoi_luot": "A",
+        "bien_tap": "C"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 7.5,
+          "ky_su": 8,
+          "nguoi_luot": 8,
+          "bien_tap": 8
+        },
+        "B": {
+          "nguoi_moi": 6.5,
+          "ky_su": 7.5,
+          "nguoi_luot": 7,
+          "bien_tap": 7.5
+        },
+        "C": {
+          "nguoi_moi": 7,
+          "ky_su": 8.5,
+          "nguoi_luot": 7.5,
+          "bien_tap": 8.5
+        }
+      },
+      "selected": "C",
+      "note": "Phiếu 2–2, trung bình bằng nhau (7,875). Người soạn chọn khung C và ghép bữa tiệc của A vào nửa sau.",
+      "must_fix": [
+        "Dòng nhắc thiếu chữ s chỉ có ở phần Spring chuyển nguyên cho Kafka",
+        "Địa chỉ sai: cảnh báo có ngay, mười giây là lúc bỏ cuộc",
+        "Năm trăm của mặc định trùng năm trăm của biến môi trường, phải nói rõ",
+        "Cảnh địa chỉ chen sau khi truyện đã xong",
+        "Câu “năm phần trăm giây”, “thành không” dễ nghe nhầm"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "05/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Cảnh 9 lạc mạch, lộ trước cú bất ngờ; rút và nối lại",
+        "Cảnh 1 chưa nói đây là quán hai, chỏi ba quyển của bài 04",
+        "Cảnh 4 câu nhãn làm tên nhóm gây cãi",
+        "Các câu số dễ nghe nhầm ở cảnh 2 và 13"
+      ]
+    },
+    {
+      "round": 3,
+      "reviewed": "05/v2/FINAL.md và hình từng câu",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 9,
+        "nguoi_luot": 8.5,
+        "bien_tap": 8.5
+      },
+      "must_fix": [
+        "Câu mở “ở quán hai sếp mới mở” nghe thành hai sếp",
+        "Cảnh 14 “số” và “sổ” dồn sát, đổi thành “mức”"
+      ]
+    },
+    {
+      "round": 4,
+      "reviewed": "05/v3/FINAL.md và hình đã sửa",
+      "scores": {
+        "nguoi_moi": 9,
+        "ky_su": 9.5,
+        "nguoi_luot": 9,
+        "bien_tap": 9
+      },
+      "must_fix": [],
+      "script_sha": "5f37b589cee922ac2f8405b265b41cbbcb1d32584d97b7d7608367ed0cb4ceb6",
+      "note": "Sau vòng này chỉ sửa góp ý nhỏ: một câu cảnh 2 theo đúng câu biên tập đề nghị, dòng ghi hình cảnh 9, tờ lịch cảnh 3, dấu X cảnh 13."
+    }
+  ]
+}
