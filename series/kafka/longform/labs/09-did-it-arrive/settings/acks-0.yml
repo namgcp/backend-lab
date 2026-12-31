@@ -1,0 +1,2 @@
+# Gửi rồi thôi, không đợi Kafka trả lời.
+spring.kafka.producer.acks: 0

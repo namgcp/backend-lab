@@ -1,0 +1,166 @@
+# Cùng một câu báo lỗi, một tô rồi hai tô: Kafka đã nhận đơn chưa?
+
+Góc mở: hai tấm ảnh chụp màn hình của hai tối, cùng một dòng chữ đỏ, giống nhau từng chữ. Tối thứ Ba bấm lại thì có một tô, tối thứ Năm bấm lại thì có hai tô. Lần theo dấu của từng tối để tìm chỗ khác nhau.
+
+## 1 · hai-tam-anh · Hai tấm ảnh · two_screenshots
+Hình: Hai điện thoại đặt cạnh nhau, "thứ Ba" và "thứ Năm", cùng một dòng chữ đỏ. Kính lúp rà qua từng chữ. Dưới tấm trái một tô, dưới tấm phải hai tô.
+Trưa thứ Sáu, chị Thu đặt điện thoại lên quầy, mở hai tấm ảnh chụp màn hình cho bạn coi.
+Tấm thứ nhất chụp tối thứ Ba. Tấm thứ hai chụp tối thứ Năm. Cùng một dòng chữ đỏ: lỗi rồi, mời đặt lại. Bạn phóng to lên so, giống nhau tới dấu phẩy.
+Cả hai tối, chị đều đặt một tô hủ tiếu giao về nhà cho con gái, là cô bé đeo cặp bữa trước ngồi trước cái bàn trống. Cả hai tối, chị đều làm đúng theo dòng chữ đỏ, là bấm lại thêm một lần.
+Tối thứ Ba, con bé nhận một tô. Tối thứ Năm, nó nhận hai tô, gọi cho mẹ hỏi: mẹ đặt cho ai nữa vậy?
+Chị Thu làm ở bệnh viện, ngày nào cũng ngó phim chụp. Chị nói: hai tấm phim y chang nhau mà ra hai bệnh thì chị chịu. Em nhìn vô đâu mà biết tối nào bấm lại được, tối nào đừng?
+Phần mềm của quán là do bạn viết. Dòng chữ đỏ đó cũng chính tay bạn gõ. Vậy mà bạn chưa biết trả lời chị sao.
+
+## 2 · duoi-ham-xe · Kẹt ở khúc nào? · two_legs
+Hình: Tối thứ Ba, chị Thu dưới hầm xe, Khoa cầm ống nghe. Đường của đơn có hai khúc: điện thoại tới ứng dụng sáng xanh, ứng dụng tới Kafka còn mờ.
+Khoa đứng kế bên, mặt hơi chột dạ. Tối thứ Ba, người nghe điện thoại của chị là cậu.
+Lúc đó chị đang đứng dưới hầm xe bệnh viện, sóng chập chờn, máy xoay vòng vòng. Chị hỏi có nên bấm lại không. Khoa dò quyển thì chưa thấy đơn, còn đang ú ớ thì chị nói: à, nó hết xoay rồi, nó kêu lỗi, mời đặt lại. Khoa mừng quá, đáp liền: vậy chị bấm lại đi chị.
+Tối đó êm xuôi. Nên qua thứ Năm, cũng dưới hầm xe đó, cũng dòng chữ đỏ đó, chị khỏi gọi hỏi ai.
+Khoa nói: vậy chắc tại sóng dưới hầm rồi anh.
+Bạn cầm tấm ảnh lên coi lại. Dòng chữ này nằm ở máy chủ của quán, phải có sóng thì nó mới về tới tay chị được. Nghĩa là ứng dụng đã nghe chị đặt món. Đơn kẹt ở khúc sau, từ ứng dụng qua tới Kafka, nơi giữ mấy quyển đơn.
+Khúc trước mà rớt, chắc người đứng đợi cũng khó xử y vậy, nhưng đó là mình suy ra thôi. Khúc sau mới là phần của quán, và khúc này mình dựng lại được.
+
+## 3 · nguoi-dua-thu · Tờ giấy hẹn · the_courier
+Hình: Ứng dụng trao thẻ đơn cho người đưa thư, nhận lại tờ giấy hẹn còn trống. Cầu gãy 8 giây, người đưa thư đứng canh, cầu nối lại, 16 thẻ qua hết. Đồng hồ thứ hai chạy tới 2 phút, giấy hẹn hiện chữ lỗi.
+Trong ứng dụng của bạn có thư viện Kafka, chuyên lo việc mang đơn đi gửi. Cứ hình dung nó là một người đưa thư.
+Bạn gọi lệnh send, tức là trao đơn cho người đó. Người đó đưa lại bạn một tờ giấy hẹn: chừng nào có kết quả, tôi ghi vào đây. Cầm được giấy hẹn chưa có nghĩa là đơn đã tới nơi. Quán từng vấp chỗ này rồi, nên bây giờ ứng dụng chịu khó chờ có kết quả mới nói với khách.
+Mà người đưa thư này lì lắm. Trên quán thu nhỏ, mình cho mạng đứt tám giây, giữa lúc mười sáu khách lần lượt đặt món. Cầu gãy thì người đó đứng canh, cầu nối lại thì đi tiếp. Khách nào cũng được nhận, mỗi đơn đúng một dòng trong quyển. Người xui nhất nhìn vòng xoay chừng chín giây.
+Khoa hỏi: còn cầu gãy hoài thì sao anh?
+Thì cũng tới lúc phải bỏ cuộc. Cái hạn đó tên là delivery timeout, không ai chỉnh gì thì nó là hai phút. Hết hai phút, tờ giấy hẹn ghi chữ lỗi, và ứng dụng đưa dòng chữ đỏ ra.
+Chị Thu nói: hèn gì chị đứng muốn tê chân.
+Vậy là cả hai tối, người đưa thư đều đã bỏ cuộc. Hai tấm ảnh vẫn chưa tách ra được.
+
+## 4 · loi-khai · Chữ "hoặc" · the_word_or
+Hình: Hai dòng log chồng khít lên nhau. Trên hình chỉ hiện "has not been sent" — "or" — "no response". Chữ "or" sáng lên.
+Chữ trên màn hình thì bạn viết cho khách đọc, tối nào cũng một câu, giống nhau là phải. Nhưng người đưa thư có để lại lời khai của mình, nằm trong log của ứng dụng.
+Bạn mở log tối thứ Ba. Rồi mở log tối thứ Năm, đặt sát bên. Cũng giống nhau từng chữ.
+Khoa chồm qua đọc, dịch ra: đơn đã quá hạn, chưa được gửi đi. Đó, nó nói chưa gửi đi mà.
+Chị Thu nheo mắt nhìn dòng tiếng Anh, rồi đặt ngón tay vào khúc giữa: em đọc sót một chữ.
+Nguyên câu là vầy. Đơn chưa được gửi đi, hoặc là, đã gửi mà chưa nghe ai trả lời.
+Bạn đã thấy câu này không biết bao nhiêu lần. Lần nào bạn cũng đọc như Khoa, nửa câu rồi thôi.
+Khoa hỏi: vậy rốt cuộc là chưa gửi, hay gửi rồi?
+Người đưa thư chỉ kể đúng những gì mình thấy, mà đứng ở chỗ đó thì chỉ thấy được chừng đó.
+Muốn biết thêm thì phải hỏi nhân chứng khác. Bạn với tay lấy quyển đơn.
+
+## 5 · lan-di-lan-ve · Làn đi, làn về · two_lanes
+Hình: Sợi dây tới Kafka tách hai làn. Bên trái cả hai làn đứt, quyển trống. Bên phải thẻ đơn chạy qua, quyển sáng một dòng, chỉ làn về bị cắt. Rồi bấm lại: trái 1 dòng, phải 2 dòng.
+Tối thứ Ba, trong quyển có một dòng của chị Thu, ghi sau lúc hiện chữ đỏ.
+Tối thứ Năm có hai dòng. Dòng dưới cũng ghi sau chữ đỏ. Còn dòng trên thì có trước chữ đỏ tới hai phút, gần như ngay lúc chị vừa bấm.
+Khoa nhìn sững: chưa báo lỗi mà nó đã vô quyển rồi?
+Mình dựng lại từng tối, rút cái hạn hai phút xuống còn sáu giây cho khỏi ngồi chờ. Đường tới Kafka có hai làn. Làn đi chở đơn, làn về chở câu trả lời.
+Tối đầu, mình cắt cả hai làn. Sáu giây sau báo lỗi, quyển trống trơn. Nối mạng, bấm lại, có một dòng, một tô.
+Tối sau, mình để yên làn đi, chỉ cắt làn về. Đơn chạy qua, Kafka ghi liền vào quyển, rồi nói vọng về: ghi rồi nghe. Câu đó rớt giữa đường. Sáu giây sau cũng báo lỗi, vẫn nguyên văn câu hồi nãy, chỉ khác cái tên quyển. Nối mạng, bấm lại, hai dòng, hai tô.
+Vậy là tối thứ Năm, gần hết thời gian xoay vòng vòng đó, ứng dụng ngồi đợi một câu mà Kafka đã nói xong từ lâu.
+
+## 6 · chua-biet · Em chưa biết · honest_answer
+Hình: Vách ngăn giữa: phía ứng dụng, hai cảnh giống hệt nhau. Phía sau vách, một quyển trống, một quyển có đơn. Chữ đỏ "mời đặt lại" mờ đi.
+Chị Thu hỏi: vậy lúc đó, đứng ở chỗ ứng dụng, có cách nào biết không em?
+Chỉ cầm câu lỗi đó thì không có cách nào hết. Một bên đơn chưa hề tới, một bên đơn tới rồi mà mất câu trả lời, và từ phía này nhìn qua, cả hai đều là im lặng.
+Khoa cãi: thì mở quyển ra dò, như mình vừa dò nè.
+Mình vừa dò là chuyện của mấy hôm trước. Còn ngay lúc đó mà chưa thấy trong quyển, thì có khi đơn vẫn đang trên đường.
+Nên hết giờ có nghĩa là: tôi không biết. Bấy lâu nay bạn cứ đọc nó thành: đơn chưa vào. Rồi bạn viết ra dòng chữ đỏ, mời người ta đặt lại. Tô thứ hai là từ lời mời đó mà ra.
+Bạn nói với chị Thu: câu chị hỏi bữa dưới hầm xe, đúng ra tụi em phải trả lời là em chưa biết.
+Chị gật đầu, coi bộ nhẹ người: ở chỗ chị cũng vậy thôi. Chưa có kết quả thì nói chưa có kết quả, chứ ai dám nói với người ta là không có bệnh.
+
+## 7 · chin-chuyen · Chín chuyến, một dòng · nine_trips
+Hình: Người đưa thư chạy qua làn đi chín lần, bộ đếm lên 9, thẻ luôn mang cùng một con số. Kafka nhìn số, lắc đầu, quyển chỉ sáng một dòng.
+Khoa vẫn còn ngồi dò cuộn ghi của buổi dựng lại tối thứ Năm. Tự nhiên cậu ngẩng lên: anh ơi, mới lần bấm đầu tiên thôi, mà đơn này tới Kafka chín lần lận.
+Đúng vậy. Gửi đi mà chẳng nghe trả lời, người đưa thư lại chạy qua gửi lại. Sáu giây chạy được chín chuyến, chuyến nào cũng tới nơi.
+Chị Thu bấm đốt ngón tay: khoan nghe. Máy gửi chín lần thì ra một dòng. Chị bấm có hai lần mà ra hai dòng?
+Mình đi từng nửa câu đó nghe. Nửa đầu trước: sao chín lần mà chỉ có một dòng?
+Lúc nhận đơn, người đưa thư đóng lên đó một con số thứ tự, rồi chín chuyến vẫn mang đúng con số đó. Kafka nhìn số, thấy ghi rồi thì khỏi ghi nữa, chỉ đáp lại: cái này có rồi.
+Làm đi làm lại mà kết quả vẫn y như một lần. Chữ idempotent, bữa trước cái kệ của Khoa có, thì người đưa thư này cũng có. Trong nghề gọi là idempotent producer, và nó được bật sẵn, bạn chưa từng phải đụng tay.
+Anh Sơn từ trong bếp nói vọng ra: đâu có, sao bên máy thử của anh nó ra chín dòng thiệt?
+
+## 8 · may-thu · Bấm một lần, chín dòng · nine_rows
+Hình: Máy thử của anh Sơn: một dấu tay, chữ đỏ, quyển dài ra chín dòng cùng mã. Đặt cạnh quyển của quán: một dòng. Mạng, Kafka lần lượt gạch khỏi danh sách nghi ngờ.
+Quán có một cái máy riêng để chạy thử, muốn sửa gì thì sửa ở đó trước. Hồi sáng anh Sơn đặt thử một ly cà phê trên máy đó, đúng lúc đường truyền trục trặc. Máy báo lỗi. Anh mở quyển thử ra thì thấy ly cà phê của mình nằm một hàng dài, chín dòng, cùng một mã đơn.
+Khoa hỏi: anh bấm lố tay hả?
+Anh Sơn giơ một ngón tay lên: anh thề, đúng một cái.
+Bạn tin anh. Mình dựng lại y vậy, bấm một lần, chặn hết câu trả lời, chạy hai lượt thì cả hai lượt đều ra chín dòng. Cũng sự cố đó, bên ứng dụng của quán chỉ có một dòng.
+Mạng hỏng giống nhau, Kafka cũng giống nhau. Vậy cái khác phải nằm ở người đưa thư.
+Bạn hỏi thẳng cái máy thử: cấu hình đang chạy là gì? Tới chỗ chống trùng, nó ghi: tắt.
+Khoa nhìn anh Sơn, anh Sơn nhìn Khoa. Ai tắt?
+Bạn lục hết lịch sử sửa đổi, đâu có ai tắt. Trong đó chỉ có một chỗ khác với quán, là một dòng ngắn ngủn nói về chuyện khác. Bên cạnh dòng đó là tên người sửa. Tên của bạn.
+
+## 9 · mot-chu-acks · Ai tắt nó? · quiet_switch
+Hình: Bạn xoay một núm nhỏ tên acks, từ all về 1. Phía sau lưng, đèn "chống trùng" tự tắt. Một mẩu giấy nhỏ rơi xuống giữa đống giấy. Tám khách dấu xanh, quyển chín dòng, dòng 5 hiện hai lần.
+Tuần trước, bạn nghe người ta bàn về acks, nên ghi vào máy thử một dòng coi sao.
+Acks là lời dặn dành cho Kafka: ghi tới mức nào thì trả lời tôi. Mặc định là all, mức kỹ nhất. Bạn hạ nó xuống số một. Khi có nhiều máy Kafka thì mấy mức này còn nhiều chuyện để nói, bữa khác mình kể.
+Còn đây là chuyện đi kèm. Muốn chống trùng thì acks phải là all. Bạn hạ xuống, thư viện liền tắt luôn chống trùng, lặng lẽ. Người đưa thư thôi đóng số, nên Kafka thấy chín chuyến là chín đơn lạ.
+Mà nó có nói đó chứ. Trong log có đúng một dòng, bằng giọng thông báo bình thường, và bạn đã lướt ngang qua.
+Khoa nói: ít ra anh Sơn còn thấy báo lỗi mà đi dò.
+Vậy thử nhẹ tay hơn. Tám khách, mỗi người bấm một lần, và mình chỉ làm mất đúng một câu trả lời. Người đưa thư gửi lại liền, êm ru. Cả tám người đều thấy quán đã nhận. Còn trong quyển thì có chín dòng, đơn thứ năm nằm đó hai lần.
+Màn hình đâu có báo gì lạ. Phải ngồi đếm quyển thì mới hay.
+
+## 10 · chu-xanh · Mười hai dấu xanh · twelve_green
+Hình: Mười hai điện thoại sáng xanh gần như cùng lúc với cú bấm. Người đưa thư bỏ thẻ vào khe rồi quay lưng đi. Quyển mở ra chỉ có sáu dòng.
+Chị Thu lướt ngược điện thoại, đưa ra một tấm ảnh cũ hơn, chữ xanh: quán đã nhận đơn của chị. Chị hỏi: vậy đỏ thì chưa biết, còn xanh thì chắc ăn hả em?
+Còn tùy mình chịu đợi cái gì rồi mới cho nó xanh.
+Acks còn một mức thấp nhất, nghĩa là dặn Kafka: khỏi trả lời. Người đưa thư bỏ đơn vào khe, quay lưng đi, ghi lên giấy hẹn: thành công.
+Mình cho mười hai khách đặt món kiểu đó, giữa chừng để mạng câm gần ba giây. Câm nghĩa là đường dây còn nguyên, mà nói gì vào cũng mất.
+Cả mười hai người thấy chữ xanh, nhanh như chớp. Mở quyển ra đếm, có sáu đơn.
+Sáu người kia đang ngồi lau đũa, chờ một món mà bếp chưa hề nghe tới. Ứng dụng cũng chẳng nhận được lỗi nào.
+Quán đã sửa ứng dụng thành chờ có câu trả lời rồi mới nói với khách. Mà dặn người ta khỏi trả lời, thì còn chờ được cái gì?
+Việc nào rơi mất vài cái cũng chẳng sao thì chọn mức đó được. Tô hủ tiếu của con người ta thì đừng. Cũng sự cố đó, để mặc định thì đủ mười hai đơn, người lâu nhất đợi chừng ba giây.
+Bạn xóa dòng mình đã ghi trên máy thử. Đèn chống trùng tự sáng lại.
+
+## 11 · noi-ba-lan · Gửi lại, bấm lại · three_taps
+Hình: Một ngón tay bấm ba lần, ba thẻ rời điện thoại, người đưa thư đóng ba con số khác nhau. Mạng nối lại, ba dòng vào quyển, ba tô trên bàn.
+Chị Thu vẫn chưa quên: còn nửa câu của chị đâu? Chị bấm hai lần, sao Kafka không nhận ra?
+Mình dựng một người khách sốt ruột hơn chị. Mạng đứt tám giây, người đó bấm liền ba lần, cách nhau vài giây. Mọi thứ để mặc định, chống trùng đang bật. Mạng nối lại thì cả ba lần đều được nhận. Ba dòng, ba tô.
+Khoa gãi đầu: vậy nó hư chỗ nào anh?
+Chẳng hư chỗ nào. Con số thứ tự là người đưa thư đóng lúc nhận đơn từ tay ứng dụng. Người đưa thư tự chạy thêm chuyến nữa, thì vẫn là đơn cũ, số cũ. Còn khách bấm thêm một cái, ứng dụng gọi send thêm một lần, là trao tay một đơn mới, đóng số mới. Chữ bên trong có giống nhau từng nét thì Kafka cũng coi là hai đơn.
+Gửi lại là chuyện của máy, Kafka nhận ra. Bấm lại là chuyện của người, Kafka chịu.
+Chị Thu nói: tức là chị nói ba lần, thì quán nghe thành ba người.
+
+## 12 · lay-so-mot-lan · Lấy số một lần · one_ticket
+Hình: Chị Thu mở giỏ hàng, một mã đơn hiện ra và đứng yên. Bấm hai lần, hai thẻ cùng mã vào quyển thành hai dòng. Tới kệ, tô thứ hai chạm ô đã sập chốt. Một tô trên bàn.
+Rồi chị kể: ở bệnh viện, bệnh nhân vô cửa là lấy số, đúng một lần. Lát sau người ta có hỏi mấy bận thì số vẫn vậy, nên đâu có ai bị khám hai lần.
+Khoa quay phắt qua nhìn cái kệ. Kệ của cậu mỗi mã đơn một ô, món vào rồi thì chốt sập, khỏi ai đặt thêm. Nó dư sức chặn tô thứ hai. Chỉ tại mỗi lần khách bấm, ứng dụng lại đẻ ra một mã mới, nên kệ thấy hai ô khác nhau.
+Vậy thì cho lấy số ở cửa. Khách vừa mở giỏ hàng là có mã, bấm mấy lần cũng xài mã đó.
+Mình dựng lại tối thứ Năm. Trong quyển vẫn có hai dòng, vì với Kafka đó vẫn là hai lần gửi. Nhưng tới kệ thì tô thứ hai bị dội ra. Khách nhận một tô. Người bấm ba lần cũng vậy, ba dòng, một tô.
+Bạn quay qua chị Thu: giờ thì em trả lời được rồi. Chị cứ bấm lại đi chị, tối nào cũng được, miễn là máy nhớ đó vẫn là đơn cũ.
+Rồi bạn sửa luôn dòng chữ đỏ. Bây giờ nó viết: quán chưa chắc đã nhận được đơn, bạn cứ bấm lại, không bị tính thành hai.
+Chị Thu đọc xong, xóa hai tấm ảnh trong máy.
+
+## 13 · chi-hanh · Có đặt gì đâu · just_the_menu
+Hình: Thứ Bảy, mưa. Chị Hạnh ngồi góc quán, điện thoại mở thực đơn, vòng xoay. Đồng hồ chạy tới 13. Quầy phía sau, bốn người phục vụ quay lưng, đứng im.
+Qua thứ Bảy, trời mưa như trút, mạng của quán đứt mười mấy giây.
+Bạn ngồi sau quầy, trong bụng khá yên. Đơn thì có người đưa thư giữ, khách có lỡ bấm lại thì cũng có mã cũ.
+Chị Hạnh ngồi trong góc, giơ điện thoại lên gọi Khoa: em ơi, sao nó xoay hoài vậy?
+Khoa thuộc bài rồi, nói ngay: dạ chị cứ bấm lại, không bị thành hai tô đâu chị.
+Chị Hạnh nói: bấm lại cái gì? Chị có đặt gì đâu. Chị đang mở thực đơn coi bữa nay có món gì.
+Khoa cầm máy của chị lên. Đúng là trang thực đơn, có tên món với mấy tấm hình, đâu có dính gì tới Kafka.
+Mình dựng lại, cho mạng đứt mười lăm giây. Có năm khách đặt món lúc đó, và tới khi mạng về, cả năm đều được nhận, đẹp đẽ. Còn một người chỉ xin coi thực đơn, bình thường chớp mắt là có, bữa đó phải ngồi đợi chừng mười ba giây.
+Chị Hạnh coi được thực đơn thì cũng hết muốn chọn. Chị nói: thôi, cho chị ly trà đá.
+
+## 14 · quen-duong · Bị giữ tay · held_at_the_counter
+Hình: Bốn người phục vụ ở quầy, mỗi người chìa một thẻ đơn, người đưa thư nắm tay từng người, tay kia lật tấm bản đồ trắng. Chị Hạnh giơ tay, không ai quay lại.
+Trang web của quán có sẵn một nhóm người phục vụ, trong phần mềm gọi là luồng. Khách đặt món hay coi thực đơn gì cũng phải có một người đứng ra tiếp. Mặc định đông lắm, mình rút xuống còn bốn cho dễ thấy.
+Bạn đã dặn họ kỹ rồi: trao đơn, cầm giấy hẹn, quay ra tiếp khách khác liền, đừng đứng đợi kết quả.
+Người đầu tiên làm đúng y vậy. Bốn người sau thì chìa đơn ra, mà mãi chưa được cầm giấy hẹn. Người đưa thư nắm tay từng người giữ lại: khoan, tôi chưa biết đường.
+Trong bản thư viện mình chạy, mất hết mọi lối tới Kafka một hồi thì nó bỏ luôn những gì đã nhớ về mấy quyển đơn, rồi hỏi đường lại từ đầu. Mạng đang đứt, biết hỏi ai. Chưa có đường thì nó chưa nhận đơn, và lệnh send cứ đứng đó.
+Ai cũng nói send là gọi xong về liền. Vậy mà có người bị giữ hơn mười giây, ngay tại quầy. Bốn người kẹt cả bốn, còn ai rảnh mà lấy thực đơn cho chị Hạnh.
+Gặp lúc ứng dụng mới mở lên, chưa biết đường lần nào thì còn lâu nữa. Mỗi đơn bị giữ trọn một phút rồi mới báo lỗi. Người coi thực đơn cũng ngồi gần một phút.
+Khoa ngó ra góc quán, nói nhỏ: tội chị Hạnh, phải chờ giùm người ta.
+
+## 15 · chua-roi-tay · Đơn chưa rời tay · two_kinds_of_error
+Hình: Người đưa thư chỉ được giữ 1 giây rồi buông, thẻ trả lại tay người phục vụ, chị Hạnh có thực đơn. Hai màn hình: "chưa gửi được" với thẻ còn trên tay, "chưa chắc" với thẻ khuất sau vách.
+Chuyện giữ tay đó có hạn riêng, mặc định là một phút. Mình thử hạ xuống một giây, rồi cho mạng đứt lại y như cũ.
+Người coi thực đơn có liền sau nửa giây. Đổi lại, bốn người đặt món bị báo lỗi, trong khi ráng đợi cho mạng về là họ được nhận. Bênh người này thì người kia chịu, nên đừng chép con số của mình về, quán bạn phải tự cân.
+Khoa nhìn bốn cái lỗi: bốn người này cũng là chưa biết hả anh?
+Cậu hỏi trúng chỗ. Bốn người này thì biết. Người đưa thư còn chưa cầm đơn, đơn vẫn nằm trên tay người phục vụ, làm sao vào quyển được. Mình thử mấy kiểu lỗi văng ra ngay tại quầy như vậy, lần nào dò quyển cũng không có đơn đó.
+Còn đơn đã trao tay rồi, tờ giấy hẹn về sau mới ghi hết giờ, thì đó mới là chưa biết.
+Một cái tới ngay lúc gọi send, một cái tới sau, trên giấy hẹn. Ứng dụng phải ngó cả hai chỗ, và đừng dùng chung một câu như hồi trước. Khoa ngồi gõ thêm câu thứ hai: đơn chưa gửi đi được, bạn bấm lại giùm quán.
+Muốn tự tay cắt làn về rồi ngồi đếm dòng, hướng dẫn nằm ở phần mô tả.
+
+## 16 · chung-mot-chuyen · Chung một chuyến · one_trip
+Hình: Tối Chủ nhật, quầy vắng, điện thoại bàn reo. Khoa phát lại cảnh cầu nối lại sau 8 giây: người đưa thư ôm 12 thẻ đi một chuyến. Bên cạnh, ngày thường: mỗi chuyến một thẻ.
+Tối Chủ nhật, điện thoại quán reo. Chị Thu, lại từ dưới hầm xe.
+Khoa hỏi: dạ, máy chị đang hiện gì vậy chị?
+Chị đọc: quán chưa chắc đã nhận được đơn, cứ bấm lại. Chị cười: chị bấm rồi. Chị gọi là để dặn, tô của con bé đừng bỏ hành.
+Khoa cúp máy, quay lại coi tiếp buổi chạy thử đứt mạng tám giây, tới khúc cầu vừa nối. Cậu gọi bạn: anh coi nè. Lúc đường thông, người đưa thư ôm nguyên mười hai đơn đi một chuyến. Còn bình thường thì sao em thấy mỗi đơn đi riêng một chuyến?
+Bạn nói: thì có đơn là đi liền, để khách khỏi đợi.
+Khoa nghĩ ngợi: vậy lúc đông khách, mình có nên gom không? Mà muốn gom thì phải bắt người tới trước đợi người tới sau. Đợi bao lâu là vừa hả anh?
+Bạn định đáp đại một con số. Nhưng tuần này bạn đã nói chắc quá nhiều thứ mình chưa biết rồi. Bạn đẩy cái đồng hồ bấm giờ qua cho Khoa: cái này anh em mình phải đo.

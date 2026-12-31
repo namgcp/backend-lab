@@ -1,0 +1,19 @@
+{
+  "title": "Cùng một câu báo lỗi, một tô rồi hai tô: Kafka nhận đơn chưa? | Kafka 09",
+  "description": "Hai tối, cùng một dòng chữ đỏ mời đặt lại. Một tối có một tô, tối kia có hai. Bên gửi báo lỗi không có nghĩa là Kafka chưa nhận.\n\nTự chạy lại thí nghiệm trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make send\nMất khoảng hai phút rưỡi, lần đầu lâu hơn vì phải tải thư viện.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker trên một máy. Mạng hỏng do một proxy viết bằng Java tạo ra. Chuyện ở quán cơm là tình huống dựng để kể.\nNên xem trước: Kafka 05 và 06.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình",
+    "kafka producer",
+    "kafka retry",
+    "delivery.timeout.ms"
+  ],
+  "lab": "labs/09-did-it-arrive",
+  "chapters": true
+}

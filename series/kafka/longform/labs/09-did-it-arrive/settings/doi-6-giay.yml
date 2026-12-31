@@ -1,0 +1,4 @@
+# Rút thời hạn cho khỏi ngồi đợi hai phút. Hai số này phải đi cùng nhau: delivery >= linger + request.
+spring.kafka.producer.properties:
+  delivery.timeout.ms: 6000
+  request.timeout.ms: 2000

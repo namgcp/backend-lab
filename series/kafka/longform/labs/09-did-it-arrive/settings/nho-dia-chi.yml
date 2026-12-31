@@ -1,0 +1,3 @@
+# Chỉ để tìm nguyên nhân: mất hết đường tới Kafka thì vẫn giữ những gì đã biết về các quyển. Mặc định là rebootstrap: quên, hỏi đường lại từ đầu.
+spring.kafka.producer.properties:
+  metadata.recovery.strategy: none
