@@ -1,0 +1,2 @@
+# Nén cả túi trước khi gửi. Mặc định là none.
+spring.kafka.producer.compression-type: zstd

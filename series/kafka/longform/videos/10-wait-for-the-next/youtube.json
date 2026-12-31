@@ -1,0 +1,19 @@
+{
+  "title": "Chỉnh cho nhanh, nó chậm gấp ba: Kafka gom đơn thì đang đợi ai? | Kafka 10",
+  "description": "Hai trăm đơn nhập từng cái một, chỉnh cho Kafka gom lại thì chậm gấp ba. Gom chỉ có ích khi có đơn khác tới kịp đi chung.\n\nTự chạy lại thí nghiệm trong video: máy có Docker và Make, tải code ở link trên, vào thư mục đó rồi gõ: make trips\nMất khoảng bốn phút, lần đầu lâu hơn vì phải tải thư viện.\n\nNội dung:\n{chapters}\n\nSố liệu trong video lấy từ lượt chạy thật: Java 21, Spring Boot 4.2.1, Spring Kafka 4.2.1, Kafka 4.4.0, một broker trên một máy. Đường tới Kafka được kéo dài thêm 40 ms bằng một proxy viết bằng Java. Chuyện ở quán cơm là tình huống dựng để kể.\nNên xem trước: Kafka 05 và 09.\n\nTài liệu: https://kafka.apache.org/44/design/design/\n\nGiọng đọc được tạo bằng VieNeu-TTS.\n\n#Kafka #Backend #SpringBoot",
+  "tags": [
+    "kafka",
+    "apache kafka",
+    "học kafka",
+    "spring boot",
+    "spring kafka",
+    "java",
+    "backend",
+    "lập trình",
+    "linger.ms",
+    "batch.size",
+    "kafka compression"
+  ],
+  "lab": "labs/10-wait-for-the-next",
+  "chapters": true
+}
