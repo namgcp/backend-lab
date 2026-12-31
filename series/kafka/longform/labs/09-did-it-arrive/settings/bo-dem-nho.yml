@@ -1,0 +1,5 @@
+# Mặc định bộ đệm 32 MB và max.block.ms 60 giây. Rút cả hai để thấy bộ đệm đầy trong vài giây.
+spring.kafka.producer:
+  buffer-memory: 64KB
+  properties:
+    max.block.ms: 3000

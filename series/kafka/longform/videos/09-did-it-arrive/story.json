@@ -1,0 +1,1144 @@
+{
+ "format": "longform-16:9",
+ "visual_style": "diner-v1",
+ "drawing": "did_it_arrive",
+ "episode": "09",
+ "title": "Cùng một câu báo lỗi, một tô rồi hai tô: Kafka đã nhận đơn chưa?",
+ "candidate": "B",
+ "angle": "Hai tấm ảnh cùng một câu lỗi, một tô rồi hai tô",
+ "revision": "v3",
+ "lab": "../../labs/09-did-it-arrive",
+ "presentation": {
+  "show_source_code": false,
+  "max_screen_words": 18,
+  "screen_text": "Chỉ từ khóa, số đếm và tên vai trò",
+  "motion": "Hình bám từng câu; số liệu lấy từ lượt chạy thật"
+ },
+ "timing_note": "Thời lượng dự kiến tính từ số từ",
+ "selection": "Hòa hai phiếu với A; hai người nghe đều chọn B. Mượn cuộc gọi “em chưa biết” và ví dụ mất tiếng của A, tờ giấy “xong” và chuyện tích điểm của C.",
+ "scenes": [
+  {
+   "id": "hai-tam-anh",
+   "type": "explain",
+   "duration": 46,
+   "title": [
+    "Hai tấm ảnh"
+   ],
+   "takeaway": "Hai tấm ảnh",
+   "beats": [
+    {
+     "text": "Trưa thứ Sáu, chị Thu đặt điện thoại lên quầy, mở hai tấm ảnh chụp màn hình cho bạn coi."
+    },
+    {
+     "text": "Tấm thứ nhất chụp tối thứ Ba."
+    },
+    {
+     "text": "Tấm thứ hai chụp tối thứ Năm."
+    },
+    {
+     "text": "Cùng một dòng chữ đỏ: lỗi rồi, mời đặt lại."
+    },
+    {
+     "text": "Bạn phóng to lên so, giống nhau tới dấu phẩy."
+    },
+    {
+     "text": "Cả hai tối, chị đều đặt một tô hủ tiếu giao về nhà cho con gái, là cô bé đeo cặp bữa trước."
+    },
+    {
+     "text": "Cả hai tối, chị đều làm đúng theo dòng chữ đỏ, là bấm lại thêm một lần."
+    },
+    {
+     "text": "Tối thứ Ba, con bé nhận một tô."
+    },
+    {
+     "text": "Tối thứ Năm, nó nhận hai tô, gọi cho mẹ hỏi: mẹ đặt cho ai nữa vậy?"
+    },
+    {
+     "text": "Chị Thu làm ở bệnh viện, ngày nào cũng ngó phim chụp."
+    },
+    {
+     "text": "Chị nói: hai tấm phim y chang nhau mà ra hai bệnh thì chị chịu."
+    },
+    {
+     "text": "Em nhìn vô đâu mà biết tối nào bấm lại được, tối nào đừng?"
+    },
+    {
+     "text": "Phần mềm của quán là do bạn viết."
+    },
+    {
+     "text": "Dòng chữ đỏ đó cũng chính tay bạn gõ."
+    },
+    {
+     "text": "Vậy mà chị hỏi, bạn lại bí."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_screenshots",
+    "refs": [],
+    "short_title": "Hai tấm ảnh",
+    "cover": 0.593
+   },
+   "direction": "Hai điện thoại đặt cạnh nhau, \"thứ Ba\" và \"thứ Năm\", cùng một dòng chữ đỏ. Kính lúp rà qua từng chữ. Dưới tấm trái một tô, dưới tấm phải hai tô."
+  },
+  {
+   "id": "duoi-ham-xe",
+   "type": "explain",
+   "duration": 37,
+   "title": [
+    "Kẹt ở khúc nào?"
+   ],
+   "takeaway": "Kẹt ở khúc nào?",
+   "beats": [
+    {
+     "text": "Khoa đứng kế bên, mặt hơi chột dạ."
+    },
+    {
+     "text": "Tối thứ Ba, người nghe điện thoại của chị là cậu."
+    },
+    {
+     "text": "Lúc đó chị đứng dưới hầm xe bệnh viện, máy xoay vòng vòng, chị hỏi có nên bấm lại không."
+    },
+    {
+     "text": "Khoa còn đang ú ớ thì máy chị hiện lỗi, mời đặt lại."
+    },
+    {
+     "text": "Cậu mừng quá, đáp liền: vậy chị bấm lại đi chị."
+    },
+    {
+     "text": "Tối đó êm xuôi."
+    },
+    {
+     "text": "Nên qua thứ Năm, cũng dòng chữ đỏ đó, chị khỏi gọi hỏi ai."
+    },
+    {
+     "text": "Khoa nói: vậy chắc tại sóng dưới hầm rồi anh."
+    },
+    {
+     "text": "Cái hầm bị oan."
+    },
+    {
+     "text": "Dòng chữ đỏ là do máy chủ của quán gửi ra, mà nó tới được tay chị, nghĩa là ứng dụng đã nghe chị đặt món."
+    },
+    {
+     "text": "Đơn kẹt ở khúc sau, từ ứng dụng qua tới Kafka, nơi giữ mấy quyển đơn."
+    },
+    {
+     "text": "Khúc này là phần của quán, nên mình dựng lại được."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_legs",
+    "refs": [],
+    "short_title": "Kẹt ở khúc nào?",
+    "cover": 0.908
+   },
+   "direction": "Tối thứ Ba, chị Thu dưới hầm xe, Khoa cầm ống nghe. Đường của đơn có hai khúc: điện thoại tới ứng dụng sáng xanh, ứng dụng tới Kafka còn mờ."
+  },
+  {
+   "id": "nguoi-dua-thu",
+   "type": "explain",
+   "duration": 56,
+   "title": [
+    "Tờ giấy hẹn"
+   ],
+   "takeaway": "Tờ giấy hẹn",
+   "beats": [
+    {
+     "text": "Trong ứng dụng của bạn có thư viện Kafka, chuyên lo việc mang đơn đi gửi."
+    },
+    {
+     "text": "Cứ hình dung nó là một người đưa thư."
+    },
+    {
+     "text": "Bạn gọi lệnh send, tức là trao đơn cho người đó."
+    },
+    {
+     "text": "Người đó đưa lại bạn một tờ giấy hẹn: chừng nào có kết quả, tôi ghi vào đây."
+    },
+    {
+     "text": "Cầm được giấy hẹn chưa có nghĩa là đơn đã tới nơi."
+    },
+    {
+     "text": "Nên ứng dụng của quán chờ trên giấy có kết quả rồi mới nói với khách."
+    },
+    {
+     "text": "Mà người đưa thư này lì lắm."
+    },
+    {
+     "text": "Trên quán thu nhỏ, mình cho mạng đứt tám giây, giữa lúc mười sáu khách lần lượt đặt món."
+    },
+    {
+     "text": "Cầu gãy thì người đó đứng canh, cầu nối lại thì đi tiếp."
+    },
+    {
+     "text": "Khách nào cũng được nhận, mỗi đơn đúng một dòng trong quyển."
+    },
+    {
+     "text": "Người xui nhất nhìn vòng xoay chừng chín giây."
+    },
+    {
+     "text": "Khoa hỏi: còn cầu gãy hoài thì sao anh?"
+    },
+    {
+     "text": "Thì cũng tới lúc phải bỏ cuộc."
+    },
+    {
+     "text": "Cái hạn đó tên là delivery timeout, để nguyên mặc định thì nó là hai phút."
+    },
+    {
+     "text": "Hết hai phút, tờ giấy hẹn ghi chữ lỗi, và ứng dụng đưa dòng chữ đỏ ra."
+    },
+    {
+     "text": "Chị Thu nói: hèn gì chị đứng muốn tê chân."
+    },
+    {
+     "text": "Vậy là cả hai tối, người đưa thư đều đã bỏ cuộc."
+    },
+    {
+     "text": "Hai tấm ảnh vẫn chưa tách ra được."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "the_courier",
+    "refs": [],
+    "short_title": "Tờ giấy hẹn",
+    "cover": 0.461
+   },
+   "direction": "Ứng dụng trao thẻ đơn cho người đưa thư, nhận lại tờ giấy hẹn còn trống. Cầu gãy 8 giây, người đưa thư đứng canh, cầu nối lại, 16 thẻ qua hết. Đồng hồ thứ hai chạy tới 2 phút, giấy hẹn hiện chữ lỗi."
+  },
+  {
+   "id": "loi-khai",
+   "type": "explain",
+   "duration": 47,
+   "title": [
+    "Chữ \"hoặc\""
+   ],
+   "takeaway": "Chữ \"hoặc\"",
+   "beats": [
+    {
+     "text": "Chữ trên màn hình thì bạn viết cho khách đọc, tối nào cũng một câu, giống nhau là phải."
+    },
+    {
+     "text": "Nhưng người đưa thư có để lại lời khai của mình, nằm trong log của ứng dụng."
+    },
+    {
+     "text": "Bạn mở log tối thứ Ba."
+    },
+    {
+     "text": "Rồi mở log tối thứ Năm, đặt sát bên."
+    },
+    {
+     "text": "Cũng giống nhau từng chữ."
+    },
+    {
+     "text": "Khoa chồm qua đọc, dịch ra: đơn đã quá hạn, chưa được gửi đi."
+    },
+    {
+     "text": "Đó, nó nói chưa gửi đi mà."
+    },
+    {
+     "text": "Chị Thu nheo mắt nhìn dòng tiếng Anh, rồi đặt ngón tay vào khúc giữa: em đọc sót một chữ."
+    },
+    {
+     "text": "Nguyên câu là vầy."
+    },
+    {
+     "text": "Đơn chưa được gửi đi, hoặc là, đã gửi mà chưa nghe ai trả lời."
+    },
+    {
+     "text": "Bạn đã thấy câu này biết bao nhiêu lần."
+    },
+    {
+     "text": "Lần nào bạn cũng đọc như Khoa, nửa câu rồi thôi."
+    },
+    {
+     "text": "Khoa hỏi: vậy rốt cuộc là chưa gửi, hay gửi rồi?"
+    },
+    {
+     "text": "Người đưa thư chỉ kể đúng những gì mình thấy, mà đứng ở chỗ đó thì chỉ thấy được chừng đó."
+    },
+    {
+     "text": "Muốn biết thêm thì phải hỏi nhân chứng khác."
+    },
+    {
+     "text": "Bạn với tay lấy quyển đơn."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "the_word_or",
+    "refs": [],
+    "short_title": "Chữ \"hoặc\"",
+    "cover": 0.622
+   },
+   "direction": "Hai dòng log chồng khít lên nhau. Trên hình chỉ hiện \"has not been sent\" — \"or\" — \"no response\". Chữ \"or\" sáng lên."
+  },
+  {
+   "id": "chieu-di-chieu-ve",
+   "type": "explain",
+   "duration": 59,
+   "title": [
+    "Chiều đi, chiều về"
+   ],
+   "takeaway": "Chiều đi, chiều về",
+   "beats": [
+    {
+     "text": "Bạn từng dặn Kafka tự đóng giờ lên từng dòng lúc ghi."
+    },
+    {
+     "text": "May mà có dặn."
+    },
+    {
+     "text": "Để mặc định thì đó là giờ bên gửi, dò theo là lạc đường."
+    },
+    {
+     "text": "Tối thứ Ba, chị Thu có một dòng, ghi sau lúc hiện chữ đỏ."
+    },
+    {
+     "text": "Đó là lần bấm lại."
+    },
+    {
+     "text": "Tối thứ Năm, chị có hai dòng."
+    },
+    {
+     "text": "Dòng dưới là lần bấm lại."
+    },
+    {
+     "text": "Còn dòng trên thì có trước chữ đỏ tới gần hai phút, gần như ngay lúc chị vừa bấm."
+    },
+    {
+     "text": "Khoa nhìn sững: chưa báo lỗi mà nó đã vô quyển rồi?"
+    },
+    {
+     "text": "Mình dựng lại từng tối, rút cái hạn hai phút xuống còn sáu giây cho khỏi ngồi chờ."
+    },
+    {
+     "text": "Đường tới Kafka có hai chiều."
+    },
+    {
+     "text": "Chiều đi chở đơn, chiều về chở câu trả lời."
+    },
+    {
+     "text": "Dựng lại tối thứ Ba, mình cắt cả hai chiều."
+    },
+    {
+     "text": "Sáu giây sau báo lỗi, quyển trống trơn."
+    },
+    {
+     "text": "Nối mạng, bấm lại, có một dòng, một tô."
+    },
+    {
+     "text": "Tới lượt tối thứ Năm, mình để yên chiều đi, chỉ cắt chiều về."
+    },
+    {
+     "text": "Đơn chạy qua, Kafka ghi liền vào quyển, rồi nói vọng về: ghi rồi nghe."
+    },
+    {
+     "text": "Câu đó rớt giữa đường."
+    },
+    {
+     "text": "Sáu giây sau cũng báo lỗi, cũng câu lỗi y vậy."
+    },
+    {
+     "text": "Nối mạng, bấm lại, hai dòng, hai tô."
+    },
+    {
+     "text": "Té ra tối đó, gần hết thời gian xoay vòng vòng, ứng dụng ngồi đợi một câu mà Kafka đã nói xong từ lâu."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_directions",
+    "refs": [],
+    "short_title": "Chiều đi, chiều về",
+    "cover": 0.806
+   },
+   "direction": "Đường tới Kafka có hai chiều. Bên trái cả hai chiều đứt, quyển trống. Bên phải thẻ đơn chạy qua, quyển sáng một dòng, chỉ chiều về bị cắt. Rồi bấm lại: trái 1 dòng, phải 2 dòng."
+  },
+  {
+   "id": "chua-biet",
+   "type": "explain",
+   "duration": 52,
+   "title": [
+    "Em chưa biết"
+   ],
+   "takeaway": "Em chưa biết",
+   "beats": [
+    {
+     "text": "Chị Thu hỏi: vậy lúc đó, đứng ở chỗ ứng dụng, có cách nào biết không em?"
+    },
+    {
+     "text": "Chỉ cầm câu lỗi đó thì chịu."
+    },
+    {
+     "text": "Như mình gọi điện dặn ai chuyện gì, vừa dặn xong thì mất tiếng."
+    },
+    {
+     "text": "Người ta nghe kịp hay chưa, đầu dây bên này đâu có biết."
+    },
+    {
+     "text": "Đơn chưa hề tới, hay đơn tới rồi mà mất câu trả lời, từ phía ứng dụng nghe đều là im lặng."
+    },
+    {
+     "text": "Khoa cãi: thì mở quyển ra dò, như mình vừa dò nè."
+    },
+    {
+     "text": "Mình vừa dò là chuyện đã qua rồi."
+    },
+    {
+     "text": "Còn ngay lúc đó mà chưa thấy trong quyển, thì có khi đơn vẫn đang trên đường."
+    },
+    {
+     "text": "Nên hết giờ có nghĩa là: tôi không biết."
+    },
+    {
+     "text": "Bấy lâu nay bạn cứ đọc nó thành: đơn chưa vào."
+    },
+    {
+     "text": "Rồi bạn viết ra dòng chữ đỏ, mời người ta đặt lại."
+    },
+    {
+     "text": "Tô thứ hai là từ lời mời đó mà ra."
+    },
+    {
+     "text": "Bạn nói với chị Thu: câu chị hỏi bữa dưới hầm xe, đúng ra tụi em phải trả lời là em chưa biết."
+    },
+    {
+     "text": "Chị gật đầu, coi bộ nhẹ người: ở chỗ chị cũng vậy thôi."
+    },
+    {
+     "text": "Chưa có kết quả thì nói chưa có kết quả, chứ ai dám nói với người ta là khỏe rồi."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "honest_answer",
+    "refs": [],
+    "short_title": "Em chưa biết",
+    "cover": 0.33
+   },
+   "direction": "Vách ngăn giữa: phía ứng dụng, hai cảnh giống hệt nhau. Phía sau vách, một quyển trống, một quyển có đơn. Chữ đỏ \"mời đặt lại\" mờ đi."
+  },
+  {
+   "id": "chin-chuyen",
+   "type": "explain",
+   "duration": 51,
+   "title": [
+    "Chín chuyến, một dòng"
+   ],
+   "takeaway": "Chín chuyến, một dòng",
+   "beats": [
+    {
+     "text": "Khoa vẫn còn ngồi dò bản ghi của buổi dựng lại tối thứ Năm."
+    },
+    {
+     "text": "Tự nhiên cậu ngẩng lên: anh ơi, mới lần bấm đầu tiên thôi, mà đơn này tới Kafka chín lần lận."
+    },
+    {
+     "text": "Đúng vậy. Gửi đi mà chẳng nghe trả lời, người đưa thư lại gửi lại."
+    },
+    {
+     "text": "Sáu giây chạy được chín chuyến, chuyến nào cũng tới nơi."
+    },
+    {
+     "text": "Chị Thu bấm đốt ngón tay: khoan nghe."
+    },
+    {
+     "text": "Máy gửi chín lần thì ra một dòng."
+    },
+    {
+     "text": "Chị bấm có hai lần mà ra hai dòng?"
+    },
+    {
+     "text": "Mình gỡ từng nửa nghe."
+    },
+    {
+     "text": "Nửa đầu trước: sao chín lần mà chỉ có một dòng?"
+    },
+    {
+     "text": "Trước khi mang đơn đi, người đưa thư đóng lên đó một con số thứ tự, rồi chín chuyến vẫn mang đúng con số đó."
+    },
+    {
+     "text": "Kafka nhìn số, thấy ghi rồi thì khỏi ghi nữa, chỉ đáp lại: cái này có rồi."
+    },
+    {
+     "text": "Làm đi làm lại mà kết quả vẫn y như một lần."
+    },
+    {
+     "text": "Bữa trước mình gọi cái kệ của Khoa là idempotent, thì người đưa thư này cũng vậy."
+    },
+    {
+     "text": "Lớp chống trùng đó được bật sẵn, bạn chưa từng phải đụng tay."
+    },
+    {
+     "text": "Anh Sơn từ trong bếp nói vọng ra: đâu có, sao bên máy thử của anh nó ra cả đống dòng?"
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "nine_trips",
+    "refs": [],
+    "short_title": "Chín chuyến, một dòng",
+    "cover": 0.26
+   },
+   "direction": "Người đưa thư chạy qua chín lần, bộ đếm lên 9, thẻ luôn mang cùng một con số. Kafka nhìn số, lắc đầu, quyển chỉ sáng một dòng."
+  },
+  {
+   "id": "may-thu",
+   "type": "explain",
+   "duration": 53,
+   "title": [
+    "Bấm một lần, chín dòng"
+   ],
+   "takeaway": "Bấm một lần, chín dòng",
+   "beats": [
+    {
+     "text": "Quán có một cái máy riêng để chạy thử, muốn sửa gì thì sửa ở đó trước."
+    },
+    {
+     "text": "Hồi sáng anh Sơn đặt thử một ly cà phê trên máy đó, đúng lúc đường truyền trục trặc. Máy báo lỗi."
+    },
+    {
+     "text": "Anh mở quyển thử ra thì thấy ly cà phê của mình nằm một hàng dài, dòng nào cũng cùng một mã đơn."
+    },
+    {
+     "text": "Khoa hỏi: anh bấm lố tay hả?"
+    },
+    {
+     "text": "Anh Sơn giơ một ngón tay lên: anh thề, đúng một cái."
+    },
+    {
+     "text": "Mình dựng lại chuyện của anh, cũng cái hạn sáu giây hồi nãy."
+    },
+    {
+     "text": "Bấm một lần, chặn hết câu trả lời."
+    },
+    {
+     "text": "Máy báo lỗi, mở quyển ra đếm được chín dòng."
+    },
+    {
+     "text": "Cũng sự cố đó, ứng dụng của quán chỉ để lại một dòng."
+    },
+    {
+     "text": "Mạng hỏng giống nhau, Kafka cũng giống nhau."
+    },
+    {
+     "text": "Vậy cái khác phải nằm ở người đưa thư."
+    },
+    {
+     "text": "Bạn hỏi thẳng cái máy thử: cấu hình đang chạy là gì?"
+    },
+    {
+     "text": "Tới chỗ chống trùng, nó ghi: tắt."
+    },
+    {
+     "text": "Khoa nhìn anh Sơn, anh Sơn nhìn Khoa. Ai tắt?"
+    },
+    {
+     "text": "Bạn lục lịch sử sửa đổi, đâu có ai tắt."
+    },
+    {
+     "text": "Trong đó chỉ có một chỗ khác với quán, là một dòng ngắn ngủn nói về chuyện khác."
+    },
+    {
+     "text": "Bên cạnh dòng đó là tên người sửa. Tên của bạn."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "nine_rows",
+    "refs": [],
+    "short_title": "Bấm một lần, chín dòng",
+    "cover": 0.526
+   },
+   "direction": "Máy thử của anh Sơn: một dấu tay, chữ đỏ, quyển dài ra nhiều dòng cùng mã. Buổi dựng lại: chín dòng, đặt cạnh quyển của quán một dòng. Mạng, Kafka lần lượt gạch khỏi danh sách nghi ngờ."
+  },
+  {
+   "id": "mot-chu-acks",
+   "type": "explain",
+   "duration": 58,
+   "title": [
+    "Ai tắt nó?"
+   ],
+   "takeaway": "Ai tắt nó?",
+   "beats": [
+    {
+     "text": "Tuần trước, bạn nghe người ta bàn về acks, nên ghi vào máy thử một dòng coi sao."
+    },
+    {
+     "text": "Acks là lời dặn dành cho Kafka: ghi tới mức nào thì trả lời tôi."
+    },
+    {
+     "text": "Mặc định là all, mức kỹ nhất."
+    },
+    {
+     "text": "Bạn hạ nó xuống số một."
+    },
+    {
+     "text": "Bạn chỉ sửa có vậy."
+    },
+    {
+     "text": "Nhưng muốn chống trùng thì acks phải là all."
+    },
+    {
+     "text": "Bạn hạ xuống, thư viện liền tắt luôn chống trùng."
+    },
+    {
+     "text": "Người đưa thư thôi đóng số, nên Kafka thấy chín chuyến là chín đơn lạ."
+    },
+    {
+     "text": "Mà nó có nói đó chứ."
+    },
+    {
+     "text": "Trong log có đúng một dòng, bằng giọng thông báo bình thường, và bạn đã lướt ngang qua."
+    },
+    {
+     "text": "Khoa nói: ở bếp mình còn có cái kệ đỡ."
+    },
+    {
+     "text": "Chứ chỗ nào đọc quyển mà thiếu kệ, như phần tích điểm, thì khách mua một ly được cộng chín lần điểm."
+    },
+    {
+     "text": "Anh Sơn cười: ít ra máy còn báo lỗi, nên anh mới đi dò."
+    },
+    {
+     "text": "Vậy vẫn để acks số một, mà thử nhẹ tay hơn."
+    },
+    {
+     "text": "Tám khách, mỗi người bấm một lần, mình chỉ làm mất đúng một câu trả lời."
+    },
+    {
+     "text": "Người đưa thư gửi lại liền."
+    },
+    {
+     "text": "Cả tám người đều thấy quán đã nhận."
+    },
+    {
+     "text": "Còn trong quyển thì có chín dòng, đơn thứ năm nằm đó hai lần."
+    },
+    {
+     "text": "Lần này màn hình đâu có báo gì lạ."
+    },
+    {
+     "text": "Phải ngồi đếm quyển thì mới hay."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "quiet_switch",
+    "refs": [],
+    "short_title": "Ai tắt nó?",
+    "cover": 0.897
+   },
+   "direction": "Bạn xoay một núm nhỏ tên acks, từ all về 1. Phía sau lưng, đèn \"chống trùng\" tự tắt. Một mẩu giấy nhỏ rơi xuống giữa đống giấy. Tám khách dấu xanh, quyển chín dòng, dòng 5 hiện hai lần."
+  },
+  {
+   "id": "chu-xanh",
+   "type": "explain",
+   "duration": 62,
+   "title": [
+    "Mười hai dấu xanh"
+   ],
+   "takeaway": "Mười hai dấu xanh",
+   "beats": [
+    {
+     "text": "Chị Thu lướt ngược điện thoại, đưa ra một tấm ảnh cũ hơn, chữ xanh: quán đã nhận đơn của chị."
+    },
+    {
+     "text": "Chị hỏi: vậy đỏ thì chưa biết, còn xanh thì chắc ăn hả em?"
+    },
+    {
+     "text": "Còn tùy mình chịu đợi cái gì rồi mới cho nó xanh."
+    },
+    {
+     "text": "Acks còn hạ được nữa, xuống tới số không."
+    },
+    {
+     "text": "Mức này là dặn Kafka: khỏi trả lời."
+    },
+    {
+     "text": "Người đưa thư bỏ đơn vào khe, quay lưng đi, ghi lên giấy hẹn: thành công."
+    },
+    {
+     "text": "Mình cho mười hai khách đặt món kiểu đó, giữa chừng để mạng câm gần ba giây."
+    },
+    {
+     "text": "Câm nghĩa là đường dây còn nguyên, mà nói gì vào cũng mất."
+    },
+    {
+     "text": "Cả mười hai người thấy chữ xanh, nhanh như chớp."
+    },
+    {
+     "text": "Mở quyển ra đếm, có sáu đơn."
+    },
+    {
+     "text": "Sáu người kia đang ngồi lau đũa, chờ một món mà bếp chưa hề nghe tới."
+    },
+    {
+     "text": "Ứng dụng cũng chẳng nhận được lỗi nào."
+    },
+    {
+     "text": "Thì quán vẫn chờ có kết quả rồi mới báo khách mà."
+    },
+    {
+     "text": "Nhưng đã dặn người ta khỏi trả lời, thì còn chờ được cái gì?"
+    },
+    {
+     "text": "Chữ xanh chỉ đáng tin tới mức cái mình chịu đợi."
+    },
+    {
+     "text": "Đếm lượt coi trang thì chọn mức đó được, rơi vài cái cũng chẳng sao."
+    },
+    {
+     "text": "Còn đây là tô hủ tiếu của con người ta."
+    },
+    {
+     "text": "Cũng sự cố đó, để mặc định thì đủ mười hai đơn, người lâu nhất đợi chừng ba giây."
+    },
+    {
+     "text": "Bạn xóa dòng mình đã ghi trên máy thử."
+    },
+    {
+     "text": "Đèn chống trùng tự sáng lại."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "twelve_green",
+    "refs": [],
+    "short_title": "Mười hai dấu xanh",
+    "cover": 0.497
+   },
+   "direction": "Mười hai điện thoại sáng xanh gần như cùng lúc với cú bấm. Người đưa thư bỏ thẻ vào khe rồi quay lưng đi. Quyển mở ra chỉ có sáu dòng."
+  },
+  {
+   "id": "noi-ba-lan",
+   "type": "explain",
+   "duration": 44,
+   "title": [
+    "Gửi lại, bấm lại"
+   ],
+   "takeaway": "Gửi lại, bấm lại",
+   "beats": [
+    {
+     "text": "Chị Thu vẫn chưa quên: còn nửa câu của chị đâu?"
+    },
+    {
+     "text": "Chị bấm hai lần, sao Kafka không nhận ra?"
+    },
+    {
+     "text": "Mình cho một người khách sốt ruột hơn chị vào đặt thử."
+    },
+    {
+     "text": "Mạng đứt tám giây, người đó bấm liền ba lần, cách nhau vài giây."
+    },
+    {
+     "text": "Mọi thứ để mặc định, chống trùng đang bật."
+    },
+    {
+     "text": "Mạng nối lại thì cả ba lần đều được nhận."
+    },
+    {
+     "text": "Ba dòng, ba tô."
+    },
+    {
+     "text": "Khoa gãi đầu: vậy nó hư chỗ nào anh?"
+    },
+    {
+     "text": "Chẳng hư chỗ nào."
+    },
+    {
+     "text": "Người đưa thư tự chạy thêm chuyến nữa, thì vẫn là đơn cũ, số cũ."
+    },
+    {
+     "text": "Còn khách bấm thêm một cái, ứng dụng gọi send thêm một lần, là trao tay một đơn mới, và đơn đó được đóng số mới."
+    },
+    {
+     "text": "Chữ bên trong có giống nhau từng nét thì Kafka cũng coi là hai đơn."
+    },
+    {
+     "text": "Gửi lại là chuyện của máy, Kafka nhận ra."
+    },
+    {
+     "text": "Bấm lại là chuyện của người, Kafka không nhận ra được."
+    },
+    {
+     "text": "Chị Thu nói: tức là chị nói ba lần, thì quán nghe thành ba người."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "three_taps",
+    "refs": [],
+    "short_title": "Gửi lại, bấm lại",
+    "cover": 0.463
+   },
+   "direction": "Một ngón tay bấm ba lần, ba thẻ rời điện thoại, người đưa thư đóng ba con số khác nhau. Mạng nối lại, ba dòng vào quyển, ba tô trên bàn."
+  },
+  {
+   "id": "lay-so-mot-lan",
+   "type": "explain",
+   "duration": 62,
+   "title": [
+    "Lấy số một lần"
+   ],
+   "takeaway": "Lấy số một lần",
+   "beats": [
+    {
+     "text": "Rồi chị kể: ở bệnh viện, bệnh nhân vô cửa là lấy số, đúng một lần."
+    },
+    {
+     "text": "Lát sau người ta có hỏi mấy bận thì số vẫn vậy, nên đâu có ai bị khám hai lần."
+    },
+    {
+     "text": "Khoa quay phắt qua nhìn cái kệ."
+    },
+    {
+     "text": "Kệ của cậu mỗi mã đơn một ô, món vào rồi thì chốt sập."
+    },
+    {
+     "text": "Nó dư sức chặn tô thứ hai."
+    },
+    {
+     "text": "Chỉ tại mỗi lần khách bấm, ứng dụng lại đẻ ra một mã mới, nên kệ thấy hai ô khác nhau."
+    },
+    {
+     "text": "Vậy thì cho lấy số ở cửa."
+    },
+    {
+     "text": "Khách vừa mở giỏ hàng là có mã, bấm mấy lần cũng xài mã đó."
+    },
+    {
+     "text": "Muốn mua thêm một tô thật thì mở giỏ mới, có mã mới."
+    },
+    {
+     "text": "Mình dựng lại tối thứ Năm."
+    },
+    {
+     "text": "Trong quyển vẫn có hai dòng, vì với Kafka đó vẫn là hai lần gửi."
+    },
+    {
+     "text": "Nhưng tới dòng thứ hai, bếp thấy ô của mã đó sập chốt rồi thì bỏ qua."
+    },
+    {
+     "text": "Khách nhận một tô."
+    },
+    {
+     "text": "Người bấm ba lần cũng vậy, ba dòng, một tô."
+    },
+    {
+     "text": "Bạn sửa luôn dòng chữ đỏ."
+    },
+    {
+     "text": "Bây giờ nó viết: quán chưa chắc đã nhận được đơn, bạn cứ bấm lại, bếp chỉ làm một lần."
+    },
+    {
+     "text": "Chị Thu đọc xong, nói: hai tấm ảnh chị để đó nghe, chừng nào con bé ăn đúng một tô thì chị mới xóa."
+    },
+    {
+     "text": "Còn Khoa khoái quá, cắt một tờ giấy, viết: chuyện mạng rớt, xong."
+    },
+    {
+     "text": "Rồi dán lên quầy."
+    },
+    {
+     "text": "Tờ giấy dán được đúng một ngày."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "one_ticket",
+    "refs": [],
+    "short_title": "Lấy số một lần",
+    "cover": 0.547
+   },
+   "direction": "Chị Thu mở giỏ hàng, một mã đơn hiện ra và đứng yên. Bấm hai lần, hai thẻ cùng mã vào quyển thành hai dòng. Tới kệ, ô đã sập chốt, bếp bỏ qua dòng thứ hai. Một tô trên bàn. Khoa dán tờ giấy \"mạng rớt: xong\"."
+  },
+  {
+   "id": "chi-hanh",
+   "type": "explain",
+   "duration": 49,
+   "title": [
+    "Có đặt gì đâu"
+   ],
+   "takeaway": "Có đặt gì đâu",
+   "beats": [
+    {
+     "text": "Trưa thứ Bảy, trời mưa như trút, đường từ ứng dụng tới Kafka lại đứt mười mấy giây."
+    },
+    {
+     "text": "Bạn ngồi sau quầy, trong bụng khá yên."
+    },
+    {
+     "text": "Đơn thì có người đưa thư lo, khách có lỡ bấm lại thì cũng vẫn mã cũ."
+    },
+    {
+     "text": "Chị Hạnh ngồi trong góc, giơ điện thoại lên gọi Khoa: em ơi, sao nó xoay hoài vậy?"
+    },
+    {
+     "text": "Khoa thuộc bài rồi, nói ngay: dạ chị cứ bấm lại, không bị thành hai tô đâu chị."
+    },
+    {
+     "text": "Chị Hạnh nói: bấm lại cái gì?"
+    },
+    {
+     "text": "Chị có đặt gì đâu."
+    },
+    {
+     "text": "Chị đang mở thực đơn coi bữa nay có món gì."
+    },
+    {
+     "text": "Khoa cầm máy của chị lên."
+    },
+    {
+     "text": "Đúng là trang thực đơn, có tên món với mấy tấm hình, đâu có dính gì tới Kafka."
+    },
+    {
+     "text": "Mình dựng lại, cho mạng đứt mười lăm giây."
+    },
+    {
+     "text": "Có năm đơn đặt món lúc đó, và tới khi mạng về, cả năm đều được nhận, đẹp đẽ."
+    },
+    {
+     "text": "Còn một người chỉ xin coi thực đơn, bình thường chớp mắt là có, bữa đó phải ngồi đợi chừng mười ba giây."
+    },
+    {
+     "text": "Chị Hạnh coi được thực đơn thì cũng hết muốn chọn."
+    },
+    {
+     "text": "Chị nói: thôi, cho chị ly trà đá."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "just_the_menu",
+    "refs": [],
+    "short_title": "Có đặt gì đâu",
+    "cover": 0.861
+   },
+   "direction": "Thứ Bảy, mưa. Chị Hạnh ngồi góc quán, điện thoại mở thực đơn, vòng xoay. Đồng hồ chạy tới 13. Tờ giấy \"mạng rớt: xong\" còn trên quầy."
+  },
+  {
+   "id": "quen-duong",
+   "type": "explain",
+   "duration": 65,
+   "title": [
+    "Bị giữ tay"
+   ],
+   "takeaway": "Bị giữ tay",
+   "beats": [
+    {
+     "text": "Trang web của quán có sẵn một nhóm người phục vụ, trong phần mềm gọi là luồng."
+    },
+    {
+     "text": "Khách đặt món hay coi thực đơn gì cũng phải có một người đứng ra tiếp."
+    },
+    {
+     "text": "Mặc định đông lắm, mình rút xuống còn bốn cho dễ thấy."
+    },
+    {
+     "text": "Bạn đã dặn họ kỹ rồi: trao đơn, cầm giấy hẹn, rồi quay ra tiếp người khác."
+    },
+    {
+     "text": "Chừng nào trên giấy có chữ thì mới báo khách, khỏi ai phải đứng canh."
+    },
+    {
+     "text": "Đơn đầu tiên đi đúng y vậy."
+    },
+    {
+     "text": "Tới bốn đơn sau, bốn người phục vụ chìa đơn ra, mà chưa ai được cầm giấy hẹn."
+    },
+    {
+     "text": "Người đưa thư nắm tay từng người giữ lại: khoan, tôi chưa biết đường."
+    },
+    {
+     "text": "Kafka có thể chạy trên nhiều máy, nên trước khi đi, người đưa thư phải biết quyển cần ghi nằm ở máy nào."
+    },
+    {
+     "text": "Đơn đầu tiên tới lúc người đó còn nhớ."
+    },
+    {
+     "text": "Nhưng mất mọi lối tới Kafka một hồi thì người đó quên sạch, ít ra là ở bản thư viện mình đang dùng."
+    },
+    {
+     "text": "Phải hỏi lại từ đầu, mà đường đang đứt, biết hỏi ai."
+    },
+    {
+     "text": "Ai cũng nói send là gọi xong về liền."
+    },
+    {
+     "text": "Vậy mà lần này nó đứng đó, giữ người ta hơn mười ba giây."
+    },
+    {
+     "text": "Bốn người kẹt cả bốn, chẳng còn ai tiếp khách coi thực đơn."
+    },
+    {
+     "text": "Quán thật đông người phục vụ hơn, nhưng đơn kẹt đủ nhiều thì chị Hạnh cũng phải ngồi chờ."
+    },
+    {
+     "text": "Khoa ngó ra góc quán, nói nhỏ: tội chị Hạnh, phải chờ giùm người ta."
+    },
+    {
+     "text": "Rồi cậu đi ra quầy, gỡ tờ giấy xuống."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "held_at_the_counter",
+    "refs": [],
+    "short_title": "Bị giữ tay",
+    "cover": 0.773
+   },
+   "direction": "Bốn người phục vụ ở quầy, mỗi người chìa một thẻ đơn, người đưa thư nắm tay từng người, tay kia lật tấm bản đồ trắng. Chị Hạnh giơ tay, không ai quay lại."
+  },
+  {
+   "id": "chua-roi-tay",
+   "type": "explain",
+   "duration": 60,
+   "title": [
+    "Đơn chưa rời tay"
+   ],
+   "takeaway": "Đơn chưa rời tay",
+   "beats": [
+    {
+     "text": "Cái hạn hai phút hồi nãy chỉ bắt đầu đếm khi đã có giấy hẹn."
+    },
+    {
+     "text": "Còn chuyện bị giữ tay ở quầy có hạn riêng, mặc định là một phút."
+    },
+    {
+     "text": "Mình thử hạ xuống một giây, rồi cho mạng đứt lại y như cũ."
+    },
+    {
+     "text": "Bốn người đứng một giây rồi được buông tay, nên khách coi thực đơn chỉ đợi chừng nửa giây."
+    },
+    {
+     "text": "Đổi lại, bốn đơn bị báo lỗi, mà nếu ráng đợi mạng về thì cả bốn đã được nhận."
+    },
+    {
+     "text": "Bênh người này thì người kia chịu, nên đừng chép con số của mình về, quán bạn phải tự cân."
+    },
+    {
+     "text": "Khoa nhìn bốn cái lỗi: bốn đơn này cũng là chưa biết hả anh?"
+    },
+    {
+     "text": "Cậu hỏi trúng chỗ."
+    },
+    {
+     "text": "Bốn đơn này thì biết."
+    },
+    {
+     "text": "Người đưa thư còn chưa cầm, đơn vẫn nằm trên tay người phục vụ, làm sao vào quyển được."
+    },
+    {
+     "text": "Mình thử mấy kiểu lỗi văng ra ngay tại quầy như vậy, dò quyển đều chẳng thấy đơn đó."
+    },
+    {
+     "text": "Còn đơn đã trao tay rồi, tờ giấy hẹn về sau mới ghi hết giờ, thì đó mới là chưa biết."
+    },
+    {
+     "text": "Hai cái lỗi tới từ hai chỗ, ứng dụng phải ngó cả hai."
+    },
+    {
+     "text": "Khoa ngồi gõ thêm câu thứ hai: lần bấm này chưa gửi đi được, bạn bấm lại giùm quán."
+    },
+    {
+     "text": "Bạn dặn thêm: mà nếu trước đó đã có một lần hết giờ, thì vẫn phải nói là chưa chắc nghe."
+    },
+    {
+     "text": "Lần trước đó, biết đâu nó vào rồi."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "two_kinds_of_error",
+    "refs": [],
+    "short_title": "Đơn chưa rời tay",
+    "cover": 0.745
+   },
+   "direction": "Người đưa thư chỉ được giữ 1 giây rồi buông, thẻ trả lại tay người phục vụ, chị Hạnh có thực đơn. Hai màn hình: \"chưa gửi được\" với thẻ còn trên tay, \"chưa chắc\" với thẻ khuất sau vách."
+  },
+  {
+   "id": "chung-mot-chuyen",
+   "type": "explain",
+   "duration": 59,
+   "title": [
+    "Chung một chuyến"
+   ],
+   "takeaway": "Chung một chuyến",
+   "beats": [
+    {
+     "text": "Tối Chủ nhật, điện thoại quán reo."
+    },
+    {
+     "text": "Chị Thu, lại từ dưới hầm xe, hỏi: đơn của chị tới quán chưa em?"
+    },
+    {
+     "text": "Khoa đáp liền, giọng tỉnh queo: dạ, em chưa biết."
+    },
+    {
+     "text": "Chị cười: ừ, máy nó cũng nói vậy."
+    },
+    {
+     "text": "Chị bấm lại rồi."
+    },
+    {
+     "text": "Chị gọi là để dặn, tô của con bé không hành nghe em."
+    },
+    {
+     "text": "Bữa đó con bé ăn một tô."
+    },
+    {
+     "text": "Chị Thu xóa hai tấm ảnh."
+    },
+    {
+     "text": "Bạn muốn tự tay cắt chiều về rồi ngồi đếm dòng, hướng dẫn nằm ở phần mô tả."
+    },
+    {
+     "text": "Khuya, Khoa coi lại buổi chạy thử đứt mạng tám giây, tới khúc cầu vừa nối."
+    },
+    {
+     "text": "Cậu gọi: anh coi nè."
+    },
+    {
+     "text": "Trong mười sáu đơn bữa đó, có mười hai đơn kẹt lại, rồi người đưa thư ôm hết đi một chuyến."
+    },
+    {
+     "text": "Còn bình thường thì sao em thấy mỗi đơn đi riêng một chuyến?"
+    },
+    {
+     "text": "Bạn nói: lúc khách thưa thì đơn nào tới cũng gần như đi liền, để khỏi ai phải đợi."
+    },
+    {
+     "text": "Khoa nghĩ ngợi: vậy lúc đông khách, mình có nên gom không?"
+    },
+    {
+     "text": "Mà muốn gom thì phải bắt người tới trước đợi người tới sau."
+    },
+    {
+     "text": "Đợi bao lâu là vừa hả anh?"
+    },
+    {
+     "text": "Bạn mở miệng, định đáp đại một con số."
+    },
+    {
+     "text": "Nhưng tuần này bạn mới tập được một câu, nên bạn dùng luôn: anh chưa biết."
+    },
+    {
+     "text": "Rồi bạn đẩy cái đồng hồ bấm giờ qua cho Khoa: để mình đo."
+    }
+   ],
+   "visual": {
+    "kind": "explainer",
+    "layout": "one_trip",
+    "refs": [],
+    "short_title": "Chung một chuyến",
+    "cover": 0.57
+   },
+   "direction": "Tối Chủ nhật, quầy vắng, điện thoại bàn reo. Khoa phát lại cảnh cầu nối lại sau 8 giây: người đưa thư ôm 12 thẻ đi một chuyến. Bên cạnh, ngày thường: mỗi chuyến một thẻ."
+  }
+ ]
+}

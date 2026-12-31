@@ -1,0 +1,4 @@
+# Trang web thật (Tomcat). Mặc định tối đa 200 luồng, rút còn 4 cho bốn khách là đầy. Phía gửi để mặc định.
+server.tomcat.threads:
+  max: 4
+  min-spare: 4

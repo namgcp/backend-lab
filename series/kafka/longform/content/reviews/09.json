@@ -1,0 +1,96 @@
+{
+  "episode": 9,
+  "format": "longform-16:9",
+  "revision": 3,
+  "candidate_folder": "09/v3",
+  "method": "Ba kịch bản viết độc lập với góc mở khác nhau; mỗi vòng bốn agent riêng chấm, không thấy ý kiến của nhau. Điểm là nhận định của agent, không phải thử với khán giả.",
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "A": "Chị Thu hỏi đơn tới quán chưa, bạn không trả lời được",
+        "B": "Hai tấm ảnh cùng một câu lỗi, một tô rồi hai tô",
+        "C": "Chị Hạnh chỉ coi thực đơn mà phải đợi"
+      },
+      "votes": {
+        "nguoi_moi": "B",
+        "ky_su": "A",
+        "nguoi_luot": "B",
+        "bien_tap": "A"
+      },
+      "scores": {
+        "A": {
+          "nguoi_moi": 8.3,
+          "ky_su": 8.5,
+          "nguoi_luot": 7.5,
+          "bien_tap": 8.5
+        },
+        "B": {
+          "nguoi_moi": 8.7,
+          "ky_su": 7.5,
+          "nguoi_luot": 8.5,
+          "bien_tap": 8
+        },
+        "C": {
+          "nguoi_moi": 7.8,
+          "ky_su": 7,
+          "nguoi_luot": 8,
+          "bien_tap": 7.5
+        }
+      },
+      "selected": "B",
+      "selection_note": "Hòa hai phiếu; tổng điểm A 32,8, B 32,7. Chọn khung B vì cả hai người nghe đều thấy dễ theo hơn; lỗi cơ chế của B sửa được, và ghép đoạn hay của A, C.",
+      "must_fix": [
+        "Lỗi ném ngay chỉ chứng minh lần bấm này chưa đi, không phải cả đơn",
+        "Máy thử để hạn hai phút thì không thể nói chín dòng; chín là của buổi hạn sáu giây",
+        "Quầy bốn người mà kể thành năm",
+        "Cảnh 12 khép lại như hết chuyện trước khi sang chị Hạnh",
+        "Hai cái hạn, hai phút và một phút, dễ lẫn",
+        "Cảnh 2 dài và khó theo khi chỉ nghe"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed": "09/v1/FINAL.md",
+      "scores": {
+        "nguoi_moi": 8.5,
+        "ky_su": 8.5,
+        "nguoi_luot": 8,
+        "bien_tap": 8.3
+      },
+      "must_fix": [
+        "Giờ trên từng dòng mặc định là giờ bên gửi, không phải giờ ghi (cảnh 5)",
+        "Cảnh 14 “đừng đứng đợi kết quả” nghe trái với cảnh 3",
+        "Ba câu dễ nghe nhầm ở cảnh 10 và 14",
+        "Cảnh 5 nghe như mình phá mạng đúng hai tối đó"
+      ]
+    },
+    {
+      "round": 3,
+      "reviewed": "09/v2/FINAL.md và hình 16 cảnh",
+      "scores": {
+        "nguoi_moi": 8.7,
+        "ky_su": 9,
+        "nguoi_luot": 8,
+        "bien_tap": 8.8
+      },
+      "must_fix": [
+        "Hình cảnh 9: khách 6 tới 8 xanh trước khi khách 5 xong, sai với log",
+        "Hình cảnh 6: tờ lịch thứ Ba đứng cạnh quyển hai dòng"
+      ]
+    },
+    {
+      "round": 4,
+      "reviewed": "09/v3/FINAL.md và hình 16 cảnh đã sửa",
+      "scores": {
+        "nguoi_moi": 9.1,
+        "ky_su": 9.5,
+        "nguoi_luot": 8.5,
+        "bien_tap": 9.1
+      },
+      "must_fix": [],
+      "note": "Sau vòng này sửa thêm ba câu ở cảnh 14 theo đúng câu thay hai người chấm đề nghị, và sáu chi tiết hình nhỏ; không chấm lại.",
+      "script_sha": "1e73545b0c4bb10fc155647f913d045a105e84c63a9cbc572fb6564b3836db99"
+    }
+  ]
+}
